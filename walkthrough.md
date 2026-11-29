@@ -802,3 +802,10 @@ engineering-056/nf265-reload20保留40个选定record闭包、所有literal inpu
 
 全部实测数值均逐项核对自已封存产物：[without-companion-live-heap.txt](evidence/without-companion-live-heap.txt)、[HISTORY.md](docs/HISTORY.md)、[neoforge-v030-acceptance.json](evidence/neoforge-v030-acceptance.json)、[engineering-054/practical-spark/assessment.json](evidence/engineering-054/practical-spark/assessment.json) 与 [engineering-056/nf265-reload20/observer/samples.jsonl](evidence/engineering-056/nf265-reload20/observer/samples.jsonl)，并如实保留无伴侣基线采自 Fabric `0.20.1` 旧 16 包且未单独采 OS 私有提交的口径边界。
 
+## 2026-11-29T22:49:25.5340958+08:00 — 重排中英双语 README 为“效果优先 + 用户→社区→开发者”结构
+
+按用户要求调整 [README.md](README.md) 与 [README.zh-CN.md](README.zh-CN.md) 篇幅与受众分层结构，突出实测效果并依次服务最终玩家、社区审计者与开发者（未改动 `docs/TECHNICAL_PRINCIPLES.md`、`docs/releases/v0.4.8.md`、产品源码或既有 `evidence/` 载荷）：
+
+1. **首屏直接呈现核心效果（面向玩家）**：保留简明定位说明，并在顶部加入四行《At a Glance / 效果一览》摘要表（`12 GiB OOM -> 3 GiB` 堆上限降 `75%+`、`3 GiB` 下连续 `20/20` 次 `F3+T` 热重载零 OOM、`11.98 GiB` 冲顶 -> `2.30–2.35 GiB` 稳态堆与约 `4.25–5.86 GiB` Windows 进程占用、`76.64M -> 0` 顶点对象且画质与玩法无损），随后给出面向玩家的 `official-nf265` 三步安装指南、依赖校验表及无损回退说明。
+2. **中段展示完整数据与核验边界（面向社区）**：集中保留“仅装官方 MTR `4.1.0-beta.2` vs 加装 Memory Saver `v0.3.0` / `0.4.8`”三列全量对照表、9 项分阶段优化明细、诚实的“已验证通过 vs 待关闭/未认证边界”及 `evidence/engineering-056/nf265-reload20/verify_sealed.py` 离线加密重放入口。
+3. **末段汇集架构、构建与仓库文档索引（面向开发者）**：归置四层架构与 18 项 Mixin 概览、Java 21/Gradle/Python 测试命令、目录结构与全仓库文档索引（`Performance v6` 继续仅作简要暂停状态说明）。
