@@ -14,6 +14,10 @@ def targetName = providers.gradleProperty('target').getOrElse(matrix.default)
 def target = matrix.targets[targetName]
 if (target == null) throw new GradleException("Unknown target '${targetName}'. Choose ${matrix.targets.keySet()}.")
 def mtr = matrix.mtr[target.variant]
+def loaderName = target.loader ?: 'neoforge'
+def loaderVersion = target.loaderVersion ?: target.neoForge
+def mtrVersionTag = mtr.version.toString().replace("-mc${matrix.minecraft}", '')
+def releaseArtifactStem = "${rootProject.name}-${providers.gradleProperty('modVersion').get()}-mtr${mtrVersionTag}-mc${matrix.minecraft}-${loaderName}${loaderVersion}"
 def acceptanceProbe = providers.gradleProperty('acceptanceProbe').map { it.toBoolean() }.getOrElse(false)
 def probeIds = ['vehicle_performance_probe', 'mtr_memory_loader_probe', 'mtr_packaged_client_observer'] + (target.variant == 'v6' ? ['v6_memory_compatibility_probe'] : [])
 version = providers.gradleProperty('modVersion').get()
@@ -237,6 +241,7 @@ tasks.withType(AbstractArchiveTask).configureEach {
     reproducibleFileOrder = true
 }
 tasks.named('jar') {
+    archiveFileName = "${releaseArtifactStem}.jar"
     from('LICENSE')
     manifest.attributes('Implementation-Version': project.version, 'MTR-Memory-Target': targetName)
 }
@@ -246,7 +251,7 @@ tasks.register('buildManifest') {
     inputs.files(sourceSets.main.allSource, file('config/targets.json'), file('build.gradle'))
     inputs.property('target', targetName)
     inputs.property('version', project.version.toString())
-    def destination = layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}.build.json")
+    def destination = layout.buildDirectory.file("libs/${releaseArtifactStem}.build.json")
     outputs.file(destination)
     doLast {
         File jarFile = tasks.jar.archiveFile.get().asFile
@@ -263,7 +268,7 @@ tasks.register('verifyRelease') {
     inputs.file(tasks.jar.archiveFile)
     doLast {
         File jarFile = tasks.jar.archiveFile.get().asFile
-        def recorded = new JsonSlurper().parse(file("build/libs/${base.archivesName.get()}-${version}.build.json"))
+        def recorded = new JsonSlurper().parse(file("build/libs/${releaseArtifactStem}.build.json"))
         if (recorded.sha256 != sha256(jarFile)) throw new GradleException('Release identity manifest is stale.')
         new java.util.zip.ZipFile(jarFile).withCloseable { zip ->
             def json = { String path ->
@@ -298,7 +303,7 @@ tasks.register('bundleReadme') {
         output.parentFile.mkdirs()
         output.setText("""# ${matrix.modName} ${version}
 
-Target: `${targetName}`. Install `${base.archivesName.get()}-${version}.jar` into the client's mods directory.
+Target: `${targetName}`. Install `${releaseArtifactStem}.jar` into the client's mods directory.
 
 Required: Minecraft ${matrix.minecraft}, NeoForge ${target.neoForge} exactly, MTR ${mtr.version}.
 MTR SHA-256: `${mtr.sha256}`.
@@ -378,7 +383,7 @@ tasks.register('bundleSupport') {
 
 tasks.register('releaseBundle', Zip) {
     dependsOn tasks.named('build')
-    archiveBaseName = "${rootProject.name}-${targetName}"
+    archiveFileName = "${releaseArtifactStem}.zip"
     destinationDirectory = layout.buildDirectory.dir('releases')
     from(tasks.jar.archiveFile)
     from(tasks.named('buildManifest').map { it.outputs.files })
@@ -387,6 +392,12 @@ tasks.register('releaseBundle', Zip) {
     from('docs') { include('INSTALL.md'); into('docs') }
     from(tasks.named('bundleSupport').map { it.outputs.files }) { into('docs') }
     from('config/targets.json') { into('config') }
+}
+
+tasks.register('releaseJar', Copy) {
+    dependsOn tasks.named('build')
+    from(tasks.jar.archiveFile)
+    into(layout.buildDirectory.dir('releases'))
 }
 
 // Optional tools are separate artifacts and never included in the product JAR.
@@ -409,7 +420,7 @@ tasks.register('generateProbeMetadata') {
 tasks.named('processProbeResources') { dependsOn tasks.named('generateProbeMetadata') }
 tasks.register('probeJar', Jar) {
     dependsOn tasks.named('probeClasses')
-    archiveClassifier = 'acceptance-probe'
+    archiveFileName = "${releaseArtifactStem}-acceptance-probe.jar"
     from(sourceSets.probe.output)
     from('LICENSE')
 }
@@ -418,7 +429,7 @@ tasks.register('probeManifest') {
     inputs.files(sourceSets.probe.allSource, file('config/targets.json'), file('build.gradle'))
     inputs.property('target', targetName)
     inputs.property('version', project.version.toString())
-    def destination = layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}-acceptance-probe.build.json")
+    def destination = layout.buildDirectory.file("libs/${releaseArtifactStem}-acceptance-probe.build.json")
     outputs.file(destination)
     doLast {
         File probeFile = tasks.probeJar.archiveFile.get().asFile
