@@ -1,5 +1,7 @@
 # Python 工具与历史脚本入口
 
+[Python 脚本清单](../PYTHON_DEBUGGING_TOOLS.md)列出每份维护工具、回归模块和历史源码的用途。
+
 可维护的命令行工具继续保留在此目录，路径也是现有启动计划和 source pins 的组成部分。
 Python 回归测试已从 `tools/test_*.py` 移到 [tests/](../tests/README.md)。
 `test_suite.py` 仅保留旧全量 unittest discovery 的标准兼容入口，测试本体不重复存放。
