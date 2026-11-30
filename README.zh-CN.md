@@ -10,10 +10,10 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 
 ## 效果一览（16 个完整测试资源包）
 
-| 使用场景 | 仅装官方 MTR `4.1.0-beta.2` | 加装 **Memory Saver `0.4.8`** | 实际体验变化 |
+| 使用场景 | 仅装官方 MTR `4.1.0-beta.2` | 加装 **Memory Saver `0.4.9`** | 实际体验变化 |
 | :--- | :--- | :--- | :--- |
 | **启动加载 16 个重型包** | **`12 GiB` 堆上限仍 `OutOfMemoryError` 崩溃** | **`3 GiB`（`-Xmx3072M`）稳定进世界** | 所需 Java 堆上限 **降低 `75%+`**（`12 GiB` OOM -> `3 GiB` 通过） |
-| **局内连续 `F3+T` 热重载** | 仅装原版启动即崩溃（早期 `0.4.x` 于第 4–7 次重载 OOM） | `3 GiB` 下 **连续 `20 / 20` 次全包重载（`0` OOM）** | 可在世界内安全多次重载资源包而无需重启游戏 |
+| **局内连续 `F3+T` 热重载** | 仅装原版启动即崩溃（早期 `0.4.x` 于第 4–7 次重载 OOM） | `3 GiB` 下 **连续 `20 / 20` 次全包重载（`0` OOM，于同源 `0.4.8` 测得）** | 可在世界内安全多次重载资源包而无需重启游戏 |
 | **实际内存占用对比** | 崩溃前堆占用冲顶 **`11.98 GiB`**（未完成即滞留 `9.87 GiB` 活跃对象） | Java 堆稳态 **`2.30–2.35 GiB`**（Windows 进程稳态约 **`4.25–4.47 GiB`**；20 轮重载期间约 **`4.39–5.86 GiB`**） | 彻底消除 **`76.64M`** 个重复 CPU 顶点对象（`StoredVertexData -> 0`） |
 | **画质与玩法兼容性** | 原生基准 | **无损保留**（36 字节无损分块压缩，原生几何/AABB/车门/展示逻辑不变） | 资源包与存档无需改动，删掉 JAR 即可无痕回退 |
 
@@ -23,7 +23,7 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 
 ## 面向玩家：快速安装与安全说明
 
-**`0.4.8`** 开发预发布仅面向 **`official-nf265`** 构建并发布（依赖指纹与版本约束由 [config/targets.json](config/targets.json) 唯一定义）：
+**`0.4.9`** 正式版本面向 **`official-nf265`** 构建并发布（依赖指纹与版本约束由 [config/targets.json](config/targets.json) 唯一定义）：
 
 | 配置项 | 精确要求 |
 | :--- | :--- |
@@ -31,12 +31,12 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 | Minecraft / Java | `1.21.1`（仅客户端）· Java `21` |
 | NeoForge 版本 | `21.1.265`（精确版本） |
 | 官方 MTR `4.1.0-beta.2` SHA-256 | `ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa` |
-| 已测试产物 JAR (`0.4.8`) SHA-256 | `920c1f833b6f173c7443ff5956493b779acfeceb293fa640817a459985db3f5b` |
+| 已发布产物 JAR (`0.4.9`) SHA-256 | `3239b9395719da0dc8fd75b13584a7f410b880a6f27bb698af1af5e984c07c08` |
 
 ### 三步安装
 
-1. 前往 [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.8) 下载 **`mtr-memory-saver-official-nf265-0.4.8.zip`**（更新详情见 [0.4.8 发布说明](docs/releases/v0.4.8.md)）。
-2. 解压出内部的 **`mtr-memory-saver-official-nf265-0.4.8.jar`**，连同精确版本 **NeoForge `21.1.265`** 与 **官方 MTR `4.1.0-beta.2`** 一并放入客户端 `mods/` 目录。
+1. 前往 [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.9) 下载 **`mtr-memory-saver-official-nf265-0.4.9.zip`**（更新详情见 [0.4.9 发布说明](docs/releases/v0.4.9.md)）。
+2. 解压出内部的 **`mtr-memory-saver-official-nf265-0.4.9.jar`**，连同精确版本 **NeoForge `21.1.265`** 与 **官方 MTR `4.1.0-beta.2`** 一并放入客户端 `mods/` 目录。
 3. 资源包继续原样留在 `resourcepacks/` 目录无需修改，并将客户端最大堆设至至少 `-Xmx3072M`（`3 GiB`）。
 
 ### 安全与回退机制
@@ -46,6 +46,14 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 - **零侵入回退**：关闭游戏后直接删除该 JAR 即可完全恢复原生 MTR 行为，不影响世界存档或资源包。
 
 完整安装规则与历史目标说明见 [docs/INSTALL.md](docs/INSTALL.md) 与 [docs/SUPPORT.md](docs/SUPPORT.md)。
+
+### 游戏内实拍证据（`0.4.9`，`official-nf265`）
+
+| NeoForge Mods 界面（`pack.png` 图标与 `0.4.9` 描述） | `-Xmx3072M` 加载全 16 包 `F3` 与 `DC01` 列车 | `-Xmx3072M` 全 16 包 `F1` 实景列车渲染 |
+| :---: | :---: | :---: |
+| ![Mods Screen](evidence/engineering-057/screenshots/v049-mods-screen.png) | ![F3 3072MB](evidence/engineering-057/screenshots/v049-ingame-f3-3gb.png) | ![In-World Train](evidence/engineering-057/screenshots/v049-ingame-train.png) |
+
+原始记录与 SHA-256 指纹索引见 [evidence/engineering-057/screenshots/README.md](evidence/engineering-057/screenshots/README.md)。
 
 ---
 
@@ -63,7 +71,7 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 | **Windows 私有提交 (Private)** | 早期 Fabric 基线未单独采集 | 采样启动 **`4.02–4.14 GiB`** / 重载 **`4.74–5.62 GiB`** | 稳态 **`4.46–4.47 GiB`**（`NF248`）；20 次重载中位 **`4.87 GiB`** / 峰值 **`5.86 GiB`**（`NF265`） |
 | **启动与 `F3+T` 热重载结果** | 启动未完成解析即 `OutOfMemoryError`（退出码 `-1`） | 启动与 `F3+T` 热重载均通过（双独立客户端） | 启动与 **`20 / 20` 次连续 `F3+T` 热重载**全部通过（`0` OOM，正常退出码 `0`） |
 
-> **口径与边界说明**：未装 Memory Saver 的原版基线（`> 12 GiB` OOM，见 [without-companion-live-heap.txt](evidence/without-companion-live-heap.txt) 与 [HISTORY.md](docs/HISTORY.md#L303-L306)）采集于 Fabric `0.20.1` + 旧 16 包夹具，仅记录 JVM 堆与 `jcmd` 直方图；独立的未改装 NeoForge `21.1.265` 无伴侣进程内存尚未单独封存。对模型做精简与限流虚拟线程后，原版加载器在 `-Xmx12G` 下依然 OOM。同夹具直接对照见 [`v0.3.0`](evidence/neoforge-v030-acceptance.json)，当前预发布 [`0.4.8`](evidence/engineering-056/nf265-reload20/README.md) 在此基础上补齐全流式读取并将 `3 GiB` 稳态拓展至连续 `20/20` 次重载（`NF248` 稳态数据见 [assessment.json](evidence/engineering-054/practical-spark/assessment.json)）。
+> **口径与边界说明**：未装 Memory Saver 的原版基线（`> 12 GiB` OOM，见 [without-companion-live-heap.txt](evidence/without-companion-live-heap.txt) 与 [HISTORY.md](docs/HISTORY.md#L303-L306)）采集于 Fabric `0.20.1` + 旧 16 包夹具，仅记录 JVM 堆与 `jcmd` 直方图；独立的未改装 NeoForge `21.1.265` 无伴侣进程内存尚未单独封存。对模型做精简与限流虚拟线程后，原版加载器在 `-Xmx12G` 下依然 OOM。同夹具直接对照见 [`v0.3.0`](evidence/neoforge-v030-acceptance.json)，同源运行时的 [`0.4.8`](evidence/engineering-056/nf265-reload20/README.md) 在此基础上补齐全流式读取并将 `3 GiB` 稳态拓展至连续 `20/20` 次重载（`NF248` 稳态数据见 [assessment.json](evidence/engineering-054/practical-spark/assessment.json)）。
 
 ### 分项指标演进明细（`v0.1.1`–`0.4.8`）
 
@@ -81,17 +89,17 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 
 ### 当前验证边界（如实披露）
 
-#### 已验证通过（`0.4.8` `official-nf265`，JAR `920c1f83...`）
+#### 已验证通过（`0.4.9` `official-nf265`，JAR `3239b939...`）
 
 - **离线自动化测试**：106 项 Java 回归测试（含 `-Xmx64M` 流式 vs `String.join` OOM 负对照）、682 份历史研究脚本校验与 354 项 Python 工具测试全部通过。
-- **打包实机与门禁检查**：实机 NF265 客户端通过 24 生命周期 + 18 严格资源 + 27 OBJ 共 **69 项检查**、全 16 包启动（`1,092` 声明 / `1,091` 去重 ID）、JFR 可读性检查，以及同版本假 MTR JAR 启动前退出码 `1` 拒绝（[engineering-056/nf265-packaged](evidence/engineering-056/nf265-packaged/README.md)）。
-- **20 次连续全 16 包热重载（`3 GiB`）**：在独立 `-Xms512M -Xmx3072M` G1 JVM 中连续完成 **epochs 3–22 共 `20 / 20` 次真实 `F3+T` 重载**，包含 19 个中间双时钟 `>= 60 s` 稳定区间、末轮后 14/14 样本覆盖 `65.003 s`、`Alt+F4` 正常退出码 `0`、可读 `213,901,766` 字节 JFR，并经只读离线脚本 `verify_sealed.py` 全项复现（[engineering-056/nf265-reload20](evidence/engineering-056/nf265-reload20/README.md)）。
+- **打包实机与门禁检查（`engineering-057`）**：实机 `0.4.9` NF265 客户端通过 24 生命周期 + 18 严格资源 + 27 OBJ 共 **69 项检查**、工作区清零、JFR 可读性及同版本假 MTR JAR 启动前退出码 `1` 拒绝（[engineering-057/nf265-packaged](evidence/engineering-057/nf265-packaged/README.md)）；独立 `-Xmx3072M` Mods 页面与全 16 包进世界（`1,092` 声明 / `1,091` ID）实拍均以退出码 `0` 结束（[engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)）。
+- **20 次连续全 16 包热重载（`3 GiB`，沿用 `0.4.8` 运行时）**：`0.4.9` `src/` 运行时 Java 源码与 `0.4.8`（`920c1f83...`）保持一致；该运行时在独立 `-Xms512M -Xmx3072M` G1 JVM 中连续通过 **epochs 3–22 共 `20 / 20` 次真实 `F3+T` 重载**，包含 19 个中间双时钟 `>= 60 s` 稳定区间、末轮后 `14/14` 样本覆盖 `65.003 s`、`Alt+F4` 退出码 `0` 与可读 `213,901,766` 字节 JFR，可经 `verify_sealed.py` 只读复现（[engineering-056/nf265-reload20](evidence/engineering-056/nf265-reload20/README.md)）。
 
 #### 尚未认证 / 待关闭门禁
 
 - **整客户端性能验收未完成**：先前的 NF248 12-JVM 实用 Spark 对照（[engineering-054](evidence/engineering-054/practical-spark/README.md)）未通过预设门槛（稳态私有内存 `−0.282%` 未达 `<= -10%`，加载耗时 `+9.840%` 超出 `+5%`），叠加并发宿主机负载使耗时因果归因判为 `inconclusive`；优化单遍摘要后的 `920c1f83...` 尚未在 [client-experiment.json](config/client-experiment.json) 下完成 48-JVM 整客户端对照。
 - **待关闭实机项（P1）**：独立显示帧呈现时间采集（普通权限 ETW 拒访、PresentMon 未输出有效 CSV）、两小时不间断路线稳定（历史尝试 01–03 失败）及全车系外观/车窗/车门/上下车交互。
-- **定制 `Performance v6` 暂停**：[config/targets.json](config/targets.json) 保留 `v6-nf248` / `v6-nf265` 预设供源码参考，`0.4.8` 仅面向官方 MTR `4.1.0-beta.2` 发布。
+- **定制 `Performance v6` 暂停**：[config/targets.json](config/targets.json) 保留 `v6-nf248` / `v6-nf265` 预设供源码参考，`0.4.9` 仅面向官方 MTR `4.1.0-beta.2` 发布。
 
 ### 独立离线复核
 
@@ -109,7 +117,7 @@ python -X utf8 evidence/engineering-056/nf265-reload20/verify_sealed.py
 
 ### 核心架构概览
 
-面向官方 MTR `4.1.0-beta.2` 的 `0.4.8` 采用四层架构与 18 项 Mixin/Accessor（13 公共 + 5 官方目标适配；详见 [docs/TECHNICAL_PRINCIPLES.md](docs/TECHNICAL_PRINCIPLES.md) 与 [docs/RUNTIME_DESIGN.md](docs/RUNTIME_DESIGN.md)）：
+面向官方 MTR `4.1.0-beta.2` 的 `0.4.9` 采用四层架构与 18 项 Mixin/Accessor（13 公共 + 5 官方目标适配；详见 [docs/TECHNICAL_PRINCIPLES.md](docs/TECHNICAL_PRINCIPLES.md) 与 [docs/RUNTIME_DESIGN.md](docs/RUNTIME_DESIGN.md)）：
 
 1. **二进制身份校验（`CompatibilityPlugin` / `BinaryFingerprint`）**：在 Mixin `onLoad` 阶段流式计算实际 MTR JAR 的 SHA-256，不匹配即抛出 `MixinInitialisationError` 终止启动。
 2. **两级单飞缓存与有界并发调度（`GenerationWorkCache`）**：先按 L1 路径键 `(providerIdentity, modelId, textureId, flipV)` 命中并返回既有 Future，跳过 I/O、解码与哈希；工作池采用公平 `2 + 64` 信号量队列与轻量描述符；L2 内容别名先关闭快照与读许可再订阅，防止持有许可等待引发死锁；`StreamedObjCache` 按路径键隔离 `.mtl` 材质；`beginReload()` 在单锁内原子退役旧世代。
@@ -149,7 +157,7 @@ python -X utf8 -m minecraft_testkit test
 | 文档 | 内容说明 |
 | :--- | :--- |
 | [docs/TECHNICAL_PRINCIPLES.md](docs/TECHNICAL_PRINCIPLES.md) | 中文完整技术原理、架构图解、对照试验方法论与 `v0.1.1`–`0.4.8` 全阶段实测结果 |
-| [docs/releases/v0.4.8.md](docs/releases/v0.4.8.md) | `v0.4.8` 中英双语发布说明 |
+| [docs/releases/v0.4.9.md](docs/releases/v0.4.9.md) · [v0.4.8.md](docs/releases/v0.4.8.md) | `v0.4.9` 与 `v0.4.8` 中英双语发布说明 |
 | [docs/RUNTIME_DESIGN.md](docs/RUNTIME_DESIGN.md) | 运行时并发不变量与行为契约（`0.4.7+`） |
 | [docs/SUPPORT.md](docs/SUPPORT.md) · [docs/INSTALL.md](docs/INSTALL.md) | 精确依赖支持矩阵、安装与回退指南 |
 | [BUILDING.md](BUILDING.md) · [docs/CI_CD.md](docs/CI_CD.md) | 可复现构建、受保护 `main` 规则与发布工作流 |

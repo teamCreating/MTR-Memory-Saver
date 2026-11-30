@@ -10,10 +10,10 @@ Minecraft `1.21.1` (Client) · NeoForge `21.1.265` · Java `21` · Official MTR 
 
 ## At a Glance (16 Full Vehicle Packs)
 
-| What Changes | Official MTR `4.1.0-beta.2` Alone | With **Memory Saver `0.4.8`** | User Impact |
+| What Changes | Official MTR `4.1.0-beta.2` Alone | With **Memory Saver `0.4.9`** | User Impact |
 | :--- | :--- | :--- | :--- |
 | **Loading 16 Heavy Packs** | Crashes with `OutOfMemoryError` even at **`12 GiB`** `-Xmx` | Launches stably at **`3 GiB` (`-Xmx3072M`)** | **−75%+** Java heap cap required (`12 GiB` OOM -> `3 GiB` pass) |
-| **Repeated `F3+T` Reloads** | Fails on startup alone (earlier builds OOMed on 4th–7th reload) | **`20 / 20` consecutive full reloads** at `3 GiB` (`0` OOM) | Reload resource packs safely in-world without restarting |
+| **Repeated `F3+T` Reloads** | Fails on startup alone (earlier builds OOMed on 4th–7th reload) | **`20 / 20` consecutive full reloads** at `3 GiB` (`0` OOM; verified on `0.4.8` runtime) | Reload resource packs safely in-world without restarting |
 | **Actual Memory Usage** | Peaked at **`11.98 GiB`** heap used (**`9.87 GiB`** live objects before finishing) | **`2.30–2.35 GiB`** steady Java heap (~`4.25–4.47 GiB` steady Windows RAM; ~`4.39–5.86 GiB` across 20 reloads) | Eliminates `76.64M` duplicate CPU vertex graphs (`StoredVertexData -> 0`) |
 | **Visuals & Gameplay** | Unmodified baseline | **Lossless** (`36` B lossless chunks, native geometry/boxes preserved) | Resource packs and saves stay untouched; remove JAR anytime to revert |
 
@@ -23,7 +23,7 @@ Minecraft `1.21.1` (Client) · NeoForge `21.1.265` · Java `21` · Official MTR 
 
 ## For Players: Quick Start & Safety
 
-The **`0.4.8`** development pre-release targets **`official-nf265`** only (`config/targets.json` is the single authority for dependency hashes and loader versions):
+The **`0.4.9`** formal release targets **`official-nf265`** (`config/targets.json` is the single authority for dependency hashes and loader versions):
 
 | Parameter | Required Value |
 | :--- | :--- |
@@ -31,12 +31,12 @@ The **`0.4.8`** development pre-release targets **`official-nf265`** only (`conf
 | Minecraft / Java | `1.21.1` (Client only) · Java `21` |
 | NeoForge | `21.1.265` (exact) |
 | Official MTR `4.1.0-beta.2` SHA-256 | `ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa` |
-| Tested Companion JAR (`0.4.8`) SHA-256 | `920c1f833b6f173c7443ff5956493b779acfeceb293fa640817a459985db3f5b` |
+| Released Companion JAR (`0.4.9`) SHA-256 | `3239b9395719da0dc8fd75b13584a7f410b880a6f27bb698af1af5e984c07c08` |
 
 ### Install in 3 Steps
 
-1. Download **`mtr-memory-saver-official-nf265-0.4.8.zip`** from [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.8) (see [v0.4.8 Release Notes](docs/releases/v0.4.8.md)).
-2. Extract **`mtr-memory-saver-official-nf265-0.4.8.jar`** into your client's `mods/` folder alongside exact **NeoForge `21.1.265`** and **Official MTR `4.1.0-beta.2`**.
+1. Download **`mtr-memory-saver-official-nf265-0.4.9.zip`** from [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.9) (see [v0.4.9 Release Notes](docs/releases/v0.4.9.md)).
+2. Extract **`mtr-memory-saver-official-nf265-0.4.9.jar`** into your client's `mods/` folder alongside exact **NeoForge `21.1.265`** and **Official MTR `4.1.0-beta.2`**.
 3. Keep your existing ZIPs inside `resourcepacks/` (no pack modification needed) and set at least `-Xmx3072M` (`3 GiB`).
 
 ### Safety & Rollback
@@ -46,6 +46,14 @@ The **`0.4.8`** development pre-release targets **`official-nf265`** only (`conf
 - **Clean rollback**: Close Minecraft and delete the companion JAR from `mods/`—world saves and resource packs are unaffected.
 
 See [docs/INSTALL.md](docs/INSTALL.md) and [docs/SUPPORT.md](docs/SUPPORT.md) for full compatibility rules and historical targets.
+
+### In-Game Evidence Screenshots (`0.4.9`, `official-nf265`)
+
+| NeoForge Mods Screen (`pack.png` + `0.4.9` Metadata) | 16 Packs Loaded at `-Xmx3072M` (`F3` HUD + `DC01` Train) | Clean In-World `DC01` Train (`F1`, `-Xmx3072M`) |
+| :---: | :---: | :---: |
+| ![Mods Screen](evidence/engineering-057/screenshots/v049-mods-screen.png) | ![F3 3072MB](evidence/engineering-057/screenshots/v049-ingame-f3-3gb.png) | ![In-World Train](evidence/engineering-057/screenshots/v049-ingame-train.png) |
+
+Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/README.md](evidence/engineering-057/screenshots/README.md).
 
 ---
 
@@ -81,17 +89,17 @@ See [docs/INSTALL.md](docs/INSTALL.md) and [docs/SUPPORT.md](docs/SUPPORT.md) fo
 
 ### Current Validation Scope (Honest Boundaries)
 
-#### Verified for `0.4.8` (`official-nf265`, JAR `920c1f83...`)
+#### Verified for `0.4.9` (`official-nf265`, JAR `3239b939...`)
 
 - **Headless Java & Python Suites**: `106` Java unit/regression tests (including `-Xmx64M` streaming vs `String.join` OOM controls), `682` historical script index checks, and `354` Python tool tests pass.
-- **Packaged Client & Fault Injection**: Actual `NeoForge 21.1.265` packaged client passes `24` lifecycle + `18` strict-resource + `27` OBJ checks (`69` total), full sixteen-pack startup (`1,092` declarations / `1,091` distinct IDs), readable JFR verification, and same-version wrong-MTR JAR exit code `1` ([engineering-056/nf265-packaged](evidence/engineering-056/nf265-packaged/README.md)).
-- **20-Reload Endurance (`3 GiB` Heap)**: Passes `20 / 20` consecutive full sixteen-pack native `F3+T` reloads in a fresh `-Xms512M -Xmx3072M` G1 JVM (`epochs 3–22`, `19` intermediate dual-clock `>= 60 s` stability windows, `14/14` post-20 samples over `65.003 s`, clean `Alt+F4` exit `0`, readable `213,901,766`-byte JFR), independently verified via `verify_sealed.py` (`607` payloads).
+- **Packaged Client & Fault Injection (`engineering-057`)**: Exact `0.4.9` `NeoForge 21.1.265` packaged client passes `24` lifecycle + `18` strict-resource + `27` OBJ checks (`69` total), clean workspace settlement, readable JFR, and same-version wrong-MTR JAR exit code `1` ([engineering-057/nf265-packaged](evidence/engineering-057/nf265-packaged/README.md)); live `-Xmx3072M` Mods screen and 16-pack world (`1,092` declarations / `1,091` IDs) captures pass with clean exits ([engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)).
+- **20-Reload Endurance (`3 GiB` Heap, `0.4.8` Runtime Parity)**: Runtime Java classes under `src/` are unchanged from `0.4.8` (`920c1f83...`), which passed `20 / 20` consecutive full 16-pack native `F3+T` reloads in a fresh `-Xms512M -Xmx3072M` G1 JVM (`epochs 3–22`, `19` intermediate dual-clock `>= 60 s` windows, `14/14` post-20 samples over `65.003 s`, clean `Alt+F4` exit `0`, readable `213,901,766`-byte JFR), independently verified via `verify_sealed.py` (`607` payloads).
 
 #### Not Yet Certified / Open Gates
 
 - **Whole-Client Performance Acceptance Pending**: Earlier 12-JVM paired Spark trials on `NF248` ([engineering-054](evidence/engineering-054/practical-spark/README.md), `0.4.8` `943b3d45...` vs `v0.3.0`) missed performance thresholds (`−0.282%` steady private memory vs `<= -10%`, `+9.840%` loading time vs `<= +5%`), with concurrent host load leaving wall-clock attribution `inconclusive`; the subsequent single-pass optimization (`920c1f83...`) has not yet completed a full 48-JVM controlled client trial ([client-experiment.json](config/client-experiment.json)).
 - **Pending Runtime Gates (P1)**: Independent display-frame presentation capture (ETW/PresentMon blocked/empty on standard permissions), 2-hour uninterrupted route stability (historical attempts 01–03 failed), and exhaustive vehicle catalog visual/window/door/boarding interaction checks.
-- **Custom `Performance v6` Paused**: Historical `Performance v6` presets (`v6-nf248` / `v6-nf265`) remain in `config/targets.json` for source reference only; `0.4.8` ships exclusively for official MTR `4.1.0-beta.2`.
+- **Custom `Performance v6` Paused**: Historical `Performance v6` presets (`v6-nf248` / `v6-nf265`) remain in `config/targets.json` for source reference only; `0.4.9` ships exclusively for official MTR `4.1.0-beta.2`.
 
 ### Independent Offline Verification
 
@@ -109,7 +117,7 @@ Full controlled trial methodology and complete historical logs are documented in
 
 ### Architecture Overview
 
-Built around official MTR `4.1.0-beta.2`, the `0.4.8` runtime operates in four decoupled layers across 18 Mixins/Accessors (`13` common + `5` official; detailed in [docs/TECHNICAL_PRINCIPLES.md](docs/TECHNICAL_PRINCIPLES.md) and [docs/RUNTIME_DESIGN.md](docs/RUNTIME_DESIGN.md)):
+Built around official MTR `4.1.0-beta.2`, the `0.4.9` runtime operates in four decoupled layers across 18 Mixins/Accessors (`13` common + `5` official; detailed in [docs/TECHNICAL_PRINCIPLES.md](docs/TECHNICAL_PRINCIPLES.md) and [docs/RUNTIME_DESIGN.md](docs/RUNTIME_DESIGN.md)):
 
 1. **Exact Binary Identity Gate (`CompatibilityPlugin` / `BinaryFingerprint`)**: Streams the active MTR JAR SHA-256 during Mixin `onLoad` and throws `MixinInitialisationError` before registration if bytes differ from the target manifest.
 2. **Two-Level Bounded Single-Flight Scheduling (`GenerationWorkCache`)**: Evaluates L1 `(providerIdentity, modelId, textureId, flipV)` path keys before opening streams, decoding, or hashing; limits concurrent parse work via a fair `2 + 64` semaphore queue and lightweight descriptor suppliers; releases read permits before L2 Blockbench content-alias waiters attach; keeps `.obj` scoped per-path (`StreamedObjCache`) to isolate `.mtl` materials; retires generations atomically on reload.
@@ -149,7 +157,7 @@ python -X utf8 -m minecraft_testkit test
 | Document | Topic |
 | :--- | :--- |
 | [docs/TECHNICAL_PRINCIPLES.md](docs/TECHNICAL_PRINCIPLES.md) | Comprehensive Chinese technical principles, architecture diagrams, controlled trial design & all trial results (`v0.1.1`–`0.4.8`) |
-| [docs/releases/v0.4.8.md](docs/releases/v0.4.8.md) | Bilingual (`EN` / `zh-CN`) release notes for `v0.4.8` |
+| [docs/releases/v0.4.9.md](docs/releases/v0.4.9.md) · [v0.4.8.md](docs/releases/v0.4.8.md) | Bilingual (`EN` / `zh-CN`) release notes for `v0.4.9` & `v0.4.8` |
 | [docs/RUNTIME_DESIGN.md](docs/RUNTIME_DESIGN.md) | Detailed runtime contract & concurrency invariants (`0.4.7+`) |
 | [docs/SUPPORT.md](docs/SUPPORT.md) · [docs/INSTALL.md](docs/INSTALL.md) | Exact binary compatibility matrix, installation & rollback |
 | [BUILDING.md](BUILDING.md) · [docs/CI_CD.md](docs/CI_CD.md) | Reproducible builds, protected `main` rules & release pipeline |

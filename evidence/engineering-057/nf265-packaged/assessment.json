@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "cases": [
+    {
+      "target": "official-nf265",
+      "mode": "faults",
+      "pid": 27448,
+      "exit_code": 0,
+      "artifact_sha256": "3239b9395719da0dc8fd75b13584a7f410b880a6f27bb698af1af5e984c07c08",
+      "passed": true,
+      "jfr_sha256": "0aecf4184313b791ab7962ae721a061145ca93eb0b5c161264d723c2c20e30c6",
+      "jfr_summary_exit": 0,
+      "lifecycle_checks": 24,
+      "strict_resource_checks": 18,
+      "obj_input_checks": 27,
+      "settled_workspace": true
+    },
+    {
+      "target": "official-nf265",
+      "mode": "mismatch",
+      "pid": 3344,
+      "exit_code": 1,
+      "artifact_sha256": "3239b9395719da0dc8fd75b13584a7f410b880a6f27bb698af1af5e984c07c08",
+      "passed": true,
+      "jfr_sha256": "ffe85bae403eb9eac100be6503eb6b143c5dd3591e5b1e3669637954488244ad",
+      "jfr_summary_exit": 0,
+      "rejected_before_registration": true
+    }
+  ],
+  "scope": "Exact 0.4.9 NF265 artifact packaged lifecycle, resource and OBJ checks, settled workspace, native stop with owned exit 0, readable JFR and separate wrong-binary rejection. Reload endurance (0.4.8 engineering-056) and controlled performance remain separate gates."
+}

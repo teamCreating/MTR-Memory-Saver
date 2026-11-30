@@ -37,11 +37,11 @@ Windows runner 在 checkout 前启用其临时环境的 Git 长路径支持。�
 先将版本和代码通过 main 的 PR/CI，再创建与版本完全一致的标签，例如：
 
 ```powershell
-git tag v0.4.8
-git push origin v0.4.8
+git tag -a v0.4.9 -m "MTR Memory Saver v0.4.9"
+git push origin v0.4.9
 ```
 
-`release.yml` 检查标签等于 v + modVersion，且标签提交属于 main；随后重新执行完整 CI、验证全部官方 ZIP 与清单、校验包内 JAR 指纹。全部成功才创建 GitHub pre-release 并上传 ZIP 与校验和。既有 release 不自动覆盖。
+`release.yml` 检查标签等于 v + modVersion，且标签提交属于 main；随后重新执行完整 CI、验证全部官方 ZIP 与清单、校验包内 JAR 指纹。全部成功才创建 GitHub Release 并上传 ZIP 与校验和（正式标签发布为 `Latest`，带 `-*` 后缀标签发布为 `pre-release`；若存在 `docs/releases/<tag>.md` 则以其作为发布说明）。既有 release 不自动覆盖。
 
 手动运行 Release 是演练：只允许选择 main，执行相同构建和资产校验，不创建标签或 GitHub Release。因此可以测试 CD 而无需发布当前候选。
 

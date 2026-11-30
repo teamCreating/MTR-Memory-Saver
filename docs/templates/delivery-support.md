@@ -1,6 +1,6 @@
 # {{modName}} support and artifact identity
 
-This is a development candidate for **{{target}}**, version **{{version}}**.
+Scoped client release for **{{target}}**, version **{{version}}**.
 
 Required: Minecraft **{{minecraft}}**, Java **{{java}}**, NeoForge
 **{{neoForge}} exactly**, and MTR **{{mtrVersion}}**.
