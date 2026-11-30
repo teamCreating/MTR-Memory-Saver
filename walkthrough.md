@@ -824,3 +824,11 @@ engineering-056/nf265-reload20保留40个选定record闭包、所有literal inpu
 清理主分支中的 750 个 Python 路径。python-debugging-tools 的提交 81b07ade0d0c2ce1fff1ff2d83f39599707db69b 保留相同的仓库路径和 Git 对象，提供逐文件清单。Gradle 构建继续使用主分支源和配置。构建、Python 回归及发布校验的相关步骤通过共用 action 将固定版本的 Python 文件恢复到临时 runner 的索引和工作区，保留历史清单所需的跟踪语义。更新双语首页及开发文档指向工具工作树。
 
 在验证工作树移除全部 750 个路径后执行实际恢复命令，确认恢复后的 Git 变化为零。核对了 682 个历史脚本、11 个测试样例、354 项 Python 回归、官方 NF265 构建矩阵、v0.4.9 发布引用守卫及 20 次重载历史证据离线复核。此次调整通过常规 CI 和受保护 main 的 PR 交付。
+
+## 2026-12-01T00:55:04.280760+08:00 — 规范产物命名为 mtr-memory-saver-版本号-mtr版本号-mc版本号-加载器版本号 并接入分离工具分支
+
+按用户要求将发行产物与独立 JAR 命名规范统一为 `mtr-memory-saver-<version>-mtr<mtrVersion>-mc<mcVersion>-<loader><loaderVersion>`（本次 `0.4.9` `official-nf265` 对应为 `mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265`），并与主分支已合入的 `python-debugging-tools` 拆分结构保持一致：
+
+- 将更新后的 `tools/ci.py` 与 `tests/test_ci.py` 推送至 `python-debugging-tools` 分支（提交 `550db7219bee9f16aefc0a9c752224b53c2e3b01`，全量 `682` 索引校验与 `354` 项 Python 测试通过），并在本分支更新 [.github/python-tools-revision](.github/python-tools-revision) 引用的固定提交 ID。
+- 修改 [build.gradle](build.gradle)（统一 `jar`、`buildManifest`、`verifyRelease`、`bundleReadme`、`releaseBundle`、`probeJar`/`probeManifest` 命名并新增 `releaseJar` 任务将独立 `.jar` 复制至 `build/releases/`）与 [.github/workflows/build.yml](.github/workflows/build.yml)（保留 `restore-python-tools` 并产出上传 `.zip`、`.jar` 与各自 `.sha256`）；编译产出的 JAR 字节与 SHA-256 保持不变（`3239b9395719da0dc8fd75b13584a7f410b880a6f27bb698af1af5e984c07c08`）。
+- 同步更新 [README.md](README.md)、[README.zh-CN.md](README.zh-CN.md)、[v0.4.9.md](docs/releases/v0.4.9.md) 与 [CI_CD.md](docs/CI_CD.md)，通过 CI 后随 PR 合入 `main` 并刷新线上 `v0.4.9` 附件与官网下载链接。

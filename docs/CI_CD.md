@@ -13,7 +13,7 @@ main 经 PR 合入；自动 push 更新工作分支。提交作者和 walkthroug
 - Linux、Windows Server 2022 分别运行 Python 工具测试。涉及 Python 的构建和发布步骤从 `.github/python-tools-revision` 指定的不可变提交恢复 Python 文件，再用当前检出的产品配置运行。
 - 统一入口 `python -m minecraft_testkit verify` 校验历史脚本索引和样例来源，再由 `python -m minecraft_testkit test` 运行 `tests/` 回归；历史冻结脚本不会被批量执行。
 - 从目标矩阵选出官方目标，在 Linux、Windows 分别构建、运行 Java 和独立观察器测试、校验发行包。
-- Linux 生成官方目标 ZIP、构建身份清单和 ZIP SHA-256，作为14天保留的 Actions artifacts；各平台保留测试报告，包括失败报告。
+- Linux 生成按 `mtr-memory-saver-<version>-mtr<mtrVersion>-mc<mcVersion>-<loader><loaderVersion>` 命名的官方目标 `.zip`、直接可用 `.jar`、构建身份清单及对应 `.sha256`，作为 14 天保留的 Actions artifacts；各平台保留测试报告，包括失败报告。
 - 固定名称 CI 汇总全部任务。任何失败、取消或跳过的必需任务都会使检查失败。
 
 Windows runner 在 checkout 前启用其临时环境的 Git 长路径支持。实际原生进程身份读取仅在其已限定的平台运行；Windows Server CI 不继承 Windows 10 build19045 的运行资格，也不替代游戏验收。
@@ -50,7 +50,7 @@ git tag -a v0.4.9 -m "MTR Memory Saver v0.4.9"
 git push origin v0.4.9
 ```
 
-`release.yml` 检查标签等于 v + modVersion，且标签提交属于 main；随后重新执行完整 CI、验证全部官方 ZIP 与清单、校验包内 JAR 指纹。全部成功才创建 GitHub Release 并上传 ZIP 与校验和（正式标签发布为 `Latest`，带 `-*` 后缀标签发布为 `pre-release`；若存在 `docs/releases/<tag>.md` 则以其作为发布说明）。既有 release 不自动覆盖。
+`release.yml` 检查标签等于 v + modVersion，且标签提交属于 main；随后重新执行完整 CI、验证全部官方 `.zip`/`.jar` 与清单、校验包内及独立 JAR 指纹。全部成功才创建 GitHub Release 并上传 `.zip`、`.jar` 与对应 `.sha256`（正式标签发布为 `Latest`，带 `-*` 后缀标签发布为 `pre-release`；若存在 `docs/releases/<tag>.md` 则以其作为发布说明）。既有 release 不自动覆盖。
 
 手动运行 Release 是演练：只允许选择 main，执行相同构建和资产校验，不创建标签或 GitHub Release。因此可以测试 CD 而无需发布当前候选。
 
