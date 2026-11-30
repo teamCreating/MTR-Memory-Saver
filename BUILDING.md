@@ -25,10 +25,6 @@ first use. For offline use, supply that exact JAR with `-PmtrJar=<path>`. v6 has
 configured public source and always needs an explicit audited JAR. Gradle itself
 also needs cached dependencies when run offline (`--offline`).
 
-The optional Python entry point `python tools/build_vehicle_memory_mod.py --target
-official-nf265` forwards to Gradle. Its historical instance/feature path requires
-`--legacy` and is not a stable release build.
-
 ## Outputs and verification
 
 `build/libs/` contains the target-named JAR and `.build.json` identity manifest.
@@ -39,6 +35,19 @@ updating a dependency requires a matrix change and fresh validation.
 
 ```powershell
 ./gradlew.bat test
+```
+
+## Python tools and regression tests
+
+The [Python script catalogue](https://github.com/teamCreating/MTR-Memory-Saver/blob/python-debugging-tools/PYTHON_DEBUGGING_TOOLS.md) describes the tooling, tests, and
+historical Python sources in the [tooling branch](https://github.com/teamCreating/MTR-Memory-Saver/tree/python-debugging-tools). For the exact
+version used by the current checkout's CI, use a dedicated worktree:
+
+```powershell
+$toolRevision = (Get-Content -LiteralPath .github/python-tools-revision -Raw).Trim()
+git fetch --no-tags origin $toolRevision
+git worktree add --detach ../mtr-memory-saver-python $toolRevision
+Set-Location ../mtr-memory-saver-python
 python -m pip install -r requirements-test.txt
 python -m minecraft_testkit verify
 python -m minecraft_testkit test
@@ -49,8 +58,11 @@ the historical script catalog; [Minecraft MCP](docs/MINECRAFT_MCP.md) is a futur
 extension plan. Unit tests run without a game instance. Runtime acceptance is
 separate: it must
 identify its input packs, world, target binaries, heap and process, exercise actual
-Mixin application and verify completed reload epochs. Historical instance helpers
-remain available under `tools/legacy/` for reproducing earlier reports.
+Mixin application and verify completed reload epochs.
+
+In the tooling worktree, run `python tools/build_vehicle_memory_mod.py --target official-nf265`
+to invoke Gradle. Historical instance builds use the explicit `--legacy`
+option with the original release inputs.
 
 The native reference audits and paired benchmark are documented in
 [tools/acceptance/README.md](tools/acceptance/README.md). `probeJar` creates a
@@ -60,7 +72,7 @@ separate optional client observation tool; ordinary bundles exclude it.
 
 `src/main/resources/` provides pack format 34 metadata, locale descriptions and the
 512-pixel icon. The generated loader/Mixin/target metadata comes from the matrix.
-Optional `requirements-artwork.txt` supplies Pillow for `tools/render_pack_icon.py`;
+Optional `requirements-artwork.txt` supplies Pillow for the tooling branch's `tools/render_pack_icon.py`;
 normal builds use the committed PNG and need no artwork/Python dependencies.
 
 See [SUPPORT.md](docs/SUPPORT.md), [INSTALL.md](docs/INSTALL.md), the

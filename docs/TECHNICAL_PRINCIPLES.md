@@ -283,7 +283,7 @@ flowchart LR
 3. **AB/BA 交替、A/A 对照与无探针校准**：按对轮换 `AB`/`BA` 顺序以抵消时间趋势；单独运行 `A/A` 对照度量噪声带宽，同时检验观察器及 Profiler 的额外内存和耗时开销是否处于预算内。
 4. **基于 `native-invalid-model` 的逐次归因（[native-diagnostic-review.json](../config/native-diagnostic-review.json)）**：官方 MTR `4.1.0-beta.2` 默认空 `RailResource` 会输出一条关于 `transparent.png` 的 `Invalid model!` 日志。协议不使用日志字符串白名单过滤，而是捕获 `native-invalid-model.jsonl` 校验线程、栈深、MTR 调用者索引与返回实例，要求每个完整原生世代恰好 1:1 匹配；其余未归因报错或 OOM 直接判资格不通过。
 5. **中立观察器 `1.0.3` 与防截断日志校验**：对比双方运行字节 SHA-256 完全一致的中立观察器 JAR。针对早先 `1.0.1/1.0.2` 下 `ReplaceFileW` 并发读取竞态（[publisher-race](../evidence/engineering-049/publisher-race/README.md)），`1.0.3` 改用 Windows `FileRenameInfoEx`（`REPLACE_IF_EXISTS | POSIX_SEMANTICS`）原位更新；离线验证核查进程 PID、创建时间顺序及 `latest.log` 逐前缀长度与 SHA-256。
-6. **非参数置信区间与失败样本保留**：配对变化按 `100 * (B / A - 1)` 计算（零基线指标如 Full GC 用差值），置信区间由精确二项符号检验反演。在 6 对、95% 置信度下，双侧区间即观测配对差的最小至最大值；3 对无有限双侧边界，必判 `inconclusive`；A/A 检验须使整个置信区间落入容差带内。所有 OOM、超时和异常样本均保留在全量结果中；面临并发负载怀疑时，另由 [client_outlier_analysis.py](../tools/client_outlier_analysis.py) 输出配对 Tukey `1.5 × IQR` 与留一对敏感性并行报告。
+6. **非参数置信区间与失败样本保留**：配对变化按 `100 * (B / A - 1)` 计算（零基线指标如 Full GC 用差值），置信区间由精确二项符号检验反演。在 6 对、95% 置信度下，双侧区间即观测配对差的最小至最大值；3 对无有限双侧边界，必判 `inconclusive`；A/A 检验须使整个置信区间落入容差带内。所有 OOM、超时和异常样本均保留在全量结果中；面临并发负载怀疑时，另由 [client_outlier_analysis.py](https://github.com/teamCreating/MTR-Memory-Saver/blob/81b07ade0d0c2ce1fff1ff2d83f39599707db69b/tools/client_outlier_analysis.py) 输出配对 Tukey `1.5 × IQR` 与留一对敏感性并行报告。
 
 ### 4.2 三套配对试验协议
 
@@ -442,7 +442,7 @@ flowchart LR
 | **观察器+空闲 Spark vs Probe-Off** | 稳态私有 `−0.310%` | — | — | `±10%` | 通过 |
 
 - **Spark 稳态采样分析**：稳态期间渲染线程主要耗时位于 `LWJGL JNI.invokeV`（帧率同步与 GL 调度，`41.83%–66.07%`）与纹理上传/绘制（`nglTexSubImage2D`、`nglDrawElements`），MTR 模组 CPU 占比为 `1.90%–2.70%`；服务端线程 `94.50%–95.67%` 处于 `Unsafe.park`；`MTR-memory-parse` 线程池 `100.0%` 空闲。由于 `v0.3.0` 基线已具备 96 MiB 文本 LRU，稳态私有内存主要由渲染资源和 JVM 基础内存支配，`0.4.8` 未能在稳态私有内存上进一步降低 10%。
-- **宿主机并发负载的事后敏感性分析（`2026-11-23`）**：由于该批次采样期间存在并发主机负载，使用 [client_outlier_analysis.py](../tools/client_outlier_analysis.py) 运行事后检验：
+- **宿主机并发负载的事后敏感性分析（`2026-11-23`）**：由于该批次采样期间存在并发主机负载，使用 [client_outlier_analysis.py](https://github.com/teamCreating/MTR-Memory-Saver/blob/81b07ade0d0c2ce1fff1ff2d83f39599707db69b/tools/client_outlier_analysis.py) 运行事后检验：
   1. 每组样本数为 `2`（低于 `minimum_group_samples = 6`），Tukey `1.5 × IQR` 筛查返回 `insufficient_replicates`（0 对被排除）；
   2. 留一对敏感性重算（分别移除 Pair 1–4 后的中位变化为 `+10.279% / −0.268%`、`+9.401% / −0.296%`、`+14.311% / −0.042%`、`+11.757% / −0.065%`）仍均处于验收门限之外。加载变慢的因果归因因缺少宿主机同期 CPU/磁盘遥测而判 `inconclusive`，`0.4.8` 整客户端性能验收保持不通过。
 

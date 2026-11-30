@@ -1,5 +1,7 @@
 # Python 工具与历史脚本入口
 
+脚本源码及[逐文件用途](https://github.com/teamCreating/MTR-Memory-Saver/blob/python-debugging-tools/PYTHON_DEBUGGING_TOOLS.md)见 `python-debugging-tools` 分支。下面的 Python 路径和本目录中的相关使用示例均以[工具工作树](../BUILDING.md#python-tools-and-regression-tests)为起点。
+
 可维护的命令行工具继续保留在此目录，路径也是现有启动计划和 source pins 的组成部分。
 Python 回归测试已从 `tools/test_*.py` 移到 [tests/](../tests/README.md)。
 `test_suite.py` 仅保留旧全量 unittest discovery 的标准兼容入口，测试本体不重复存放。

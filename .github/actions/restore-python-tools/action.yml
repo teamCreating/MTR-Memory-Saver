@@ -1,0 +1,11 @@
+name: Restore pinned Python tools
+description: Populate only the Python sources from the revision selected by this checkout
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        revision="$(tr -d '\r\n' < .github/python-tools-revision)"
+        [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+        git fetch --no-tags --depth=1 origin "$revision"
+        git restore --source="$revision" --staged --worktree -- ':(glob)**/*.py'

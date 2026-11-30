@@ -103,7 +103,7 @@ Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/R
 
 ### Independent Offline Verification
 
-Every failure log, rejected optimization experiment (`v0.1.2`, `v0.2.3`–`v0.2.5`, `inconclusive` trials), and passing run is hash-indexed under `evidence/`. You can cryptographically replay the sealed `0.4.8` NF265 20-reload dataset read-only (no Minecraft instance required):
+Every failure log, rejected optimization experiment (`v0.1.2`, `v0.2.3`–`v0.2.5`, `inconclusive` trials), and passing run is hash-indexed under `evidence/`. From the [Python tools branch](https://github.com/teamCreating/MTR-Memory-Saver/tree/python-debugging-tools), you can replay the sealed `0.4.8` NF265 20-reload dataset read-only (no Minecraft instance required):
 
 ```powershell
 python -X utf8 evidence/engineering-056/nf265-reload20/verify_sealed.py
@@ -137,11 +137,9 @@ Requires a **Java 21 JDK** (`JAVA_HOME`). No live Minecraft launcher instance or
 
 # Build installable release ZIP + .build.json manifest in build/releases/
 ./gradlew.bat releaseBundle
-
-# Run Python tool kit verification and regression suite (requires requirements-test.txt)
-python -X utf8 -m minecraft_testkit verify
-python -X utf8 -m minecraft_testkit test
 ```
+
+Use the [Python tools guide](BUILDING.md#python-tools-and-regression-tests) to run the offline evidence checks and 354 Python regressions. See the [script catalogue](https://github.com/teamCreating/MTR-Memory-Saver/blob/python-debugging-tools/PYTHON_DEBUGGING_TOOLS.md) for individual file purposes.
 
 ### Repository Layout
 
@@ -149,8 +147,8 @@ python -X utf8 -m minecraft_testkit test
 - `src/targets/official/java/` — Official MTR `4.1.0-beta.2` target adapters (`StreamedObjCache`, `ResourceTextReadMixin`, `VertexColorMixin`, etc.)
 - `src/targets/v6/java/` — Historical custom `Performance v6` ABI target (currently paused)
 - `config/` — Authoritative build matrix (`targets.json`) and frozen experiment policies
-- `evidence/` & `performance/` — Immutable, hash-indexed failure/pass captures with offline `verify_sealed.py` replay scripts
-- `tools/` & `tests/` — Acceptance harnesses, JFR/Spark exporters, and 354 Python regression tests
+- `evidence/` & `performance/` — Immutable, hash-indexed failure/pass captures
+- [`python-debugging-tools`](https://github.com/teamCreating/MTR-Memory-Saver/tree/python-debugging-tools) — Python acceptance harnesses, analysis tools, regression tests and historical replay scripts
 
 ### Documentation & License
 

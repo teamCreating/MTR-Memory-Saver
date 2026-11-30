@@ -22,6 +22,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: ./.github/actions/restore-python-tools
       - name: Validate version and protected-main ancestry
         id: release
         run: python3 tools/ci.py release-ref >> "$GITHUB_OUTPUT"
@@ -44,6 +45,7 @@ jobs:
           pattern: release-*
           path: release-assets
           merge-multiple: true
+      - uses: ./.github/actions/restore-python-tools
       - name: Verify every official bundle and checksum
         run: python3 tools/ci.py verify-assets release-assets
 
