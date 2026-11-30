@@ -35,8 +35,8 @@ The **`0.4.9`** formal release targets **`official-nf265`** (`config/targets.jso
 
 ### Install in 3 Steps
 
-1. Download **`mtr-memory-saver-official-nf265-0.4.9.zip`** from [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.9) (see [v0.4.9 Release Notes](docs/releases/v0.4.9.md)).
-2. Extract **`mtr-memory-saver-official-nf265-0.4.9.jar`** into your client's `mods/` folder alongside exact **NeoForge `21.1.265`** and **Official MTR `4.1.0-beta.2`**.
+1. Download **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar`** directly (or **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.zip`** with its manifest/README) from [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.9) (see [v0.4.9 Release Notes](docs/releases/v0.4.9.md)).
+2. Place **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar`** into your client's `mods/` folder alongside exact **NeoForge `21.1.265`** and **Official MTR `4.1.0-beta.2`**.
 3. Keep your existing ZIPs inside `resourcepacks/` (no pack modification needed) and set at least `-Xmx3072M` (`3 GiB`).
 
 ### Safety & Rollback

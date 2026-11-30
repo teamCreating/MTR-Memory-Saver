@@ -35,8 +35,8 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 
 ### 三步安装
 
-1. 前往 [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.9) 下载 **`mtr-memory-saver-official-nf265-0.4.9.zip`**（更新详情见 [0.4.9 发布说明](docs/releases/v0.4.9.md)）。
-2. 解压出内部的 **`mtr-memory-saver-official-nf265-0.4.9.jar`**，连同精确版本 **NeoForge `21.1.265`** 与 **官方 MTR `4.1.0-beta.2`** 一并放入客户端 `mods/` 目录。
+1. 前往 [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.9) 直接下载 **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar`**（或下载含清单的 **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.zip`**，更新详情见 [0.4.9 发布说明](docs/releases/v0.4.9.md)）。
+2. 将 **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar`** 连同精确版本 **NeoForge `21.1.265`** 与 **官方 MTR `4.1.0-beta.2`** 一并放入客户端 `mods/` 目录。
 3. 资源包继续原样留在 `resourcepacks/` 目录无需修改，并将客户端最大堆设至至少 `-Xmx3072M`（`3 GiB`）。
 
 ### 安全与回退机制
