@@ -32,16 +32,19 @@ class ReleaseTest(unittest.TestCase):
         self.git("commit", "-m", "Fixture main")
         self.git("update-ref", "refs/remotes/origin/main", "HEAD")
 
-    def bundle(self, target, *, version="0.8.1", bad_jar=False):
+    def bundle(self, target, *, version="0.8.1", bad_jar=False, bad_standalone_jar=False):
+        stem = ci.artifact_stem(self.matrix, "0.8.1", target)
+        jar_name = stem + ".jar"
         jar = b"fixture companion bytes"
         identity = {"target": target, "version": version, "java": self.matrix["java"],
                     "neoForge": self.matrix["targets"][target]["neoForge"],
                     "mtrSha256": self.matrix["mtr"]["official"]["sha256"],
-                    "artifact": "companion.jar", "sha256": hashlib.sha256(jar).hexdigest()}
-        path = self.assets / (target + ".zip")
+                    "artifact": jar_name, "sha256": hashlib.sha256(jar).hexdigest()}
+        path = self.assets / (stem + ".zip")
         with zipfile.ZipFile(path, "w") as archive:
-            archive.writestr("companion.jar", b"changed" if bad_jar else jar)
-            archive.writestr("companion.build.json", json.dumps(identity))
+            archive.writestr(jar_name, b"changed" if bad_jar else jar)
+            archive.writestr(stem + ".build.json", json.dumps(identity))
+        (self.assets / jar_name).write_bytes(b"tampered" if bad_standalone_jar else jar)
         return path
 
     def test_metadata_uses_current_official_matrix_and_property_version(self):
@@ -49,6 +52,10 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(version, "0.8.1")
         self.assertEqual(targets, sorted(matrix["releaseTargets"]))
         self.assertTrue(all(matrix["targets"][t]["variant"] != "v6" for t in targets))
+        self.assertEqual(
+            ci.artifact_stem(matrix, "0.4.9", "official-nf265"),
+            "mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265",
+        )
         (self.root / "gradle.properties").write_text("modVersion=1.0.0\n", encoding="utf-8")
         with self.assertRaises(ValueError):
             ci.configuration(self.root)
@@ -82,21 +89,26 @@ class ReleaseTest(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             ci.release_ref("push", "refs/tags/v0.8.1", self.root)
 
-    def test_complete_bundles_pass_and_missing_target_or_changed_zip_fails(self):
+    def test_complete_bundles_pass_and_missing_target_or_changed_zip_or_jar_fails(self):
         _, _, targets = ci.configuration(self.root)
         for target in targets:
             self.bundle(target)
         ci.checksums(self.assets)
         self.assertEqual(ci.verify_assets(self.assets, self.root), targets)
-        path = self.assets / (targets[0] + ".zip")
+        stem = ci.artifact_stem(self.matrix, "0.8.1", targets[0])
+        path = self.assets / (stem + ".zip")
         original = path.read_bytes()
         path.write_bytes(original + b"tampered")
         with self.assertRaisesRegex(ValueError, "checksum"):
             ci.verify_assets(self.assets, self.root)
         path.write_bytes(original)
         path.unlink()
-        path.with_suffix(".zip.sha256").unlink()
+        (self.assets / (stem + ".zip.sha256")).unlink()
         with self.assertRaises(ValueError):
+            ci.verify_assets(self.assets, self.root)
+        self.bundle(targets[0], bad_standalone_jar=True)
+        ci.checksums(self.assets)
+        with self.assertRaisesRegex(ValueError, "Standalone JAR"):
             ci.verify_assets(self.assets, self.root)
 
     def test_rehashed_bundle_cannot_hide_wrong_version_or_jar(self):

@@ -27,6 +27,16 @@ def configuration(root=ROOT):
     return matrix, versions[0], targets
 
 
+def artifact_stem(matrix, version, target_name):
+    target = matrix["targets"][target_name]
+    mc_version = matrix["minecraft"]
+    mtr_raw = str(matrix["mtr"][target["variant"]]["version"])
+    mtr_version = mtr_raw.removesuffix(f"-mc{mc_version}")
+    loader_name = target.get("loader") or "neoforge"
+    loader_version = target.get("loaderVersion") or target["neoForge"]
+    return f"mtr-memory-saver-{version}-mtr{mtr_version}-mc{mc_version}-{loader_name}{loader_version}"
+
+
 def release_ref(event, ref, root=ROOT):
     _, version, _ = configuration(root)
     tag = "v" + version
@@ -46,22 +56,26 @@ def digest(path):
 
 def checksums(directory):
     archives = sorted(directory.glob("*.zip"))
-    if not archives:
-        raise ValueError("No release bundles were built.")
-    for archive in archives:
-        archive.with_suffix(".zip.sha256").write_text(digest(archive) + "  " + archive.name + "\n", encoding="utf-8")
+    jars = sorted(directory.glob("*.jar"))
+    if not archives or not jars:
+        raise ValueError("Both release bundles and standalone JARs must be built.")
+    for item in archives + jars:
+        Path(str(item) + ".sha256").write_text(digest(item) + "  " + item.name + "\n", encoding="utf-8")
 
 
 def verify_assets(directory, root=ROOT):
     matrix, version, targets = configuration(root)
     archives = sorted(directory.glob("*.zip"))
-    expected_checksums = {path.name + ".sha256" for path in archives}
-    if {p.name for p in directory.iterdir()} != {p.name for p in archives} | expected_checksums:
+    jars = sorted(directory.glob("*.jar"))
+    if not archives or not jars:
+        raise ValueError("Both release bundles and standalone JARs are required.")
+    expected_checksums = {path.name + ".sha256" for path in archives + jars}
+    if {p.name for p in directory.iterdir()} != {p.name for p in archives + jars} | expected_checksums:
         raise ValueError("Release assets contain missing or unexpected files.")
     found = set()
     for archive in archives:
         expected = digest(archive) + "  " + archive.name + "\n"
-        if archive.with_suffix(".zip.sha256").read_text(encoding="utf-8") != expected:
+        if Path(str(archive) + ".sha256").read_text(encoding="utf-8") != expected:
             raise ValueError("Bundle checksum mismatch: " + archive.name)
         with zipfile.ZipFile(archive) as bundle:
             names = bundle.namelist()
@@ -77,11 +91,20 @@ def verify_assets(directory, root=ROOT):
             if (identity["java"] != matrix["java"] or identity["neoForge"] != matrix["targets"][target]["neoForge"]
                     or identity["mtrSha256"] != matrix["mtr"]["official"]["sha256"]):
                 raise ValueError("Bundle target differs from the audited matrix.")
+            stem = artifact_stem(matrix, version, target)
+            if archive.name != stem + ".zip":
+                raise ValueError("Unexpected bundle filename: " + archive.name)
             artifact = identity["artifact"]
-            if Path(artifact).name != artifact or hashlib.sha256(bundle.read(artifact)).hexdigest() != identity["sha256"]:
+            if artifact != stem + ".jar" or Path(artifact).name != artifact or hashlib.sha256(bundle.read(artifact)).hexdigest() != identity["sha256"]:
                 raise ValueError("Companion JAR differs from its build manifest.")
+            standalone_jar = directory / artifact
+            if not standalone_jar.is_file() or digest(standalone_jar) != identity["sha256"]:
+                raise ValueError("Standalone JAR missing or differs from its build manifest.")
+            expected_jar_sum = identity["sha256"] + "  " + artifact + "\n"
+            if Path(str(standalone_jar) + ".sha256").read_text(encoding="utf-8") != expected_jar_sum:
+                raise ValueError("Standalone JAR checksum mismatch: " + artifact)
             found.add(target)
-    if found != set(targets):
+    if found != set(targets) or len(jars) != len(targets):
         raise ValueError("All official targets must be present before publication.")
     return sorted(found)
 
