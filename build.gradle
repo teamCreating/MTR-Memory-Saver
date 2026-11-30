@@ -165,12 +165,15 @@ tasks.register('generateMetadata') {
         new File(output, 'META-INF/neoforge.mods.toml').setText("""modLoader="lowcodefml"
 loaderVersion="[4,)"
 license="MIT"
+issueTrackerURL="https://github.com/teamCreating/MTR-Memory-Saver/issues"
 [[mods]]
 modId="${matrix.modId}"
 version="${project.version}"
 displayName="${matrix.modName}"
+displayURL="https://github.com/teamCreating/MTR-Memory-Saver"
 authors="A-BenLi06"
-description="Shared resource loading for Minecraft Transit Railway."
+description='''Client-side memory optimization companion for Official MTR 4.1.0-beta.2.
+Cuts 16-pack startup heap from 12+ GiB OOM down to 3 GiB (-Xmx3072M) and passes 20 consecutive F3+T reloads via lossless 36B vertex packing, streaming snapshots, and bounded LRU caching, without changing models, textures, or gameplay.'''
 logoFile="pack.png"
 logoBlur=false
 [[dependencies.${matrix.modId}]]
@@ -302,7 +305,7 @@ MTR SHA-256: `${mtr.sha256}`.
 
 See [installation and rollback](docs/INSTALL.md), [support and validation scope](docs/SUPPORT.md) and [license](LICENSE).
 The adjacent build JSON records the companion JAR hash and build inputs.
-This is a development candidate; full-pack performance and long-session acceptance remain separate.
+Scoped release for official MTR 4.1.0-beta.2 on NeoForge 21.1.265; whole-client 48-JVM performance, 2-hour route, and full-catalog interaction checks remain separate gates.
 """, 'UTF-8')
     }
 }
