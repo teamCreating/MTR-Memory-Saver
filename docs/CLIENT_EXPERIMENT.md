@@ -12,7 +12,7 @@ or unit-testing these tools.
 ## Controls and qualification
 
 Prepare four never-launched templates using
-[packaged_client.py](../tools/packaged_client.py): baseline/plain,
+[packaged_client.py](https://github.com/teamCreating/MTR-Memory-Saver/blob/81b07ade0d0c2ce1fff1ff2d83f39599707db69b/tools/packaged_client.py): baseline/plain,
 baseline/profile, candidate/plain and candidate/profile. Both arms must use the
 same exact official MTR, loader, JDK runtime bytes, libraries and loader metadata,
 configuration and default configuration inventories, ordered resource archives,

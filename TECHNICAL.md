@@ -56,7 +56,7 @@ texture resolution or remove vertices. `.bbmodel` requests are intercepted at
 path. Resource-text interception can still affect other text read through the
 targeted native resource helper.
 
-The [builder](tools/build_vehicle_memory_mod.py) first selects common sources,
+The [builder](https://github.com/teamCreating/MTR-Memory-Saver/blob/81b07ade0d0c2ce1fff1ff2d83f39599707db69b/tools/build_vehicle_memory_mod.py) first selects common sources,
 applies platform overrides, then replaces or adds explicitly requested feature
 sources. Later selections can replace an earlier class with the same filename.
 Reading only `src/main/java/` therefore does not describe v0.3.0.

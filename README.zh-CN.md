@@ -103,7 +103,7 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 
 ### 独立离线复核
 
-所有失败日志、否决方案（`v0.1.2`、`v0.2.3`–`v0.2.5`、`inconclusive` 裁决）及通过记录均已按 SHA-256 归档在 `evidence/`。无需准备游戏实例，即可只读离线重放 `0.4.8` NF265 20 次重载封存证据：
+所有失败日志、否决方案（`v0.1.2`、`v0.2.3`–`v0.2.5`、`inconclusive` 裁决）及通过记录均已按 SHA-256 归档在 `evidence/`。在 [Python 工具分支](https://github.com/teamCreating/MTR-Memory-Saver/tree/python-debugging-tools)中即可只读离线重放 `0.4.8` NF265 20 次重载封存证据：
 
 ```powershell
 python -X utf8 evidence/engineering-056/nf265-reload20/verify_sealed.py
@@ -137,11 +137,9 @@ python -X utf8 evidence/engineering-056/nf265-reload20/verify_sealed.py
 
 # 在 build/releases/ 生成可分发安装包 ZIP
 ./gradlew.bat releaseBundle
-
-# 运行 Python 工具检验与回归测试（需安装 requirements-test.txt）
-python -X utf8 -m minecraft_testkit verify
-python -X utf8 -m minecraft_testkit test
 ```
+
+离线证据校验及 354 项 Python 回归的运行方法见 [Python 工具指南](BUILDING.md#python-tools-and-regression-tests)。每个文件的用途见[脚本清单](https://github.com/teamCreating/MTR-Memory-Saver/blob/python-debugging-tools/PYTHON_DEBUGGING_TOOLS.md)。
 
 ### 目录结构
 
@@ -149,8 +147,8 @@ python -X utf8 -m minecraft_testkit test
 - `src/targets/official/java/` — 官方 MTR `4.1.0-beta.2` 专属目标实现（`StreamedObjCache`、`ResourceTextReadMixin`、`VertexColorMixin` 等）
 - `src/targets/v6/java/` — 历史定制 `Performance v6` ABI 适配代码（目前暂停）
 - `config/` — 权威构建矩阵（`targets.json`）与冻结试验配置
-- `evidence/` 与 `performance/` — 哈希索引封存的成功与失败实机记录及 `verify_sealed.py` 离线校验脚本
-- `tools/` 与 `tests/` — 实机验收工具、JFR/Spark 导出器及 354 项 Python 回归测试
+- `evidence/` 与 `performance/` — 哈希索引封存的成功与失败实机记录
+- [`python-debugging-tools`](https://github.com/teamCreating/MTR-Memory-Saver/tree/python-debugging-tools) — Python 实机验收工具、分析脚本、回归测试及历史重放源码
 
 ### 文档导航与协议
 

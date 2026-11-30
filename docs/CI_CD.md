@@ -10,7 +10,7 @@ main 经 PR 合入；自动 push 更新工作分支。提交作者和 walkthroug
 
 `build.yml` 在分支 push、指向 main 的 PR、merge group、手动运行或发布流程调用时执行：
 
-- Linux、Windows Server 2022 分别运行 Python 工具测试。
+- Linux、Windows Server 2022 分别运行 Python 工具测试。涉及 Python 的构建和发布步骤从 `.github/python-tools-revision` 指定的不可变提交恢复 Python 文件，再用当前检出的产品配置运行。
 - 统一入口 `python -m minecraft_testkit verify` 校验历史脚本索引和样例来源，再由 `python -m minecraft_testkit test` 运行 `tests/` 回归；历史冻结脚本不会被批量执行。
 - 从目标矩阵选出官方目标，在 Linux、Windows 分别构建、运行 Java 和独立观察器测试、校验发行包。
 - Linux 生成官方目标 ZIP、构建身份清单和 ZIP SHA-256，作为14天保留的 Actions artifacts；各平台保留测试报告，包括失败报告。
@@ -19,6 +19,15 @@ main 经 PR 合入；自动 push 更新工作分支。提交作者和 walkthroug
 Windows runner 在 checkout 前启用其临时环境的 Git 长路径支持。实际原生进程身份读取仅在其已限定的平台运行；Windows Server CI 不继承 Windows 10 build19045 的运行资格，也不替代游戏验收。
 
 完整工具测试安装 `requirements-test.txt` 的固定依赖，并使用仓库内两份已按 `config/legacy-baselines.json` 校验的原始0.3.0 JAR。它们是历史身份适配的测试输入，不属于当前发行产物。临时目录夹具先解析成真实路径，再生成日志头，避免 Windows 短路径别名破坏同实例校验。
+
+## Python 工具版本
+
+[脚本清单](https://github.com/teamCreating/MTR-Memory-Saver/blob/python-debugging-tools/PYTHON_DEBUGGING_TOOLS.md)保存在 `python-debugging-tools` 分支。CI 复用
+`.github/actions/restore-python-tools`，仅从主分支记录的完整提交 ID 恢复 Python 路径。
+这一步也将文件记入临时 runner 的 Git 索引，供历史清单的 `git ls-files` 校验使用。
+更新工具时，先在工具分支提交并推送，再用 PR 更新
+[`.github/python-tools-revision`](../.github/python-tools-revision) 并通过 CI。
+工具改动涉及新配置、样例或清单时，同步更新产品分支的相应文件。
 
 ## main 保护
 

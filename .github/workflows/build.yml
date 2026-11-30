@@ -26,6 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/restore-python-tools
       - id: config
         run: python3 tools/ci.py matrix >> "$GITHUB_OUTPUT"
 
@@ -46,6 +47,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/restore-python-tools
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
@@ -87,6 +89,8 @@ jobs:
       - name: Build, test and verify official artifacts (Windows)
         if: runner.os == 'Windows'
         run: ./gradlew.bat releaseBundle verifyNeutralProbe -Ptarget=${{ matrix.target }} --console=plain --stacktrace
+      - uses: ./.github/actions/restore-python-tools
+        if: runner.os == 'Linux'
       - name: Create bundle checksums
         if: runner.os == 'Linux'
         run: python3 tools/ci.py checksums build/releases

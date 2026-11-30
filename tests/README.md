@@ -1,6 +1,6 @@
 # Python 回归测试
 
-当前测试集中在本目录，使用仓库内开发包 `minecraft_testkit` 运行。从仓库根目录执行：
+当前测试集中在本目录，使用仓库内开发包 `minecraft_testkit` 运行。以下命令在[工具工作树](../BUILDING.md#python-tools-and-regression-tests)的根目录执行：[逐文件用途](https://github.com/teamCreating/MTR-Memory-Saver/blob/python-debugging-tools/PYTHON_DEBUGGING_TOOLS.md)。
 
 ```powershell
 .venv/Scripts/python.exe -m pip install -r requirements-test.txt
