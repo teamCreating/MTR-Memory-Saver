@@ -31,7 +31,7 @@ The **`0.4.9`** formal release targets **`official-nf265`** (`config/targets.jso
 | Minecraft / Java | `1.21.1` (Client only) · Java `21` |
 | NeoForge | `21.1.265` (exact) |
 | Official MTR `4.1.0-beta.2` SHA-256 | `ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa` |
-| Released Companion JAR (`0.4.9`) SHA-256 | `3239b9395719da0dc8fd75b13584a7f410b880a6f27bb698af1af5e984c07c08` |
+| Released Companion JAR (`0.4.9`) SHA-256 | `3d2a1407745085a5646f0765b38f66442fdb56be2d22b7e366b7ab6407e8e34c` |
 
 ### Install in 3 Steps
 
@@ -53,7 +53,7 @@ See [docs/INSTALL.md](docs/INSTALL.md) and [docs/SUPPORT.md](docs/SUPPORT.md) fo
 | :---: | :---: | :---: |
 | ![Mods Screen](evidence/engineering-057/screenshots/v049-mods-screen.png) | ![F3 3072MB](evidence/engineering-057/screenshots/v049-ingame-f3-3gb.png) | ![In-World Train](evidence/engineering-057/screenshots/v049-ingame-train.png) |
 
-Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/README.md](evidence/engineering-057/screenshots/README.md).
+Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/README.md](evidence/engineering-057/screenshots/README.md) (captured on pre-icon-refresh `0.4.9` JAR `3239b939...`; Java runtime under `src/` is identical).
 
 ---
 
@@ -89,10 +89,10 @@ Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/R
 
 ### Current Validation Scope (Honest Boundaries)
 
-#### Verified for `0.4.9` (`official-nf265`, JAR `3239b939...`)
+#### Verified for `0.4.9` (`official-nf265`, JAR `3d2a1407...`)
 
 - **Headless Java & Python Suites**: `106` Java unit/regression tests (including `-Xmx64M` streaming vs `String.join` OOM controls), `682` historical script index checks, and `354` Python tool tests pass.
-- **Packaged Client & Fault Injection (`engineering-057`)**: Exact `0.4.9` `NeoForge 21.1.265` packaged client passes `24` lifecycle + `18` strict-resource + `27` OBJ checks (`69` total), clean workspace settlement, readable JFR, and same-version wrong-MTR JAR exit code `1` ([engineering-057/nf265-packaged](evidence/engineering-057/nf265-packaged/README.md)); live `-Xmx3072M` Mods screen and 16-pack world (`1,092` declarations / `1,091` IDs) captures pass with clean exits ([engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)).
+- **Packaged Client & Fault Injection (`engineering-058`)**: Exact icon-updated `0.4.9` `NeoForge 21.1.265` packaged client (JAR `3d2a1407...`) passes `24` lifecycle + `18` strict-resource + `27` OBJ checks (`69` total), clean workspace settlement (`exit 0`), readable JFR, and same-version wrong-MTR JAR exit code `1` ([engineering-058/nf265-packaged](evidence/engineering-058/nf265-packaged/README.md)); live `-Xmx3072M` Mods screen and 16-pack world (`1,092` declarations / `1,091` IDs) captures were sealed prior to the `pack.png` refresh on `3239b939...` ([engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)).
 - **20-Reload Endurance (`3 GiB` Heap, `0.4.8` Runtime Parity)**: Runtime Java classes under `src/` are unchanged from `0.4.8` (`920c1f83...`), which passed `20 / 20` consecutive full 16-pack native `F3+T` reloads in a fresh `-Xms512M -Xmx3072M` G1 JVM (`epochs 3–22`, `19` intermediate dual-clock `>= 60 s` windows, `14/14` post-20 samples over `65.003 s`, clean `Alt+F4` exit `0`, readable `213,901,766`-byte JFR), independently verified via `verify_sealed.py` (`607` payloads).
 
 #### Not Yet Certified / Open Gates
