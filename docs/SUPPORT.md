@@ -1,6 +1,6 @@
 # Support and artifact identity
 
-Updated: 2026-11-30 (UTC+08:00).
+Updated: 2026-12-01 (UTC+08:00).
 
 Minecraft **1.21.1**, Java **21**, client only. The authoritative build targets and
 fingerprints are in [config/targets.json](../config/targets.json).
@@ -8,16 +8,18 @@ fingerprints are in [config/targets.json](../config/targets.json).
 | Target preset | MTR binary | NeoForge | 0.4.x status |
 | --- | --- | --- | --- |
 | `official-nf248` | Official 4.1.0-beta.2 | 21.1.248 exactly | Historical build/evidence target; excluded from the 0.4.8/0.4.9 release selection |
-| `official-nf265` (default) | Same official binary | 21.1.265 exactly | **0.4.9** scoped formal release (`3239b939...`): 106 Java tests, 69 packaged checks, wrong-binary rejection, 16-pack `-Xmx3072M` world/Mods captures passed; identical `src/` runtime passed 20 consecutive reloads in 0.4.8; whole-client performance and complete gameplay acceptance remain pending |
+| `official-nf265` (default) | Same official binary | 21.1.265 exactly | **0.4.9** scoped formal release (`3d2a1407...`): 106 Java tests, 69 packaged checks (`engineering-058`), wrong-binary rejection, and pre-icon-refresh 16-pack `-Xmx3072M` world/Mods captures (`engineering-057`); identical `src/` runtime passed 20 consecutive reloads in 0.4.8; whole-client performance and complete gameplay acceptance remain pending |
 | `v6-nf248` | Audited custom Performance v6 | 21.1.248 exactly | Historical 0.4.2 client smoke/GPU cycles; new validation paused |
 | `v6-nf265` | Same custom v6 binary | 21.1.265 exactly | Historical development candidate; new validation paused |
 
 The current release is **0.4.9**, with only `official-nf265` selected for release.
 The exact tested JAR SHA-256 is
-`3239b9395719da0dc8fd75b13584a7f410b880a6f27bb698af1af5e984c07c08`.
-[0.4.9 packaged checks](../evidence/engineering-057/nf265-packaged/README.md) and
-[0.4.9 in-game screenshots](../evidence/engineering-057/screenshots/README.md)
-bind this exact artifact. Runtime Java sources are unchanged from the earlier 0.4.8 pre-release (`920c1f833b6f173c7443ff5956493b779acfeceb293fa640817a459985db3f5b`), whose
+`3d2a1407745085a5646f0765b38f66442fdb56be2d22b7e366b7ab6407e8e34c`.
+[0.4.9 packaged checks](../evidence/engineering-058/nf265-packaged/README.md) binds this
+exact icon-updated artifact, while
+[0.4.9 in-game screenshots](../evidence/engineering-057/screenshots/README.md) (and prior
+`3239b939...` packaged logs under `evidence/engineering-057/nf265-packaged/`) remain
+sealed from the pre-icon-refresh build of the identical Java sources. Runtime Java sources are unchanged from the earlier 0.4.8 pre-release (`920c1f833b6f173c7443ff5956493b779acfeceb293fa640817a459985db3f5b`), whose
 [packaged checks](../evidence/engineering-056/nf265-packaged/README.md) and
 [closed twenty-reload proof](../evidence/engineering-056/nf265-reload20/README.md)
 remain archived under `evidence/engineering-056/` (`release decision`: [here](../evidence/engineering-056/release-decision/README.md)). Whole-client 48-JVM performance, ETW/PresentMon frame timing, two-hour route endurance, and full-catalog interaction checks remain separate pending gates.
