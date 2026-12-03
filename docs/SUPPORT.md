@@ -21,6 +21,11 @@ all 69 checks on `21.1.268`. The 3 GiB clients on both loaders enter the same
 16-pack world with 1,092 vehicle declarations and 1,091 distinct IDs. See the
 [version-bound evidence](../evidence/engineering-059/README.md).
 
+Fabric 1.21.1 passed 20 consecutive full-pack Minecraft resource reloads at the
+same 3 GiB heap limit. Each pass used the acceptance probe's engine control and
+included at least 60 seconds of fresh settled observations on both clocks.
+[Reload evidence](../evidence/engineering-059/fabric-1.21.1/engine-reloads-validation.json)
+
 Separate compatibility builds for Minecraft 1.21.4 pass 69 packaged checks on
 NeoForge `21.4.161` and Fabric Loader `0.20.1`, using the corresponding official
 MTR 4.1.0-beta.2 JAR for each loader. The 1.21.4 tests used the base fixture.
