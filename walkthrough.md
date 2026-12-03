@@ -848,3 +848,9 @@ Windows Actions 在短路径别名下运行 `%TEMP%`。验收日志测试夹具�
 ## 2026-12-03T21:19:44+08:00 — 按构建目标解析 Gradle 加载器插件
 
 发布分支 Ubuntu NeoForge 作业在解析 Fabric Loom 时连续两次失败。Gradle 即使在 `apply false` 下也会提前解析插件。现在由目标矩阵在 settings 阶段建立单个插件别名，NeoForge 只解析 ModDevGradle，Fabric 才加载 Loom 及探针重映射任务类型。Windows 上对两个目标重新执行打包、Java 回归和探针任务，两个产品 JAR 的 SHA-256 都与实机记录一致。
+
+## 2026-12-03T21:58:13+08:00 — 封存 Fabric 1.21.1 的 20 次全包引擎重载
+
+Fabric 1.21.1 的 0.4.10 正式候选在 PID 51076、3 GiB 堆与同一批 16 包下完成 20/20 次 Minecraft 原生资源重载，对应 MTR epoch 2–21。全程每轮有 1,092 个声明、1,091 个不同车辆 ID。外部和 Java 最短稳定区间分别为 60.047 秒和 60.001 秒。独立复放校验 21 份日志捕获、20 对原生回执、每轮稳定样本及关闭后仍匹配的模组与资源包指纹。JVM 正常保存退出 0，157,747,955 字节 JFR 可读。
+
+由于窗口控制超时，验收探针调用 `Minecraft.reloadResourcePacks()`，键盘 `F3+T` 单独保留为待验证触发方式。程序化重载的证据见 [Fabric 重载复核](evidence/engineering-059/fabric-1.21.1/engine-reloads-validation.json)。候选构建的 Windows 和 Ubuntu 门禁均已通过。

@@ -33,6 +33,24 @@ The packaged exit receipts bind the PID and launch SHA to the exit status
 returned by the parent process's wait. Their `timestamp` was sampled when the
 wait began. The JFR summaries and game observations retain their own clocks.
 
+## Fabric 1.21.1 full-pack reload endurance
+
+One client ran all 16 packs with a 3 GiB maximum heap and passed 20 consecutive
+Minecraft resource reloads. All 20 matched distinct MTR render-thread epochs
+2–21, 1,092 native vehicle declarations, and 1,091 distinct vehicle IDs. The
+shortest stable post-reload interval was 60.047 seconds on the external clock
+and 60.001 seconds on the Java clock. Independent replay verified all 21 native
+log captures, including startup. The client saved the world and exited 0.
+The JDK read the complete 157,747,955-byte JFR successfully.
+
+The isolated acceptance probe called `Minecraft.reloadResourcePacks()` because
+desktop window control was unavailable. The recorded trigger is the engine
+request, and keyboard input has a separate acceptance check. The replay retains
+the offline account lookup failure and the known empty default-rail diagnostic.
+[Reload records](fabric-1.21.1/engine-reloads.json),
+[independent verification](fabric-1.21.1/engine-reloads-validation.json),
+[observations](fabric-1.21.1/engine-reload-samples.jsonl.gz)
+
 ## Minecraft 1.21.4 compatibility
 
 The same 0.4.10 product source, separately compiled and packaged for Minecraft
