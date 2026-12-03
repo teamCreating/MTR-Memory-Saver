@@ -832,3 +832,9 @@ engineering-056/nf265-reload20保留40个选定record闭包、所有literal inpu
 - 新增 `official-fabric` 构建，以 Fabric Loader `0.20.1`、Fabric API `0.116.17+1.21.1` 和对应的官方 MTR `4.1.0-beta.2` 为验收配置。Gradle 9.5.1 与 Fabric Loom 1.16.3 负责 remap。共用 Mixin 按调用目标和命中数匹配各加载器生成的 lambda，保留精确的 MTR JAR 校验。同步沿用主分支 0.4.9 最新图标及其封存证据。
 - 两个平台各通过 106 项 Java 回归，NeoForge 的独立观察器另通过 27 项，Python 全套通过 359 项。NeoForge 的同一产物在 `21.1.265` 和 `21.1.268` 各通过 69 项实机检查，退出码均为 0。`21.1.265` 的错包进程在注册前退出 1。Fabric 实机通过同样的 69 项。证据按产物 SHA-256 记录。
 - NeoForge 3 GiB 实例加载全部 16 包并进入测试存档，观察到 1,092 个车辆声明与 1,091 个不同 ID。外部和 JVM 两个时钟均连续稳定超过 60 秒。窗口控制超时后另外准备只随验收探针打包的 Minecraft 资源重载、截图和退出请求。其回执与实际键盘 `F3+T` 验收分别记录。
+
+## 2026-12-03T20:49:41+08:00 — 绑定 Fabric 打包验收并修复 Windows CI 路径夹具
+
+Fabric 在等待加载遮罩消失后重新运行同一套实机用例，24 项生命周期、18 项资源、27 项 OBJ 均通过。候选 JAR 字节未变化。独立错包进程使用 Fabric Loader 的无界面选项，保留真实的注册前退出码 1。两份关闭后的 JFR 均可读。将 Fabric 加入 0.4.10 发行矩阵并绑定 [打包验收](evidence/engineering-059/fabric-1.21.1/assessment.json)。
+
+Windows Actions 在短路径别名下运行 `%TEMP%`。验收日志测试夹具现在生成与生产启动器一致的规范 `file:` URI，本机用目录联接复现并通过目标用例，日志完整性约束沿用原规则。

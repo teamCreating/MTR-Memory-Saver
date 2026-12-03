@@ -15,6 +15,12 @@ The Minecraft 1.21.1 candidate builds against Java 21 and the official MTR
 | `official-nf265` | NeoForge `21.1.265` | `21.1.265` through the `21.1` patch line |
 | `official-fabric` | Fabric Loader `0.20.1` | Fabric Loader `0.20.1` or later and Fabric API |
 
+Both release candidates pass 106 Java regression checks and 69 packaged client
+checks with an independent wrong-binary rejection. The NeoForge JAR also passes
+all 69 checks on `21.1.268`. The 3 GiB clients on both loaders enter the same
+16-pack world with 1,092 vehicle declarations and 1,091 distinct IDs. See the
+[version-bound evidence](../evidence/engineering-059/README.md).
+
 ## Published releases
 
 | Target preset | MTR binary | NeoForge | 0.4.x status |

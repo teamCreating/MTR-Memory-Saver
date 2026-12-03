@@ -155,7 +155,7 @@ class NativeLogStreamTest(unittest.TestCase):
             path.write_bytes(raw)
             profile[key] = logs.sha(raw)
         plan = {"instance": str(self.instance), "loader_profile": profile_id}
-        flag = "-Dlog4j.configurationFile="+xml.as_uri()
+        flag = "-Dlog4j.configurationFile="+xml.resolve().as_uri()
         command = ["java", flag, "-cp", os.pathsep.join(str(path) for path in (loader, core, mojang)),
                    profile["main_class"], "--gameDir", str(self.instance), "--version", profile_id]
         launch = {"command": command}
