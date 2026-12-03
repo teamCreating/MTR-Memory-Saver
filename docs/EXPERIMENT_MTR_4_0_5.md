@@ -44,4 +44,5 @@ a separate Minecraft resource reload. The reported heap and Windows process
 memory are independently sampled medians. Fixture resource reads are audited
 separately from the paired measurements.
 [Fixture catalogue](../evidence/mtr-4.0.5-exp1/fixture-catalogue.json),
-[native audit results](../evidence/mtr-4.0.5-exp1/runtime-audits.json)
+[native audit results](../evidence/mtr-4.0.5-exp1/runtime-audits.json),
+[paired experiment results](../evidence/mtr-4.0.5-exp1/README.md)
