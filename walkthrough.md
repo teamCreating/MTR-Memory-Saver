@@ -863,3 +863,7 @@ Windows Actions 在短路径别名下运行 `%TEMP%`。验收日志测试夹具�
 ## 2026-12-03T21:07:14+08:00 — 准备供主分支审查的 0.4.10 提交
 
 从当前发布基线创建独立分支，保留主分支的 Python 工具恢复流程。CI 固定到已验证的工具提交，发行矩阵包含 Minecraft 1.21.1 的两个候选产物。
+
+## 2026-12-03T21:19:44+08:00 — 按构建目标解析 Gradle 加载器插件
+
+发布分支 Ubuntu NeoForge 作业在解析 Fabric Loom 时连续两次失败。Gradle 即使在 `apply false` 下也会提前解析插件。现在由目标矩阵在 settings 阶段建立单个插件别名，NeoForge 只解析 ModDevGradle，Fabric 才加载 Loom 及探针重映射任务类型。Windows 上对两个目标重新执行打包、Java 回归和探针任务，两个产品 JAR 的 SHA-256 都与实机记录一致。

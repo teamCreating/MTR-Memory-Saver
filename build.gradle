@@ -3,22 +3,20 @@ import groovy.json.JsonSlurper
 import java.security.MessageDigest
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
-import net.fabricmc.loom.task.RemapJarTask
 
 plugins {
     id 'java'
-    id 'net.neoforged.moddev' version '2.0.148' apply false
-    id 'net.fabricmc.fabric-loom-remap' version '1.16.3' apply false
+    alias(loaderPlugins.plugins.selected) apply false
 }
 
-def matrix = new JsonSlurper().parse(file('config/targets.json'))
-def targetName = providers.gradleProperty('target').getOrElse(matrix.default)
+def buildTarget = gradle.ext.memorySaverTarget
+def matrix = buildTarget.matrix
+def targetName = buildTarget.name
 def target = matrix.targets[targetName]
-if (target == null) throw new GradleException("Unknown target '${targetName}'. Choose ${matrix.targets.keySet()}.")
 def mtr = matrix.mtr[target.mtr ?: target.variant]
 def minecraftVersion = target.minecraft ?: matrix.minecraft
 def packFormat = target.packFormat ?: matrix.packFormat
-def loaderName = target.loader ?: 'neoforge'
+def loaderName = buildTarget.loader
 def loaderVersion = target.loaderVersion ?: target.neoForge
 def fabricTarget = loaderName == 'fabric'
 def loaderRange = fabricTarget ? ">=${loaderVersion}" : target.neoForgeRange ?: "[${loaderVersion}]"
@@ -36,7 +34,7 @@ if (!(version ==~ /0\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?/)) {
 group = matrix.javaPackage
 base.archivesName = "${rootProject.name}-${targetName}"
 
-apply plugin: fabricTarget ? 'net.fabricmc.fabric-loom-remap' : 'net.neoforged.moddev'
+apply plugin: buildTarget.pluginId
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(matrix.java as int)
 repositories { mavenCentral() }
@@ -547,13 +545,19 @@ def probeClassesJar = tasks.register(fabricTarget ? 'probeDevJar' : 'probeJar', 
     from(sourceSets.probe.output)
     from('LICENSE')
 }
-def probeJar = fabricTarget ? tasks.register('probeJar', RemapJarTask) {
-    inputFile = probeClassesJar.flatMap { it.archiveFile }
-    archiveFileName = "${releaseArtifactStem}-acceptance-probe.jar"
-    destinationDirectory = layout.buildDirectory.dir('libs')
-    classpath.from(sourceSets.main.output)
-    addNestedDependencies = false
-} : probeClassesJar
+def probeJar = probeClassesJar
+if (fabricTarget) {
+    // Only the Fabric build has Loom on its plugin classpath.
+    def remapTaskType = plugins.getPlugin(buildTarget.pluginId).class.classLoader
+            .loadClass('net.fabricmc.loom.task.RemapJarTask').asSubclass(AbstractArchiveTask)
+    probeJar = tasks.register('probeJar', remapTaskType) {
+        inputFile = probeClassesJar.flatMap { it.archiveFile }
+        archiveFileName = "${releaseArtifactStem}-acceptance-probe.jar"
+        destinationDirectory = layout.buildDirectory.dir('libs')
+        classpath.from(sourceSets.main.output)
+        addNestedDependencies = false
+    }
+}
 tasks.register('probeManifest') {
     dependsOn probeJar, tasks.named('buildManifest')
     inputs.file(probeJar.flatMap { it.archiveFile })
