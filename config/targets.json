@@ -1,6 +1,7 @@
 {
   "default": "official-nf265",
-  "releaseTargets": ["official-nf265"],
+  "buildTargets": ["official-nf265", "official-fabric"],
+  "releaseTargets": ["official-nf265", "official-fabric"],
   "minecraft": "1.21.1",
   "java": 21,
   "packFormat": 34,
@@ -13,6 +14,11 @@
       "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
       "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/9SDO8rYc/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar"
     },
+    "official-fabric": {
+      "version": "4.1.0-beta.2",
+      "sha256": "5da075f7d63daea89da17348ace0959a0c216cbaf14a322d063a64bec44aae94",
+      "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/JSuVAgAb/MTR-fabric-4.1.0-beta.2%2B1.21.1.jar"
+    },
     "v6": {
       "version": "4.1.0-beta.2-mc1.21.1-performance-v6",
       "sha256": "8bd419bd798c2ab2fa03e08850409387804fdeb2e4f2987c66b9984236263585",
@@ -21,7 +27,11 @@
   },
   "targets": {
     "official-nf248": {"variant": "official", "neoForge": "21.1.248"},
-    "official-nf265": {"variant": "official", "neoForge": "21.1.265"},
+    "official-nf265": {"variant": "official", "neoForge": "21.1.265", "neoForgeRange": "[21.1.265,21.2)"},
+    "official-fabric": {
+      "variant": "official", "mtr": "official-fabric",
+      "loader": "fabric", "loaderVersion": "0.20.1", "fabricApi": "0.116.17+1.21.1"
+    },
     "v6-nf248": {"variant": "v6", "neoForge": "21.1.248"},
     "v6-nf265": {"variant": "v6", "neoForge": "21.1.265"}
   },

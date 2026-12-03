@@ -1,15 +1,19 @@
 package site.benli06;
 
 import static org.junit.jupiter.api.Assertions.*;
-import java.util.HashSet;
-import java.util.Set;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Handle;
 import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.InvokeDynamicInsnNode;
@@ -26,7 +30,8 @@ class NativeProviderContractTest {
         try (var input = getClass().getClassLoader().getResourceAsStream("org/mtr/client/CustomResourceLoader.class")) {
             assertNotNull(input);
             ClassNode type = new ClassNode(); new ClassReader(input).accept(type, 0);
-            Set<String> actual = new HashSet<>(); int providers = 0;
+            Map<String, Set<String>> callers = new HashMap<>();
+            int providers = 0;
             for (var method : type.methods) {
                 for (var instruction : method.instructions) {
                     if (!(instruction instanceof InvokeDynamicInsnNode dynamic)
@@ -38,23 +43,27 @@ class NativeProviderContractTest {
                     assertEquals(Opcodes.H_INVOKESTATIC, implementation.getTag());
                     assertEquals("org/mtr/client/CustomResourceLoader", implementation.getOwner());
                     assertEquals("readResource", implementation.getName());
-                    assertEquals("(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/String;", implementation.getDesc());
+                    assertEquals(Type.getMethodDescriptor(Type.getType(String.class), Type.getType(ResourceLocation.class)),
+                            implementation.getDesc());
                     AbstractInsnNode next = instruction.getNext();
                     while (next != null && next.getOpcode() < 0) next = next.getNext();
                     assertInstanceOf(MethodInsnNode.class, next);
                     MethodInsnNode call = (MethodInsnNode) next;
-                    assertTrue(actual.add(method.name + "|" + call.owner + "|" + call.name + call.desc));
+                    assertTrue(callers.computeIfAbsent(call.owner + "|" + call.name + call.desc, ignored -> new HashSet<>())
+                            .add(method.name));
                 }
             }
             assertEquals(5, providers);
             String converter = "org/mtr/legacy/resource/CustomResourcesConverter|";
             String convert = "convert(Lorg/mtr/libraries/com/google/gson/JsonObject;Lorg/mtr/resource/ResourceProvider;)Lorg/mtr/resource/CustomResources;";
-            assertEquals(Set.of(
-                    "reload|org/mtr/resource/RailResource|<init>(Ljava/lang/String;Ljava/lang/String;Lorg/mtr/resource/ResourceProvider;)V",
-                    "reload|" + converter + "convertRails(Ljava/util/function/Consumer;Lorg/mtr/resource/ResourceProvider;)V",
-                    "reload|" + converter + "convertObjects(Ljava/util/function/Consumer;Lorg/mtr/resource/ResourceProvider;)V",
-                    "lambda$reload$8|" + converter + convert,
-                    "lambda$reload$10|" + converter + convert), actual);
+            var converterLambdas = callers.remove(converter + convert);
+            assertNotNull(converterLambdas);
+            assertEquals(2, converterLambdas.size());
+            assertTrue(converterLambdas.stream().allMatch(name -> name.matches("lambda\\$reload\\$[0-9]+")));
+            assertEquals(Map.of(
+                    "org/mtr/resource/RailResource|<init>(Ljava/lang/String;Ljava/lang/String;Lorg/mtr/resource/ResourceProvider;)V", Set.of("reload"),
+                    converter + "convertRails(Ljava/util/function/Consumer;Lorg/mtr/resource/ResourceProvider;)V", Set.of("reload"),
+                    converter + "convertObjects(Ljava/util/function/Consumer;Lorg/mtr/resource/ResourceProvider;)V", Set.of("reload")), callers);
         }
     }
 }

@@ -2,8 +2,8 @@
 
 Scoped client release for **{{target}}**, version **{{version}}**.
 
-Required: Minecraft **{{minecraft}}**, Java **{{java}}**, NeoForge
-**{{neoForge}} exactly**, and MTR **{{mtrVersion}}**.
+Required: Minecraft **{{minecraft}}**, Java **{{java}}**,
+**{{loaderRequirement}}**, and MTR **{{mtrVersion}}**.
 
 MTR SHA-256: `{{mtrSha256}}`.
 Companion SHA-256: `{{artifactSha256}}`.

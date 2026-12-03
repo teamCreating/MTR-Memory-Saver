@@ -840,3 +840,26 @@ engineering-056/nf265-reload20保留40个选定record闭包、所有literal inpu
 - **源图与 `pack.png` 更新**：将用户提供的 `512x512` 像素风 `MTR` 内存条 + `CM` 角标图像保存为无损 PNG [artwork/pack-icon-source.png](artwork/pack-icon-source.png)（`528,508` B，SHA-256 `27c78cb6b5f13c0f996712bfbedeba87360906856edb2c9173093497c1c378e7`），经 `tools/render_pack_icon.py` 生成 [src/main/resources/pack.png](src/main/resources/pack.png)（`512x512` RGBA PNG，`608,900` B，SHA-256 `bff0021a4d8982abd4a98cf952edfba4670fd8f30ceea43f90f5754b8a9597a8`），更新 [artwork/README.md](artwork/README.md) 并同步替换官网 `public/images/mod/logo.png`。
 - **重构建与 `engineering-058` 实机打包校验**：在基于 `origin/main` 的干净工作树使用 JDK 21 完成 `clean test jar buildManifest verifyRelease probeJar probeManifest -Ptarget=official-nf265`，新产物 `mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar`（`708,922` B，SHA-256 `3d2a1407745085a5646f0765b38f66442fdb56be2d22b7e366b7ab6407e8e34c`）内嵌新版 `pack.png`（`bff0021a...`）。随后在独立隔离客户端完成 `faults`（PID `33896`，退出码 `0`，24 生命周期 + 18 严格资源 + 27 OBJ 共 `69` 项检查全通过，工作区归零，JFR `9f0707cb...` 可读）与 `mismatch`（PID `15276`，退出码 `1`，注册前 `MixinInitialisationError` 拦截，JFR `6e935015...` 可读），归档于 [evidence/engineering-058/nf265-packaged](evidence/engineering-058/nf265-packaged/README.md)（`assessment.json` SHA-256 `497cf6d8b8574a687300c587c6abdbf2ec7966d83b5e43c3d7a3433a9600f2a2`）并更新 [config/delivery-evidence.json](config/delivery-evidence.json)。`releaseBundle`、`releaseJar`、`verifyRelease`、`verifyNeutralProbe` 与 `tools/ci.py verify-assets` 均通过（ZIP `709,278` B，SHA-256 `f3593ba7b6a04ed113ae9214d6b8d6bb255f3dde7a0aa898f5ded197126fa4bd`，`docs/VALIDATION.json` 为 `verified-packaged-scope`）。
 - **Mods 页面重采说明与文档同步**：尝试在无交互会话采集新版 Mods 页面 `F2` 截图因系统前台焦点不可用（`fg=0`）而如实停止且未造假，保留 [evidence/engineering-057/screenshots](evidence/engineering-057/screenshots/README.md) 同源码换标前截图并明确标注；同步更新 [README.md](README.md)、[README.zh-CN.md](README.zh-CN.md)、[SUPPORT.md](docs/SUPPORT.md) 与 [v0.4.9.md](docs/releases/v0.4.9.md)。
+
+## 2026-12-03T20:35:00+08:00 — 准备 0.4.10 跨加载器候选版
+
+- `official-nf265` 继续以 NeoForge `21.1.265` 构建，产品依赖声明放宽为 `[21.1.265,21.2)`，同时保持 Minecraft `1.21.1` 与官方 MTR 二进制指纹校验。Maven 版本解析实测接受 `21.1.265` 至 `21.1.268`。
+- 新增 `official-fabric` 构建，以 Fabric Loader `0.20.1`、Fabric API `0.116.17+1.21.1` 和对应的官方 MTR `4.1.0-beta.2` 为验收配置。Gradle 9.5.1 与 Fabric Loom 1.16.3 负责 remap。共用 Mixin 按调用目标和命中数匹配各加载器生成的 lambda，保留精确的 MTR JAR 校验。同步沿用主分支 0.4.9 最新图标及其封存证据。
+- 两个平台各通过 106 项 Java 回归，NeoForge 的独立观察器另通过 27 项，Python 全套通过 359 项。NeoForge 的同一产物在 `21.1.265` 和 `21.1.268` 各通过 69 项实机检查，退出码均为 0。`21.1.265` 的错包进程在注册前退出 1。Fabric 实机通过同样的 69 项。证据按产物 SHA-256 记录。
+- NeoForge 3 GiB 实例加载全部 16 包并进入测试存档，观察到 1,092 个车辆声明与 1,091 个不同 ID。外部和 JVM 两个时钟均连续稳定超过 60 秒。窗口控制超时后另外准备只随验收探针打包的 Minecraft 资源重载、截图和退出请求。其回执与实际键盘 `F3+T` 验收分别记录。
+
+## 2026-12-03T20:49:41+08:00 — 绑定 Fabric 打包验收并修复 Windows CI 路径夹具
+
+Fabric 在等待加载遮罩消失后重新运行同一套实机用例，24 项生命周期、18 项资源、27 项 OBJ 均通过。候选 JAR 字节未变化。独立错包进程使用 Fabric Loader 的无界面选项，保留真实的注册前退出码 1。两份关闭后的 JFR 均可读。将 Fabric 加入 0.4.10 发行矩阵并绑定 [打包验收](evidence/engineering-059/fabric-1.21.1/assessment.json)。
+
+Windows Actions 在短路径别名下运行 `%TEMP%`。验收日志测试夹具现在生成与生产启动器一致的规范 `file:` URI，本机用目录联接复现并通过目标用例，日志完整性约束沿用原规则。
+
+## 2026-12-03T21:06:00+08:00 — 记录 Minecraft 1.21.4 兼容性与 NeoForge 重载
+
+用当前 0.4.10 共用源码构建 Minecraft 1.21.4 的独立测试产物。官方 MTR 4.1.0-beta.2 分别在 NeoForge 21.4.161 和 Fabric Loader 0.20.1 + Fabric API 0.119.4+1.21.4 通过 69 项用例并退出 0。两个同版本错包均在资源重载前退出 1，四份 JFR 可读。兼容性测试使用基础夹具和 46 号资源包格式，23 个缺失的原版音频文件及测试边界见 [1.21.4 验证](evidence/engineering-059/minecraft-1.21.4/README.md)。发行矩阵保留两个 Minecraft 1.21.1 目标。
+
+另保存 NeoForge 21.1.265 全 16 包在 3 GiB 下的三次原生引擎重载，逐轮匹配 MTR 渲染线程回执及双时钟至少 60 秒稳定观测。为给 Fabric 的连续验收释放本机资源，NeoForge 观察器在三轮后停止。已发出的下一轮完成后，客户端正常保存退出，最终 JFR 可读。发布候选包的独立 JAR、ZIP 与校验和均通过资产验证，Windows 和 Linux 的候选 CI 均通过。
+
+## 2026-12-03T21:07:14+08:00 — 准备供主分支审查的 0.4.10 提交
+
+从当前发布基线创建独立分支，保留主分支的 Python 工具恢复流程。CI 固定到已验证的工具提交，发行矩阵包含 Minecraft 1.21.1 的两个候选产物。

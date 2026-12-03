@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "cases": [
+    {
+      "target": "official-fabric",
+      "mode": "faults",
+      "pid": 39020,
+      "exit_code": 0,
+      "artifact_sha256": "fd6e4b9b0407abdb0cdb20dfdb1ce55573d685983b9ee729f69eea8803069085",
+      "runtime_loader": "fabric",
+      "runtime_loader_version": "0.20.1",
+      "expected_mtr_sha256": "5da075f7d63daea89da17348ace0959a0c216cbaf14a322d063a64bec44aae94",
+      "installed_mods": [
+        {
+          "filename": "fabric-api-0.116.17+1.21.1.jar",
+          "sha256": "79ac44b40780acbd884b34c50be1e39af682847e5f5cb3b1fddeeaa768dce800",
+          "role": "dependency"
+        },
+        {
+          "filename": "MTR-fabric-4.1.0-beta.2+1.21.1.jar",
+          "sha256": "5da075f7d63daea89da17348ace0959a0c216cbaf14a322d063a64bec44aae94",
+          "role": "mtr"
+        },
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-fabric0.20.1-acceptance-probe.jar",
+          "sha256": "5a0b76c928c1a173aec13404368368c1268e41836e3f20ecd31444afa68cda29",
+          "role": "probe"
+        },
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-fabric0.20.1.jar",
+          "sha256": "fd6e4b9b0407abdb0cdb20dfdb1ce55573d685983b9ee729f69eea8803069085",
+          "role": "companion"
+        }
+      ],
+      "passed": true,
+      "jfr_bytes": 4752346,
+      "jfr_sha256": "5c568205667d92e49e73b96a9a070ec66c274bd29f92986d60d7533f388ba507",
+      "jfr_summary_exit": 0,
+      "lifecycle_checks": 24,
+      "strict_resource_checks": 18,
+      "obj_input_checks": 27,
+      "settled_workspace": true
+    },
+    {
+      "target": "official-fabric",
+      "mode": "mismatch",
+      "pid": 21768,
+      "exit_code": 1,
+      "artifact_sha256": "fd6e4b9b0407abdb0cdb20dfdb1ce55573d685983b9ee729f69eea8803069085",
+      "runtime_loader": "fabric",
+      "runtime_loader_version": "0.20.1",
+      "expected_mtr_sha256": "5da075f7d63daea89da17348ace0959a0c216cbaf14a322d063a64bec44aae94",
+      "installed_mods": [
+        {
+          "filename": "fabric-api-0.116.17+1.21.1.jar",
+          "sha256": "79ac44b40780acbd884b34c50be1e39af682847e5f5cb3b1fddeeaa768dce800",
+          "role": "dependency"
+        },
+        {
+          "filename": "MTR-fabric-4.1.0-beta.2+1.21.1.jar",
+          "sha256": "6781b776da1dab5b59611b476f2f83bdfb1b1e87ccdc05661bff3c53cf1ae7aa",
+          "role": "mtr"
+        },
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-fabric0.20.1.jar",
+          "sha256": "fd6e4b9b0407abdb0cdb20dfdb1ce55573d685983b9ee729f69eea8803069085",
+          "role": "companion"
+        }
+      ],
+      "passed": true,
+      "jfr_bytes": 1101305,
+      "jfr_sha256": "60c7f29a44f2d07c9419e0a7ce11250cc899c049109d645d2284033536869443",
+      "jfr_summary_exit": 0,
+      "rejected_before_registration": true
+    }
+  ],
+  "supplemental_faults": [],
+  "scope": "Packaged Java 21 client, 3 GiB maximum heap, 24 lifecycle, 18 resource, and 27 OBJ checks, zero settled workspace, readable JFR, and a separate boot-time same-version wrong-MTR rejection."
+}

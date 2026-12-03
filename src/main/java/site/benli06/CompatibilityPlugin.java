@@ -3,7 +3,6 @@ package site.benli06;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Set;
-import net.neoforged.fml.loading.LoadingModList;
 import org.mtr.libraries.com.google.gson.JsonParser;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.launch.MixinInitialisationError;
@@ -16,10 +15,7 @@ public final class CompatibilityPlugin implements IMixinConfigPlugin {
         try (InputStream input = getClass().getResourceAsStream("/mtr-memory-target.json")) {
             if (input == null) throw new IllegalStateException("Missing build target metadata");
             var target = JsonParser.parseString(new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
-            var list = LoadingModList.get();
-            var file = list == null ? null : list.getModFileById("mtr");
-            if (file == null) throw new IllegalStateException("MTR is not available during compatibility verification");
-            BinaryFingerprint.require(file.getFile().getFilePath(), target.get("mtrSha256").getAsString());
+            BinaryFingerprint.require(LoadedMtr.jar(), target.get("mtrSha256").getAsString());
         } catch (Exception error) {
             // Mixin treats Exceptions during configuration selection as optional failures.
             // Its standard fatal initialization type preserves this required prerequisite.

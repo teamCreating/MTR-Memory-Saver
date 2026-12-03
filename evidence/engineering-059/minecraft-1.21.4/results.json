@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "minecraft": "1.21.4",
+  "java_runtime": "Temurin 21.0.11+10",
+  "resource_pack_format": 46,
+  "direct_mtr_imports_identical_per_loader_between_1_21_1_and_1_21_4": 33,
+  "initial_heap_mib": 512,
+  "maximum_heap_mib": 3072,
+  "neoforge": {
+    "loader": "neoforge",
+    "loader_version": "21.4.161",
+    "scratch_target": "official-nf1214",
+    "artifact_status": "verified-packaged-identity",
+    "memory_saver_version": "0.4.10",
+    "mtr_version": "4.1.0-beta.2",
+    "mtr_sha256": "8f36b90ea8ed31056caea9f23bd146b4fe83f080ad3021bc223c4da07ad1af7e",
+    "java": 21,
+    "product_jar": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.4-neoforge21.4.161.jar",
+    "product_sha256": "75d9b56056e636f22f7e6cfe0bda9f7c18a50b60bd8f232acf51e2039c62afb2",
+    "probe_jar": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.4-neoforge21.4.161-acceptance-probe.jar",
+    "probe_sha256": "d72895fcd1981b861158f466678e400b099ee50d8ef8d6dac1f01e2ac0bc6093",
+    "product_source_fingerprint": "ec1f0e125fbed27825d17c49717112894bb231520fa255842e47c7e6451c5f1a",
+    "product_source_file_count": 50,
+    "cases": [
+      {
+        "mode": "faults",
+        "binary_rejected": false,
+        "jfr_readable": true,
+        "counts": {
+          "checks": 24,
+          "strict_resource_checks": 18,
+          "obj_input_checks": 27
+        },
+        "settled_workspace": true,
+        "passed": true,
+        "resource_reload_started": true,
+        "model_probe_ran": true,
+        "mtr_runtime_sha256": "8f36b90ea8ed31056caea9f23bd146b4fe83f080ad3021bc223c4da07ad1af7e",
+        "exit": {
+          "timestamp": "2026-12-03T20:47:44.061088+08:00",
+          "pid": 45428,
+          "exited": true,
+          "exit_code": 0,
+          "wait_limit_seconds": 300,
+          "launch_sha256": "2e63fa72ede6b823a79d50c591abd1355faf858133b06b18e127b2378fd8220b"
+        },
+        "prepared_plan_sha256": "1f841cc9ccb51d278fdd1614bda23a099a8b1bfcf083e1c08c0176a4a63a320b",
+        "stdout_sha256": "9007b3c58dc25ba64f30d0300c3c1b46ddb622deafea647a12c733b53e7ae9a9",
+        "stderr_sha256": "16ce1871dd24195c42e419bed8050c79e027bdf6f1a066011b1fd1181464da03",
+        "jfr_sha256": "d14dae0edf04fa5a819c99231615ad62bd0a0126dba624f3d37fc6f0bc0aec46"
+      },
+      {
+        "mode": "mismatch",
+        "binary_rejected": true,
+        "jfr_readable": true,
+        "passed": true,
+        "resource_reload_started": false,
+        "model_probe_ran": false,
+        "mtr_runtime_sha256": "99e886721114e5ef3361b4347562bb877af88bc5e25f273a84d771085c7e4e9a",
+        "exit": {
+          "timestamp": "2026-12-03T20:50:32.863472+08:00",
+          "pid": 43236,
+          "exited": true,
+          "exit_code": 1,
+          "wait_limit_seconds": 300,
+          "launch_sha256": "c338398dbedc7e78bdbf9fff2b1546282f67c7a98364ab8c195a663509dc665a"
+        },
+        "prepared_plan_sha256": "e541707f66b55d673fc9856469c26a66e16fd838fa487ef7a47b4ab14d2802b4",
+        "stdout_sha256": "cac0ea40828739fcbdbe55c532d291c8a0a912c17a188d1ad812f07108879353",
+        "stderr_sha256": "980f1bfa294795afe2444efad2adeeac0ef1d435725119f8e12094b4687aa7d6",
+        "jfr_sha256": "c35d68e8b84ab5579994029a7f868e942c84c7861859b9d98fbe8840d68609ba"
+      }
+    ],
+    "assets": {
+      "minecraft_assets_checked": 4018,
+      "missing_vanilla_audio": [
+        "minecraft/sounds/music/game/an_ordinary_day.ogg",
+        "minecraft/sounds/music/game/clark.ogg",
+        "minecraft/sounds/music/game/creative/biome_fest.ogg",
+        "minecraft/sounds/music/game/creative/blind_spots.ogg",
+        "minecraft/sounds/music/game/creative/dreiton.ogg",
+        "minecraft/sounds/music/game/creative/haunt_muskie.ogg",
+        "minecraft/sounds/music/game/creative/taswell.ogg",
+        "minecraft/sounds/music/game/deeper.ogg",
+        "minecraft/sounds/music/game/end/alpha.ogg",
+        "minecraft/sounds/music/game/end/the_end.ogg",
+        "minecraft/sounds/music/game/endless.ogg",
+        "minecraft/sounds/music/game/featherfall.ogg",
+        "minecraft/sounds/music/game/infinite_amethyst.ogg",
+        "minecraft/sounds/music/game/left_to_bloom.ogg",
+        "minecraft/sounds/music/game/mice_on_venus.ogg",
+        "minecraft/sounds/music/game/minecraft.ogg",
+        "minecraft/sounds/music/game/nether/concrete_halls.ogg",
+        "minecraft/sounds/music/game/swamp/firebugs.ogg",
+        "minecraft/sounds/records/5.ogg",
+        "minecraft/sounds/records/blocks.ogg",
+        "minecraft/sounds/records/chirp.ogg",
+        "minecraft/sounds/records/mall.ogg",
+        "minecraft/sounds/records/ward.ogg"
+      ]
+    },
+    "java_regression": {
+      "tests": 106,
+      "passed": 106,
+      "class_path": "Mojang-mapped Minecraft 1.21.4 and official MTR NeoForge"
+    }
+  },
+  "fabric": {
+    "loader": "fabric",
+    "loader_version": "0.20.1",
+    "scratch_target": "official-fabric-1214",
+    "artifact_status": "verified-packaged-identity",
+    "memory_saver_version": "0.4.10",
+    "mtr_version": "4.1.0-beta.2",
+    "mtr_sha256": "1a14f4a00b5e7e2c82616b253e99a6fd8abd2f26df6461b7f1ed60028d3e8f05",
+    "java": 21,
+    "product_jar": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.4-fabric0.20.1.jar",
+    "product_sha256": "ce91c11f642d705dff132a088c0f798f17f52011b3afadec37663ab01317c5f7",
+    "probe_jar": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.4-fabric0.20.1-acceptance-probe.jar",
+    "probe_sha256": "6372e7948b8cab1a566bd157d133c8d998c3f2b21847b397efb3d357351d359b",
+    "product_source_fingerprint": "ee4f792eb88c43050d7993d37abcfe7960437be8360878adf92cd77261ebaf1e",
+    "product_source_file_count": 50,
+    "cases": [
+      {
+        "mode": "faults",
+        "binary_rejected": false,
+        "jfr_readable": true,
+        "counts": {
+          "checks": 24,
+          "strict_resource_checks": 18,
+          "obj_input_checks": 27
+        },
+        "settled_workspace": true,
+        "passed": true,
+        "resource_reload_started": true,
+        "model_probe_ran": true,
+        "mtr_runtime_sha256": "1a14f4a00b5e7e2c82616b253e99a6fd8abd2f26df6461b7f1ed60028d3e8f05",
+        "exit": {
+          "timestamp": "2026-12-03T21:01:16.270189+08:00",
+          "pid": 23400,
+          "exited": true,
+          "exit_code": 0,
+          "wait_limit_seconds": 300,
+          "launch_sha256": "221c9416799b4a8e10df83795ca7998981e1be697862c4ac46261d2819ac69bf"
+        },
+        "prepared_plan_sha256": "8c00bc172ab20c9a7fa81bc9b48e724eaa63e242a68cdf3047cbb629b43feb41",
+        "stdout_sha256": "7850235790fa7e5eab34168fac0f4832cb78b69ab8aa7c6cf8ca59685a9ffa1d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "jfr_sha256": "0a1e81e71c3704a828240986a2cf83b6cc6bbb7a1a86e711291dc68a62c21df9"
+      },
+      {
+        "mode": "mismatch",
+        "binary_rejected": true,
+        "jfr_readable": true,
+        "passed": true,
+        "resource_reload_started": false,
+        "model_probe_ran": false,
+        "mtr_runtime_sha256": "187479d078af8646d74257d4089fff6a09ccad2b2ff73c478642b55c061ed7e5",
+        "exit": {
+          "timestamp": "2026-12-03T21:03:26.906056+08:00",
+          "pid": 48260,
+          "exited": true,
+          "exit_code": 1,
+          "wait_limit_seconds": 300,
+          "launch_sha256": "f98fa1bc7bc1d871a2a97133db49164e120a576c1270b1072d43a9d61fe56831"
+        },
+        "prepared_plan_sha256": "6f93f37d06328f332b33cde543ab184a37a7b70c6b34172d79d03b51dd8209bb",
+        "stdout_sha256": "d341432e830d57e9430b1388f0fcb53bf107d0cc2a20282a1dd1e3272c4fc845",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "jfr_sha256": "24a58e10d2d87c03d6f58d0457b18b500b14018d393c6dde3d8d0c215384d6b6"
+      }
+    ],
+    "assets": {
+      "minecraft_assets_checked": 4018,
+      "missing_vanilla_audio": [
+        "minecraft/sounds/music/game/an_ordinary_day.ogg",
+        "minecraft/sounds/music/game/clark.ogg",
+        "minecraft/sounds/music/game/creative/biome_fest.ogg",
+        "minecraft/sounds/music/game/creative/blind_spots.ogg",
+        "minecraft/sounds/music/game/creative/dreiton.ogg",
+        "minecraft/sounds/music/game/creative/haunt_muskie.ogg",
+        "minecraft/sounds/music/game/creative/taswell.ogg",
+        "minecraft/sounds/music/game/deeper.ogg",
+        "minecraft/sounds/music/game/end/alpha.ogg",
+        "minecraft/sounds/music/game/end/the_end.ogg",
+        "minecraft/sounds/music/game/endless.ogg",
+        "minecraft/sounds/music/game/featherfall.ogg",
+        "minecraft/sounds/music/game/infinite_amethyst.ogg",
+        "minecraft/sounds/music/game/left_to_bloom.ogg",
+        "minecraft/sounds/music/game/mice_on_venus.ogg",
+        "minecraft/sounds/music/game/minecraft.ogg",
+        "minecraft/sounds/music/game/nether/concrete_halls.ogg",
+        "minecraft/sounds/music/game/swamp/firebugs.ogg",
+        "minecraft/sounds/records/5.ogg",
+        "minecraft/sounds/records/blocks.ogg",
+        "minecraft/sounds/records/chirp.ogg",
+        "minecraft/sounds/records/mall.ogg",
+        "minecraft/sounds/records/ward.ogg"
+      ]
+    },
+    "fabric_api": {
+      "version": "0.119.4+1.21.4",
+      "sha256": "d183bacb845167f09264c2f90322b7ecffe8826debda6f60e597889264bef4af"
+    },
+    "mtr_upstream_sha256": "1a14f4a00b5e7e2c82616b253e99a6fd8abd2f26df6461b7f1ed60028d3e8f05"
+  }
+}

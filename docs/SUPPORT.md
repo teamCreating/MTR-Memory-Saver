@@ -1,9 +1,32 @@
 # Support and artifact identity
 
-Updated: 2026-12-01 (UTC+08:00).
+Updated 2026-12-03 (UTC+08:00).
 
 Minecraft **1.21.1**, Java **21**, client only. The authoritative build targets and
 fingerprints are in [config/targets.json](../config/targets.json).
+
+## 0.4.10 candidate
+
+The Minecraft 1.21.1 candidate builds against Java 21 and the official MTR
+4.1.0-beta.2 binary for each loader. The embedded MTR fingerprint remains exact.
+
+| Target | Build loader | Declared runtime loader |
+| --- | --- | --- |
+| `official-nf265` | NeoForge `21.1.265` | `21.1.265` through the `21.1` patch line |
+| `official-fabric` | Fabric Loader `0.20.1` | Fabric Loader `0.20.1` or later and Fabric API |
+
+Both release candidates pass 106 Java regression checks and 69 packaged client
+checks with an independent wrong-binary rejection. The NeoForge JAR also passes
+all 69 checks on `21.1.268`. The 3 GiB clients on both loaders enter the same
+16-pack world with 1,092 vehicle declarations and 1,091 distinct IDs. See the
+[version-bound evidence](../evidence/engineering-059/README.md).
+
+Separate compatibility builds for Minecraft 1.21.4 pass 69 packaged checks on
+NeoForge `21.4.161` and Fabric Loader `0.20.1`, using the corresponding official
+MTR 4.1.0-beta.2 JAR for each loader. The 1.21.4 tests used the base fixture.
+[Compatibility scope and results](../evidence/engineering-059/minecraft-1.21.4/README.md)
+
+## Published releases
 
 | Target preset | MTR binary | NeoForge | 0.4.x status |
 | --- | --- | --- | --- |
@@ -57,7 +80,7 @@ The earlier unsuccessful inputs and route failures below retain their identities
 The historical 0.3.x reports include particular full-pack runtime trials. Those
 passes identify their exact older JARs; they are not 0.4.x runtime passes. The new
 reports distinguish bootstrap/build, headless algorithm tests and game/GPU checks.
-Fabric 0.1.1 is a historical implementation, excluded from the stable 0.4.x presets.
+Fabric 0.1.1 was an earlier implementation for its own runtime and fixture.
 
 The 0.4.4 official-nf248 check loads the packaged companion in an ordinary SDK
 client. It checks malformed/missing/oversized inputs and a paused native parser

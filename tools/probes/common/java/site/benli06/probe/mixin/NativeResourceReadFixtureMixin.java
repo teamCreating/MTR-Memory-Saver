@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import site.benli06.probe.NativeResourceReadFixture;
 
 /** Supplies actual native Resource streams only for active acceptance fixture identities. */
-@Mixin(value = MultiPackResourceManager.class, remap = false)
+@Mixin(MultiPackResourceManager.class)
 abstract class NativeResourceReadFixtureMixin {
     @Inject(method = "getResource(Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
     private void fixture(ResourceLocation id, CallbackInfoReturnable<Optional<Resource>> callback) {

@@ -3,17 +3,19 @@ package site.benli06.mixin;
 import site.benli06.CompressedResourceTextCache;
 import java.util.concurrent.ConcurrentMap;
 import java.util.function.Function;
+import net.minecraft.resources.ResourceLocation;
 import org.mtr.MTR;
 import org.mtr.client.CustomResourceLoader;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Desc;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = CustomResourceLoader.class, remap = false)
 abstract class CompressedResourceTextMixin {
-    @Redirect(method = "readResource(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/String;",
+    @Redirect(target = @Desc(value = "readResource", args = ResourceLocation.class, ret = String.class),
             at = @At(value = "INVOKE", target = "Ljava/util/concurrent/ConcurrentMap;computeIfAbsent(Ljava/lang/Object;Ljava/util/function/Function;)Ljava/lang/Object;"))
     private static Object read(ConcurrentMap<String, String> nativeCache, Object key, Function<String, String> reader) {
         return CompressedResourceTextCache.get((String) key, reader);
