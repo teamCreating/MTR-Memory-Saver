@@ -844,3 +844,7 @@ Windows Actions 在短路径别名下运行 `%TEMP%`。验收日志测试夹具�
 用当前 0.4.10 共用源码构建 Minecraft 1.21.4 的独立测试产物。官方 MTR 4.1.0-beta.2 分别在 NeoForge 21.4.161 和 Fabric Loader 0.20.1 + Fabric API 0.119.4+1.21.4 通过 69 项用例并退出 0。两个同版本错包均在资源重载前退出 1，四份 JFR 可读。兼容性测试使用基础夹具和 46 号资源包格式，23 个缺失的原版音频文件及测试边界见 [1.21.4 验证](evidence/engineering-059/minecraft-1.21.4/README.md)。发行矩阵保留两个 Minecraft 1.21.1 目标。
 
 另保存 NeoForge 21.1.265 全 16 包在 3 GiB 下的三次原生引擎重载，逐轮匹配 MTR 渲染线程回执及双时钟至少 60 秒稳定观测。为给 Fabric 的连续验收释放本机资源，NeoForge 观察器在三轮后停止。已发出的下一轮完成后，客户端正常保存退出，最终 JFR 可读。发布候选包的独立 JAR、ZIP 与校验和均通过资产验证，Windows 和 Linux 的候选 CI 均通过。
+
+## 2026-12-03T21:19:44+08:00 — 按构建目标解析 Gradle 加载器插件
+
+发布分支 Ubuntu NeoForge 作业在解析 Fabric Loom 时连续两次失败。Gradle 即使在 `apply false` 下也会提前解析插件。现在由目标矩阵在 settings 阶段建立单个插件别名，NeoForge 只解析 ModDevGradle，Fabric 才加载 Loom 及探针重映射任务类型。Windows 上对两个目标重新执行打包、Java 回归和探针任务，两个产品 JAR 的 SHA-256 都与实机记录一致。

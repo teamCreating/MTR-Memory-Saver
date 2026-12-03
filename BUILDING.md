@@ -21,7 +21,7 @@ Historical presets remain explicit build options.
 `gradle.properties` contains the sole current version, which must stay `0.x.x`.
 NeoForge uses ModDevGradle for game dependencies, and Fabric Loom remaps the
 official Fabric MTR dependency for compilation and the bundled JAR for runtime.
-Both use their own Gradle caches.
+Gradle resolves the plugin for the selected target. Each plugin uses its own cache.
 
 For official MTR, the build downloads and verifies the pinned public release on
 first use. For offline use, supply that exact JAR with `-PmtrJar=<path>`. v6 has no
