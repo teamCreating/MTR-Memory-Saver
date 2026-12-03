@@ -3,11 +3,13 @@ package site.benli06.mixin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import org.mtr.client.CustomResourceLoader;
+import org.mtr.resource.ResourceManagerHelper;
+import org.mtr.resource.ResourceProvider;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Desc;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.mtr.resource.ResourceProvider;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import site.benli06.NativeResourceSnapshots;
 import site.benli06.StrictResourceText;
 
@@ -32,14 +34,16 @@ abstract class ResourceTextReadMixin {
         return NativeResourceSnapshots.wrap(original);
     }
 
-    @ModifyArg(method = {"lambda$reload$8", "lambda$reload$10"}, index = 1, require = 2, at = @At(value = "INVOKE",
+    // The audited builds number their synthetic lambdas differently. Match the converter calls.
+    @ModifyArg(method = "/^lambda\\$reload\\$[0-9]+$/", index = 1, require = 2, allow = 2, at = @At(value = "INVOKE",
             target = "Lorg/mtr/legacy/resource/CustomResourcesConverter;convert(Lorg/mtr/libraries/com/google/gson/JsonObject;Lorg/mtr/resource/ResourceProvider;)Lorg/mtr/resource/CustomResources;"))
     private static ResourceProvider nativeConvertedProvider(ResourceProvider original) {
         return NativeResourceSnapshots.wrap(original);
     }
 
-    @Redirect(method = "lambda$readResource$22(Lnet/minecraft/resources/ResourceLocation;Ljava/lang/String;)Ljava/lang/String;",
-            at = @At(value = "INVOKE", target = "Lorg/mtr/resource/ResourceManagerHelper;readResource(Lnet/minecraft/resources/ResourceLocation;)Ljava/lang/String;"))
+    @Redirect(method = "/^lambda\\$readResource\\$[0-9]+$/", require = 1, allow = 1,
+            at = @At(value = "INVOKE", desc = @Desc(owner = ResourceManagerHelper.class, value = "readResource",
+                    args = ResourceLocation.class, ret = String.class)))
     private static String read(ResourceLocation resourceId) {
         var resource = Minecraft.getInstance().getResourceManager().getResource(resourceId);
         if (resource.isEmpty()) return "";

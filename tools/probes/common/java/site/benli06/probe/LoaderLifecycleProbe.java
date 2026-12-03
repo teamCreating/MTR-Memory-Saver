@@ -2,15 +2,10 @@ package site.benli06.probe;
 
 import java.lang.reflect.Field;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.OffsetDateTime;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.mtr.model.ModelLoaderBase;
 import org.mtr.resource.ResourceProvider;
 import org.mtr.resource.VehicleModel;
@@ -21,17 +16,17 @@ import site.benli06.CompressedResourceTextCache;
 import site.benli06.mixin.ModelLoaderAccess;
 
 /** Actual client-side Mixin smoke check; empty fixtures do not certify rendered geometry/GPU. */
-@Mod(value = "mtr_memory_loader_probe", dist = Dist.CLIENT)
 public final class LoaderLifecycleProbe {
     private static final ResourceProvider NATIVE_RESOURCE_PROVIDER = NativeResourceReadFixture::readActual;
-    private final Path instance = Minecraft.getInstance().gameDirectory.toPath();
     private boolean completed;
     public LoaderLifecycleProbe() {
         if (!Boolean.getBoolean("mtr.memory.acceptance")) throw new IllegalStateException("Enable the isolated acceptance probe with -Dmtr.memory.acceptance=true");
-        NeoForge.EVENT_BUS.addListener(this::tick);
     }
-    private void tick(ClientTickEvent.Post ignored) {
-        if (completed || !Files.isRegularFile(instance.resolve("loader-lifecycle-request.json")) || !ModelLoaderBase.awaitParsing(1)) return;
+    void tick(Minecraft client) {
+        // The native parser can be idle while the initial Minecraft resource reload still owns textures.
+        if (completed || client.getOverlay() != null) return;
+        var instance = client.gameDirectory.toPath();
+        if (!Files.isRegularFile(instance.resolve("loader-lifecycle-request.json")) || !ModelLoaderBase.awaitParsing(1)) return;
         completed = true;
         JsonObject report = new JsonObject();
         report.addProperty("timestamp", OffsetDateTime.now().toString());
@@ -60,7 +55,7 @@ public final class LoaderLifecycleProbe {
         catch (Exception error) { throw new RuntimeException(error); }
         if (Boolean.getBoolean("mtr.memory.acceptance.exit")
                 && (!Files.isRegularFile(instance.resolve("v6-compatibility-request.json"))
-                || Files.isRegularFile(instance.resolve("v6-compatibility-result.json")))) Minecraft.getInstance().stop();
+                || Files.isRegularFile(instance.resolve("v6-compatibility-result.json")))) client.stop();
     }
     private static void check(JsonObject result, String key, boolean value) {
         if (!value) throw new AssertionError(key);

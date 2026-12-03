@@ -1,0 +1,529 @@
+{
+  "plan_sha256": "35b7f8a7b039d7b078a43b40bd024745f5ce7c620a99c9e3a6b15c16e08d4f6c",
+  "artifact_sha256": "d8d5c07ce153cc92d842c99a0f48326408e8dc6b295a8bbb6d2095490fbae903",
+  "pid": 31460,
+  "process_created": "2026-12-03T12:32:09.889348+00:00",
+  "reloads": [
+    {
+      "events": [
+        {
+          "id": "e8ba211f-2182-4381-afda-4f86d725cba7",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-03T20:39:31.927983900+08:00",
+          "monotonic_nanos": 802382664809200,
+          "pid": 31460,
+          "sample_timestamp": "2026-12-03T20:39:31.920985300+08:00",
+          "sample_game_time": 1759886,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 1
+        },
+        {
+          "id": "e8ba211f-2182-4381-afda-4f86d725cba7",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-03T20:45:10.685941600+08:00",
+          "monotonic_nanos": 802721421545600,
+          "pid": 31460,
+          "sample_timestamp": "2026-12-03T20:39:31.920985300+08:00",
+          "sample_game_time": 1759886,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 1
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 2,
+          "timestamp": "2026-12-03T20:39:54.393618300+08:00",
+          "monotonic_nanos": 802405130208400,
+          "pid": 31460,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 2,
+          "completed": 1
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 2,
+          "timestamp": "2026-12-03T20:45:04.946116200+08:00",
+          "monotonic_nanos": 802715681916200,
+          "pid": 31460,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 2,
+          "completed": 2
+        }
+      ],
+      "steady": {
+        "epoch": 2,
+        "external_seconds": 60.2273881000001,
+        "native_seconds": 60.5114254,
+        "fresh_samples": 24,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-03T20:46:15.619876600+08:00",
+          "monotonic_nanos": 802786355621100,
+          "pid": 31460,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1761157,
+          "heap": {
+            "used_bytes": 3029629632,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 3000,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 2,
+            "completed": 2,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 2
+          }
+        }
+      },
+      "log_suffix_sha256": "d4ab56f044a5a712a7171aad4cb035cc053b74b0505efb94391df02abecba170"
+    },
+    {
+      "events": [
+        {
+          "id": "5e448883-47dd-4628-ae67-ebc048b7b5dd",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-03T20:46:16.791371100+08:00",
+          "monotonic_nanos": 802787526876500,
+          "pid": 31460,
+          "sample_timestamp": "2026-12-03T20:46:16.653627+08:00",
+          "sample_game_time": 1761177,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 2
+        },
+        {
+          "id": "5e448883-47dd-4628-ae67-ebc048b7b5dd",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-03T20:52:17.485720700+08:00",
+          "monotonic_nanos": 803148220189900,
+          "pid": 31460,
+          "sample_timestamp": "2026-12-03T20:46:16.653627+08:00",
+          "sample_game_time": 1761177,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 2
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 3,
+          "timestamp": "2026-12-03T20:46:46.670714+08:00",
+          "monotonic_nanos": 802817406032100,
+          "pid": 31460,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 3,
+          "completed": 2
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 3,
+          "timestamp": "2026-12-03T20:52:10.448011400+08:00",
+          "monotonic_nanos": 803141182690800,
+          "pid": 31460,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 3,
+          "completed": 3
+        }
+      ],
+      "steady": {
+        "epoch": 3,
+        "external_seconds": 63.118629599921405,
+        "native_seconds": 62.4163422,
+        "fresh_samples": 26,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-03T20:53:22.316331300+08:00",
+          "monotonic_nanos": 803213050505200,
+          "pid": 31460,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1762445,
+          "heap": {
+            "used_bytes": 2967667744,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 3200,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 3,
+            "completed": 3,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 3
+          }
+        }
+      },
+      "log_suffix_sha256": "bae6164710b3e676516f51486e129ae49a2c678f53532e6a5191a4ad60614b77"
+    },
+    {
+      "events": [
+        {
+          "id": "75371184-ef51-47ad-97a4-c38f11bba34d",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-03T20:53:23.671320400+08:00",
+          "monotonic_nanos": 803214405683300,
+          "pid": 31460,
+          "sample_timestamp": "2026-12-03T20:53:23.340768600+08:00",
+          "sample_game_time": 1762466,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 3
+        },
+        {
+          "id": "75371184-ef51-47ad-97a4-c38f11bba34d",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-03T20:57:21.018794+08:00",
+          "monotonic_nanos": 803451751911100,
+          "pid": 31460,
+          "sample_timestamp": "2026-12-03T20:53:23.340768600+08:00",
+          "sample_game_time": 1762466,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 3
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 4,
+          "timestamp": "2026-12-03T20:53:48.424726600+08:00",
+          "monotonic_nanos": 803239159147700,
+          "pid": 31460,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 4,
+          "completed": 3
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 4,
+          "timestamp": "2026-12-03T20:57:16.327034200+08:00",
+          "monotonic_nanos": 803447060607400,
+          "pid": 31460,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 4,
+          "completed": 4
+        }
+      ],
+      "steady": {
+        "epoch": 4,
+        "external_seconds": 60.55481769994367,
+        "native_seconds": 60.5933912,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-03T20:58:24.047814400+08:00",
+          "monotonic_nanos": 803514780828100,
+          "pid": 31460,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1763697,
+          "heap": {
+            "used_bytes": 2753435648,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 700,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 4,
+            "completed": 4,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 4
+          }
+        }
+      },
+      "log_suffix_sha256": "df2000a8aa8ed5789209a4de58cdef9dd38e0852bed48f595aaedbeba7e47424"
+    }
+  ],
+  "baseline": {
+    "epoch": 1,
+    "external_seconds": 62.09827109996695,
+    "native_seconds": 62.0519267,
+    "fresh_samples": 25,
+    "last": {
+      "schema_version": 2,
+      "timestamp": "2026-12-03T20:39:29.826970300+08:00",
+      "monotonic_nanos": 802380563234900,
+      "pid": 31460,
+      "paused": false,
+      "in_world": true,
+      "screen": null,
+      "game_time": 1759842,
+      "heap": {
+        "used_bytes": 2288940912,
+        "committed_bytes": 3221225472,
+        "max_bytes": 3221225472
+      },
+      "shared_blockbench": {
+        "requests": 3375,
+        "path_hits": 2724,
+        "unique_parses": 651,
+        "failures": 0,
+        "pending": 0,
+        "outstanding": 0,
+        "queued": 0,
+        "paths": 0,
+        "content_keys": 0
+      },
+      "active_read_permits": 0,
+      "text_workspace": {
+        "budget_bytes": 805306368,
+        "used_bytes": 0,
+        "peak_bytes": 402653184,
+        "waiting": 0
+      },
+      "native_settled": true,
+      "native_settled_probe_nanos": 3700,
+      "native_pending": 0,
+      "registered_count": 1091,
+      "resource_epochs": {
+        "started": 1,
+        "completed": 1,
+        "in_flight": 0,
+        "max_nesting": 1,
+        "last_completed_sequence": 1
+      }
+    }
+  },
+  "screenshot": [
+    {
+      "id": "6a290caa-7fd6-4e14-9e82-a14c99a83cb3",
+      "action": "screenshot",
+      "status": "requested",
+      "timestamp": "2026-12-03T20:39:30.879520500+08:00",
+      "monotonic_nanos": 802381616036000,
+      "pid": 31460,
+      "sample_timestamp": "2026-12-03T20:39:30.874518+08:00",
+      "sample_game_time": 1759865,
+      "sample_registered_count": 1091,
+      "sample_native_epoch": 1
+    },
+    {
+      "id": "6a290caa-7fd6-4e14-9e82-a14c99a83cb3",
+      "action": "screenshot",
+      "status": "completed",
+      "timestamp": "2026-12-03T20:39:31.114843900+08:00",
+      "monotonic_nanos": 802381851637200,
+      "pid": 31460,
+      "sample_timestamp": "2026-12-03T20:39:30.874518+08:00",
+      "sample_game_time": 1759865,
+      "sample_registered_count": 1091,
+      "sample_native_epoch": 1,
+      "detail": "full-pack-world.png"
+    }
+  ],
+  "screenshot_sha256": "677f1d6416001993bb379ee947e6f754ac5fd744ce3a5b50d5d7fddba84d1514",
+  "packs": [
+    {
+      "filename": "[MTR4.1][MTR] Taiwan Train V000 EMU3000 20251107.zip",
+      "sha256": "59252e44bc3f8337a041cc83c3e2eb4ebdaa6d97b7d756dbd578f2d5f6273ea2"
+    },
+    {
+      "filename": "[MTR4.1][材质模型包]悠日计画 交通运输类模型 8.2505.1.zip",
+      "sha256": "024484cabde00b7a020fd7213c685d7a796efa85ee4abf00921cfca4aa4d8fd9"
+    },
+    {
+      "filename": "[MTR4.1]ChenDianMetroWayV0.5.1R.zip",
+      "sha256": "53b22f198d35009af71dfc2f2da32a7b06852ef10fd125c8102e3283a0630a66"
+    },
+    {
+      "filename": "[MTR4.1]HSM-2000 v1.2.1 (Adapted for MTR 4.0.x)-20260722-210944.zip",
+      "sha256": "e1ff1857a8b4f9fbf049e009ccb5fa79aff7d73212aadec54d6727810979adcb"
+    },
+    {
+      "filename": "[MTR4.1]rpsync-mtr4.0.0-hxd3d-yw25t.zip",
+      "sha256": "fe15135afd9a53f6f72a910b09d7caf64eab3195a2bb71a3662d5c90318167a5"
+    },
+    {
+      "filename": "[MTR4.1]rpsync-shanghaimetroaddon_v3.4.0_creating_trimmed_v2.zip",
+      "sha256": "f4e722fdf459b954ba5c747146ab20b281085543b027d755784b460645126032"
+    },
+    {
+      "filename": "[MTR4.1]ShirahaneVehicle v2.4.3 release_hotfix1.zip",
+      "sha256": "4e5faea0c9bbb2f12da0aa183c99ec5618caf0d133b8db436205e93409653924"
+    },
+    {
+      "filename": "[MTR4.1]STCP Bus Pack.zip",
+      "sha256": "01793de2077d4a4cd4a0795c91c51bdcfdff3806c405c617ad81ade229d56e26"
+    },
+    {
+      "filename": "[MTR4.1]Zhongtong Base Pack - 1.1.0.zip",
+      "sha256": "395defdda548bc058d1bf3aefd6f0bf39d4cf57640deda64577b2970689f436b"
+    },
+    {
+      "filename": "[MTR4.1]§9§l现代城市系列追加包§7-v2.0.zip",
+      "sha256": "51ae8f3e3cccec5f41dae49c3a85f5c263568a0b8f43217f3bcd150f7849efe3"
+    },
+    {
+      "filename": "[MTR4.1]悠日交通资源包part3-260708.zip",
+      "sha256": "fab04085d6c7553319f391d36eeecf185e6cdc981d88c0d7ac1ca15a78b244d8"
+    },
+    {
+      "filename": "[MTR4.1]悠日计画 故事模式用材质 8.2504.zip",
+      "sha256": "6772b10629ffffca783ab7ce8bc512d960fc579d1d4510a817114a8ab665476f"
+    },
+    {
+      "filename": "[MTR4.1]悠日计画交通资源包part2 release v2.1-hotfix2.zip",
+      "sha256": "bb099ebb73630c3a0e1835e142669bbd3524b4933f70e998dccf15e8ca62f3a3"
+    },
+    {
+      "filename": "[MTR4.1]新艾利都地铁_疾锋龙号(性能优化版).zip",
+      "sha256": "32abec5da78751bf0ea22d295df4dc815366554227f075dab21ba2752917e3d3"
+    },
+    {
+      "filename": "[MTR4.1]新铁路铁轨基本轨包BY默淼yams.zip",
+      "sha256": "f3993fd8b78e7ca0f85b6ba0a148718b582cbf2cdc6fa7985d2e224b534adc42"
+    },
+    {
+      "filename": "[MTR4.1]新艾利都地铁 ERIDU-10000一期改造型.zip",
+      "sha256": "61b763b59bf98be3f860f0297dc46c00a4df972469321a310a21bcb5c3c120b4"
+    }
+  ],
+  "world_file_inventory_sha256": "27a6d165918e653b9cd30ab73df17e5313e6498e76a1a52559a59c707c357bb1",
+  "observer_mode": "Minecraft.reloadResourcePacks in isolated acceptance probe",
+  "native_declared_vehicles": 1092,
+  "native_distinct_vehicle_ids": 1091,
+  "keyboard_input_receipt": false,
+  "heap_mib": 3072,
+  "completed_reload_count": 3,
+  "shutdown": [
+    {
+      "id": "e45db4d5-327f-402b-8a5d-446926cc794f",
+      "action": "shutdown",
+      "status": "requested",
+      "timestamp": "2026-12-03T21:03:49.987938600+08:00",
+      "monotonic_nanos": 803840720008500,
+      "pid": 31460,
+      "sample_timestamp": "2026-12-03T21:03:49.816454+08:00",
+      "sample_game_time": 1763717,
+      "sample_registered_count": 1091,
+      "sample_native_epoch": 5
+    },
+    {
+      "id": "e45db4d5-327f-402b-8a5d-446926cc794f",
+      "action": "shutdown",
+      "status": "completed",
+      "timestamp": "2026-12-03T21:03:49.987938600+08:00",
+      "monotonic_nanos": 803840720635800,
+      "pid": 31460,
+      "sample_timestamp": "2026-12-03T21:03:49.816454+08:00",
+      "sample_game_time": 1763717,
+      "sample_registered_count": 1091,
+      "sample_native_epoch": 5
+    }
+  ],
+  "process_exit": {
+    "timestamp": "2026-12-03T20:32:09.928559+08:00",
+    "pid": 31460,
+    "exited": true,
+    "exit_code": 0,
+    "launch_sha256": "39039f65d8952daf67208e42a91e0e3ee27fd668203651b475ef9bf0b573a48f"
+  },
+  "process_exit_timestamp_semantics": "parent sampled the clock immediately before waiting",
+  "jfr_sha256": "34d20fa9f74e97c6dc283f8ef7af63cb43c538e37d22f233e67fba6c9920c868",
+  "jfr_summary_exit": 0,
+  "continued_after_verified_reload_count": 1
+}

@@ -68,13 +68,16 @@ by regression tests; it has no game-instance import. Run its `--help` for argume
 
 ## Optional client probes
 
-`tools/packaged_client.py` prepares a fresh ordinary NeoForge instance from an
+`tools/packaged_client.py` prepares a fresh ordinary NeoForge or Fabric instance from an
 explicit stopped SDK test client, then launches the actual companion JAR through
 the public `minecraft-launcher-lib` command API. It does not add development
 classes to the client classpath. Install optional launcher requirements from
 `requirements-client.txt`. Preparation verifies embedded/build/target identities,
 records world and ordered archive hashes, and creates a separate launch plan.
 Launching refuses changed settings, mods, packs or world bytes.
+For Fabric, use the loader profile and Fabric API version configured for the
+selected target. For a NeoForge patch compatibility check, pass the source
+profile's version with `--runtime-loader-version`.
 
 ```powershell
 python tools/packaged_client.py prepare --source '<stopped SDK instance>' `
@@ -112,6 +115,14 @@ The external input actor calls `capture_reload_before` before actual F3+T and
 The observer performs no game input. Every successful input must match a distinct
 full ResourceManager reload, native method boundaries and subsequent settled
 ownership. Merely polling or invoking the creator's native reload cannot pass.
+
+For a separate engine-level test, `prepare --acceptance-control` enables the probe's
+isolated in-world control. Atomically replace `game-probe/control-request.json`
+with a JSON object containing a fresh UUID in `id`, `expected_count` with the
+fixture's distinct vehicle count, and `action` set to `reload`, `screenshot`, or
+`shutdown`. The probe records request and outcome in `control-events.jsonl`.
+The reload uses Minecraft's ResourceManager path and must be paired with its native
+MTR epoch and settled observations. This method has no keyboard-input receipt.
 
 `gradlew probeJar` builds a separate observation JAR. It is excluded from the mod
 and release bundle. Enable it only in an isolated client with

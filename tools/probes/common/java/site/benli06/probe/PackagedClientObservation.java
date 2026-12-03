@@ -13,10 +13,6 @@ import java.util.HashSet;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.common.NeoForge;
 import org.mtr.MTR;
 import org.mtr.client.CustomResourceLoader;
 import org.mtr.core.data.TransportMode;
@@ -27,7 +23,6 @@ import site.benli06.ReadAdmission;
 import site.benli06.SharedBlockbenchCache;
 
 /** Low-frequency observations belong only to the independent acceptance JAR. */
-@Mod(value = "mtr_packaged_client_observer", dist = Dist.CLIENT)
 public final class PackagedClientObservation {
     private static final boolean ENABLED = Boolean.getBoolean("mtr.memory.acceptance");
     private static final Object OUTPUT_LOCK = new Object();
@@ -36,12 +31,13 @@ public final class PackagedClientObservation {
     private static final StackWalker STACK_WALKER = StackWalker.getInstance();
     private static long started, completed, lastCompletedSequence;
     private static int maxNesting;
+    private final PackagedClientControl control = Boolean.getBoolean("mtr.memory.acceptance.control")
+            ? new PackagedClientControl() : null;
     private long lastSample;
     private boolean writeFailureReported;
 
     public PackagedClientObservation() {
         if (!ENABLED) throw new IllegalStateException("Enable the isolated acceptance probe with -Dmtr.memory.acceptance=true");
-        NeoForge.EVENT_BUS.addListener(this::tick);
     }
 
     private static AtomicInteger nativePendingCounter() {
@@ -54,12 +50,11 @@ public final class PackagedClientObservation {
         }
     }
 
-    private void tick(ClientTickEvent.Post ignored) {
+    void tick(Minecraft mc) {
         long now = System.nanoTime();
         if (lastSample != 0 && now - lastSample < TimeUnit.SECONDS.toNanos(1)) return;
         lastSample = now;
         try {
-            var mc = Minecraft.getInstance();
             JsonObject value = new JsonObject();
             value.addProperty("schema_version", 2);
             value.addProperty("timestamp", OffsetDateTime.now().toString());
@@ -119,6 +114,7 @@ public final class PackagedClientObservation {
                 value.add("resource_epochs", epochs);
                 writeAtomic(directory().resolve("packaged-observer.json"), value);
             }
+            if (control != null) control.poll(mc, value);
             writeFailureReported = false;
         } catch (Exception error) {
             if (!writeFailureReported) MTR.LOGGER.error("Cannot record packaged-client acceptance observations", error);

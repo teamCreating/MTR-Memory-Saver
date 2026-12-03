@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "cases": [
+    {
+      "target": "official-nf265",
+      "mode": "faults",
+      "pid": 52124,
+      "exit_code": 0,
+      "artifact_sha256": "d8d5c07ce153cc92d842c99a0f48326408e8dc6b295a8bbb6d2095490fbae903",
+      "runtime_loader": "neoforge",
+      "runtime_loader_version": "21.1.265",
+      "expected_mtr_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "installed_mods": [
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265-acceptance-probe.jar",
+          "sha256": "3e6bbf0e090d22c99dbec53cd6ca57a8e1575c7817471d8ccc1970ee07cb77e5",
+          "role": "probe"
+        },
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar",
+          "sha256": "d8d5c07ce153cc92d842c99a0f48326408e8dc6b295a8bbb6d2095490fbae903",
+          "role": "companion"
+        },
+        {
+          "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+          "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+          "role": "mtr"
+        }
+      ],
+      "passed": true,
+      "jfr_bytes": 5515328,
+      "jfr_sha256": "8131e3bca09dd5d39e332f82b55517e65ff80b3cb5edcede8d94401bb1e8d1d0",
+      "jfr_summary_exit": 0,
+      "lifecycle_checks": 24,
+      "strict_resource_checks": 18,
+      "obj_input_checks": 27,
+      "settled_workspace": true
+    },
+    {
+      "target": "official-nf265",
+      "mode": "mismatch",
+      "pid": 50536,
+      "exit_code": 1,
+      "artifact_sha256": "d8d5c07ce153cc92d842c99a0f48326408e8dc6b295a8bbb6d2095490fbae903",
+      "runtime_loader": "neoforge",
+      "runtime_loader_version": "21.1.265",
+      "expected_mtr_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "installed_mods": [
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar",
+          "sha256": "d8d5c07ce153cc92d842c99a0f48326408e8dc6b295a8bbb6d2095490fbae903",
+          "role": "companion"
+        },
+        {
+          "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+          "sha256": "b4a1dacc23c81ca462f10a5bd11044cf2f40860e2a2c8ae148126ccfc0ecdca9",
+          "role": "mtr"
+        }
+      ],
+      "passed": true,
+      "jfr_bytes": 1257630,
+      "jfr_sha256": "fb371fcd69a62a51a414b8ab538742e648251d454b5bbf4abf8ec9a7820c3f8c",
+      "jfr_summary_exit": 0,
+      "rejected_before_registration": true
+    }
+  ],
+  "supplemental_faults": [
+    {
+      "target": "official-nf265",
+      "mode": "faults",
+      "pid": 52504,
+      "exit_code": 0,
+      "artifact_sha256": "d8d5c07ce153cc92d842c99a0f48326408e8dc6b295a8bbb6d2095490fbae903",
+      "runtime_loader": "neoforge",
+      "runtime_loader_version": "21.1.268",
+      "expected_mtr_sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+      "installed_mods": [
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265-acceptance-probe.jar",
+          "sha256": "3e6bbf0e090d22c99dbec53cd6ca57a8e1575c7817471d8ccc1970ee07cb77e5",
+          "role": "probe"
+        },
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar",
+          "sha256": "d8d5c07ce153cc92d842c99a0f48326408e8dc6b295a8bbb6d2095490fbae903",
+          "role": "companion"
+        },
+        {
+          "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+          "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+          "role": "mtr"
+        }
+      ],
+      "passed": true,
+      "jfr_bytes": 5820010,
+      "jfr_sha256": "b5db12654ee43ac128fdafd23fd1d8057d14d77ad204b2754423e2205567d6e3",
+      "jfr_summary_exit": 0,
+      "lifecycle_checks": 24,
+      "strict_resource_checks": 18,
+      "obj_input_checks": 27,
+      "settled_workspace": true
+    }
+  ],
+  "scope": "Packaged Java 21 client, 3 GiB maximum heap, 24 lifecycle, 18 resource, and 27 OBJ checks, zero settled workspace, readable JFR, and a separate boot-time same-version wrong-MTR rejection. The supplemental NeoForge patch run reuses the exact same companion artifact."
+}

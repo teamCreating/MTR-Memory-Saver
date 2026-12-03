@@ -16,6 +16,30 @@
       "core_sha256": "46dccecac556623d8e2ce8648496824a82951d139062a4e61148aff1a25ed18d",
       "xml_member": "log4j2.xml",
       "xml_sha256": "10734e07889a0027b29d80a701f987d05e044ccd0d65f339b78194b01035efd2"
+    },
+    "21.1.268": {
+      "launch_target": "forgeclient",
+      "fml_version": "4.0.45",
+      "loader_sha256": "8390398e67df23e72d85ed809685be2752c8ec545b7cbb6ad4b70fdc81e4dcd4",
+      "core_sha256": "46dccecac556623d8e2ce8648496824a82951d139062a4e61148aff1a25ed18d",
+      "xml_member": "log4j2.xml",
+      "xml_sha256": "10734e07889a0027b29d80a701f987d05e044ccd0d65f339b78194b01035efd2"
+    }
+  },
+  "fabric_profiles": {
+    "fabric-loader-0.20.1-1.21.1": {
+      "main_class": "net.fabricmc.loader.impl.launch.knot.KnotClient",
+      "loader_jar": "fabric-loader-0.20.1.jar",
+      "loader_sha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+      "core_sha256": "46dccecac556623d8e2ce8648496824a82951d139062a4e61148aff1a25ed18d",
+      "mojang_logging_jar": "logging-1.2.7.jar",
+      "mojang_logging_sha256": "3dc3190204bac5f4184d8405bfe1f724f73a6a15a0d3f36ec7f69e6872c1a76c",
+      "xml_path": "assets/log_configs/client-1.12.xml",
+      "xml_sha256": "03e30ee5bd5c1fc723d1049e2e4e8b3ad4c4992514f3206fc4b54637488b83e4",
+      "header": {
+        "format": "fabric",
+        "message": "Loading Minecraft 1.21.1 with Fabric Loader 0.20.1"
+      }
     }
   },
   "header": {

@@ -6,6 +6,8 @@
 
 Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 MTR `4.1.0-beta.2` · Mod ID：`mtr_memory_sharing` · [MIT 协议](LICENSE)
 
+[0.4.10 候选版](docs/releases/v0.4.10.md)新增 Minecraft 1.21.1 的 Fabric 构建，并允许使用 NeoForge `21.1` 系列的后续补丁版。各目标的实测范围见[支持矩阵](docs/SUPPORT.md)。
+
 **MTR Memory Saver** 用于解决 **Minecraft Transit Railway（官方 MTR `4.1.0-beta.2`）** 在加载大型车辆资源包合集时的 `OutOfMemoryError` 崩溃与高堆内存占用问题，可将启动所需的 Java 堆上限降低 **75% 以上**。只需将模组放入 `mods/` 目录，即可在无损保留模型几何、贴图、碰撞箱、展示部位与车门逻辑的同时，保持原有资源包 ZIP 原封不动。
 
 ## 效果一览（16 个完整测试资源包）

@@ -8,6 +8,10 @@ on:
   merge_group:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      matrix_scope:
+        type: string
+        default: build
 
 permissions:
   contents: read
@@ -28,7 +32,9 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/restore-python-tools
       - id: config
-        run: python3 tools/ci.py matrix >> "$GITHUB_OUTPUT"
+        env:
+          MATRIX_SCOPE: ${{ inputs.matrix_scope || 'build' }}
+        run: python3 tools/ci.py matrix --scope "$MATRIX_SCOPE" >> "$GITHUB_OUTPUT"
 
   experiment-tools:
     name: Tools (${{ matrix.os }})
@@ -85,10 +91,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
       - name: Build, test and verify official artifacts (Linux)
         if: runner.os != 'Windows'
-        run: ./gradlew releaseBundle releaseJar verifyNeutralProbe -Ptarget=${{ matrix.target }} --console=plain --stacktrace
+        run: ./gradlew releaseBundle releaseJar probeJar -Ptarget=${{ matrix.target }} --console=plain --stacktrace
       - name: Build, test and verify official artifacts (Windows)
         if: runner.os == 'Windows'
-        run: ./gradlew.bat releaseBundle releaseJar verifyNeutralProbe -Ptarget=${{ matrix.target }} --console=plain --stacktrace
+        run: ./gradlew.bat releaseBundle releaseJar probeJar -Ptarget=${{ matrix.target }} --console=plain --stacktrace
+      - name: Verify the separate native observer (Linux)
+        if: runner.os != 'Windows' && matrix.neutralProbe
+        run: ./gradlew verifyNeutralProbe -Ptarget=${{ matrix.target }} --console=plain --stacktrace
+      - name: Verify the separate native observer (Windows)
+        if: runner.os == 'Windows' && matrix.neutralProbe
+        run: ./gradlew.bat verifyNeutralProbe -Ptarget=${{ matrix.target }} --console=plain --stacktrace
       - uses: ./.github/actions/restore-python-tools
         if: runner.os == 'Linux'
       - name: Create bundle checksums

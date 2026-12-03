@@ -2,6 +2,7 @@ package site.benli06;
 
 import static org.junit.jupiter.api.Assertions.*;
 import java.io.*;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -72,8 +73,8 @@ class ObjInputSnapshotTest {
         var path = ObjModelLoader.class.getDeclaredMethod("formatFilePath", String.class); path.setAccessible(true);
         for (String name : List.of("a.mtl", "a\\b.mtl", "a\\\\b.mtl", "a\\\\\\b.mtl", "../x.mtl"))
             assertEquals(path.invoke(null, name), StreamedObjCache.materialPath(name));
-        var texture = VehicleModel.class.getDeclaredMethod("lambda$getModelLoaderBase$4", ResourceLocation.class, String.class, String.class);
-        texture.setAccessible(true);
+        var texture = nativeLambda(VehicleModel.class, "getModelLoaderBase", ResourceLocation.class,
+                ResourceLocation.class, String.class, String.class);
         var fallback = ResourceLocation.fromNamespaceAndPath("fixture", "textures/default.png");
         for (String name : Arrays.asList(null, "", "default.png", "other.png", "../body.png", "fixture:body.png"))
             assertEquals(texture.invoke(null, fallback, "fixture:models/car.obj", name), StreamedObjCache.texture("fixture:models/car.obj", fallback, name));
@@ -90,10 +91,10 @@ class ObjInputSnapshotTest {
             catch (IOException error) { throw new UncheckedIOException(error); }
         });
         var reference = new Object2ObjectOpenHashMap<String, Mtl>();
-        var nativeLoad = ObjModelLoader.class.getDeclaredMethod("lambda$loadModel$1", java.util.function.Function.class, Object2ObjectOpenHashMap.class, String.class);
-        nativeLoad.setAccessible(true);
-        var nativeResolver = VehicleModel.class.getDeclaredMethod("lambda$getModelLoaderBase$3", org.mtr.resource.ResourceProvider.class, String.class, String.class);
-        nativeResolver.setAccessible(true);
+        var nativeLoad = nativeLambda(ObjModelLoader.class, "loadModel", void.class,
+                java.util.function.Function.class, Object2ObjectOpenHashMap.class, String.class);
+        var nativeResolver = nativeLambda(VehicleModel.class, "getModelLoaderBase", String.class,
+                org.mtr.resource.ResourceProvider.class, String.class, String.class);
         org.mtr.resource.ResourceProvider referenceProvider = id -> files.get(id.getPath().substring(id.getPath().lastIndexOf('/') + 1));
         java.util.function.Function<String, String> resolver = name -> {
             try { return (String) nativeResolver.invoke(null, referenceProvider, "fixture:models/car.obj", name); }
@@ -104,6 +105,17 @@ class ObjInputSnapshotTest {
         assertEquals(2, actual.size());
         assertEquals(writeMaterials(reference.values()), writeMaterials(actual.values()));
         assertEquals(0, admission.active());
+    }
+
+    private static Method nativeLambda(Class<?> type, String enclosingMethod, Class<?> result, Class<?>... parameters) {
+        var methods = Arrays.stream(type.getDeclaredMethods())
+                .filter(method -> method.isSynthetic() && method.getName().startsWith("lambda$" + enclosingMethod + "$")
+                        && method.getReturnType().equals(result) && Arrays.equals(method.getParameterTypes(), parameters))
+                .toList();
+        assertEquals(1, methods.size());
+        Method method = methods.getFirst();
+        method.setAccessible(true);
+        return method;
     }
 
     private static String write(Obj obj) throws IOException { var writer = new StringWriter(); ObjWriter.write(obj, writer); return writer.toString(); }
