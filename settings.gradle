@@ -2,6 +2,14 @@ pluginManagement {
     repositories {
         gradlePluginPortal()
         maven { url = 'https://maven.neoforged.net/releases' }
+        maven {
+            url = 'https://maven.fabricmc.net/'
+            content {
+                includeGroup('net.fabricmc')
+                includeGroup('net.fabricmc.fabric-loom-remap')
+                includeGroup('net.fabricmc.unpick')
+            }
+        }
     }
 }
 rootProject.name = 'mtr-memory-saver'

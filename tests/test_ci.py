@@ -36,9 +36,13 @@ class ReleaseTest(unittest.TestCase):
         stem = ci.artifact_stem(self.matrix, "0.8.1", target)
         jar_name = stem + ".jar"
         jar = b"fixture companion bytes"
+        specification = self.matrix["targets"][target]
+        loader, loader_version, loader_range = ci.target_loader(specification)
+        mtr = ci.target_mtr(self.matrix, specification)
         identity = {"target": target, "version": version, "java": self.matrix["java"],
-                    "neoForge": self.matrix["targets"][target]["neoForge"],
-                    "mtrSha256": self.matrix["mtr"]["official"]["sha256"],
+                    "minecraft": ci.target_minecraft(self.matrix, specification),
+                    "loader": loader, "loaderVersion": loader_version, "loaderRange": loader_range,
+                    "mtrSha256": mtr["sha256"], "mtrVersion": mtr["version"],
                     "artifact": jar_name, "sha256": hashlib.sha256(jar).hexdigest()}
         path = self.assets / (stem + ".zip")
         with zipfile.ZipFile(path, "w") as archive:
@@ -53,8 +57,12 @@ class ReleaseTest(unittest.TestCase):
         self.assertEqual(targets, sorted(matrix["releaseTargets"]))
         self.assertTrue(all(matrix["targets"][t]["variant"] != "v6" for t in targets))
         self.assertEqual(
-            ci.artifact_stem(matrix, "0.4.9", "official-nf265"),
-            "mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265",
+            ci.artifact_stem(matrix, "0.4.10", "official-nf265"),
+            "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265",
+        )
+        self.assertEqual(
+            ci.artifact_stem(matrix, "0.4.10", "official-fabric"),
+            "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-fabric0.20.1",
         )
         (self.root / "gradle.properties").write_text("modVersion=1.0.0\n", encoding="utf-8")
         with self.assertRaises(ValueError):
@@ -69,10 +77,24 @@ class ReleaseTest(unittest.TestCase):
 
     def test_absent_release_selection_preserves_all_official_targets(self):
         self.matrix.pop("releaseTargets", None)
+        self.matrix.pop("buildTargets", None)
         (self.root / "config/targets.json").write_text(json.dumps(self.matrix), encoding="utf-8")
         self.assertEqual(set(ci.configuration(self.root)[2]), {
             name for name, target in self.matrix["targets"].items() if target["variant"] == "official"
         })
+
+    def test_candidate_only_build_target_can_be_promoted_after_checks(self):
+        self.matrix["buildTargets"] = ["official-nf265", "official-fabric"]
+        self.matrix["releaseTargets"] = ["official-nf265"]
+        (self.root / "config/targets.json").write_text(json.dumps(self.matrix), encoding="utf-8")
+        self.assertEqual(ci.configuration(self.root, scope="build")[2], ["official-fabric", "official-nf265"])
+        self.assertEqual(ci.configuration(self.root)[2], ["official-nf265"])
+        self.matrix["releaseTargets"].append("official-fabric")
+        (self.root / "config/targets.json").write_text(json.dumps(self.matrix), encoding="utf-8")
+        for target in self.matrix["releaseTargets"]:
+            self.bundle(target)
+        ci.checksums(self.assets)
+        self.assertEqual(ci.verify_assets(self.assets, self.root), ["official-fabric", "official-nf265"])
 
     def test_tag_and_dispatch_guard_including_real_off_main_commit(self):
         self.initialize_git()

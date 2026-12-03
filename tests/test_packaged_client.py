@@ -152,6 +152,13 @@ class PackagedArtifactTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "variant"):
             client.verified_artifact(self.path, self.matrix)
 
+    def test_neoforge_override_respects_audited_patch_line(self):
+        loader, version, version_range = client.target_loader(self.matrix["targets"]["official-nf265"])
+        self.assertEqual(client.loader_profile(loader, version, version_range, "21.1.268", "1.21.1"), "neoforge-21.1.268")
+        for invalid in ("21.1.264", "21.2.0", "21.4.161", "21.1.268-beta", "../21.1.268"):
+            with self.subTest(runtime_version=invalid), self.assertRaises(ValueError):
+                client.loader_profile(loader, version, version_range, invalid, "1.21.1")
+
 
 class LegacyArtifactTest(unittest.TestCase):
     def setUp(self):
@@ -319,6 +326,43 @@ class PerformancePreparationTest(unittest.TestCase):
     def file(self, path, payload):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(payload)
+
+    def test_fabric_preparation_freezes_exact_loader_and_api(self):
+        target = self.matrix["targets"]["official-fabric"]
+        mtr = client.target_mtr(self.matrix, target)
+        with zipfile.ZipFile(self.mtr, "w") as jar:
+            jar.writestr("fabric.mod.json", json.dumps({"id": "mtr", "version": mtr["version"]}))
+        mtr["sha256"] = client.digest(self.mtr)
+        loader, version, version_range = client.target_loader(target)
+        minecraft = self.matrix["minecraft"]
+        profile = client.loader_profile(loader, version, version_range, version, minecraft)
+        metadata = self.source / "versions" / profile / (profile + ".json")
+        self.file(metadata, b"{}")
+        client.write(self.source / "vehicle-test-instance.json", {"instance": str(self.source), "loader": version,
+                     "mod_loader": loader, "java": str(self.java), "pid": None})
+        identity = {"target": "official-fabric", "version": "0.4.10", "java": self.matrix["java"],
+                    "minecraft": minecraft, "mtrSha256": mtr["sha256"], "mtrVersion": mtr["version"],
+                    "loader": loader, "loaderVersion": version, "loaderRange": version_range}
+        with zipfile.ZipFile(self.companion, "w") as jar:
+            jar.writestr("mtr-memory-target.json", json.dumps(identity))
+        client.write(self.companion.with_suffix(".build.json"), {**identity, "sha256": client.digest(self.companion)})
+        dependency = self.source / "mods/fabric-api.jar"
+        self.args.performance = False
+        self.args.controls = None
+        self.args.observer = []
+        with self.assertRaisesRegex(ValueError, "Require exactly one Fabric API"):
+            client.prepare(self.args)
+        with zipfile.ZipFile(dependency, "w") as jar:
+            jar.writestr("fabric.mod.json", json.dumps({"id": "fabric-api", "version": target["fabricApi"]}))
+        client.prepare(self.args)
+        plan = client.read(self.instance / "packaged-client-plan.json")
+        self.assertEqual(client.launcher_settings(plan)["loader"], profile)
+        self.assertIn({"filename": dependency.name, "sha256": client.digest(dependency), "role": "dependency"}, plan["mods"])
+        client.verify_prepared_inputs(self.instance, plan)
+        installed = self.instance / metadata.relative_to(self.source)
+        installed.write_bytes(b'{"changed": true}')
+        with self.assertRaisesRegex(ValueError, "loader profile changed"):
+            client.verify_prepared_inputs(self.instance, plan)
 
     def command(self, instance, plan):
         return [plan["java"], *client.jvm_arguments(plan), "-cp", str(pathlib.Path(instance) / "libraries/input.dat"),

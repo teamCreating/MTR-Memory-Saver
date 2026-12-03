@@ -1,0 +1,68 @@
+{
+  "plan_sha256": "0d5c015ee7db728760780adf89d49f453e013e530d9915642feed40ab81e6a44",
+  "artifact_sha256": "d8d5c07ce153cc92d842c99a0f48326408e8dc6b295a8bbb6d2095490fbae903",
+  "pid": 34256,
+  "process_created": "2026-12-03T12:17:00.347701+00:00",
+  "reloads": [],
+  "baseline": {
+    "epoch": 1,
+    "external_seconds": 61.26923179998994,
+    "native_seconds": 60.7646486,
+    "fresh_samples": 25,
+    "last": {
+      "schema_version": 2,
+      "timestamp": "2026-12-03T20:28:16.157116400+08:00",
+      "monotonic_nanos": 801706895486600,
+      "pid": 34256,
+      "paused": false,
+      "in_world": true,
+      "screen": null,
+      "game_time": 1763560,
+      "heap": {
+        "used_bytes": 2393806464,
+        "committed_bytes": 3221225472,
+        "max_bytes": 3221225472
+      },
+      "shared_blockbench": {
+        "requests": 3375,
+        "path_hits": 2724,
+        "unique_parses": 651,
+        "failures": 0,
+        "pending": 0,
+        "outstanding": 0,
+        "queued": 0,
+        "paths": 0,
+        "content_keys": 0
+      },
+      "active_read_permits": 0,
+      "text_workspace": {
+        "budget_bytes": 805306368,
+        "used_bytes": 0,
+        "peak_bytes": 402653184,
+        "waiting": 0
+      },
+      "native_settled": true,
+      "native_settled_probe_nanos": 3700,
+      "native_pending": 0,
+      "registered_count": 1091,
+      "resource_epochs": {
+        "started": 1,
+        "completed": 1,
+        "in_flight": 0,
+        "max_nesting": 1,
+        "last_completed_sequence": 1
+      }
+    }
+  },
+  "native_log_sha256": "26a826e26955d2be21a98d9699b6f912caae2bbcdb7ebe33a7e9e29f71594553",
+  "native_diagnostics": {
+    "blocking": [],
+    "other_mtr_error_lines_requiring_review": [
+      {
+        "line": 117,
+        "text": "[0312月2026 20:19:00.578] [Render thread/ERROR] [MinecraftTransitRailway/]: [mtr:textures/block/transparent.png] Invalid model!"
+      }
+    ]
+  },
+  "passed": true
+}

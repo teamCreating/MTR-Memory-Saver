@@ -6,6 +6,8 @@
 
 Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 MTR `4.1.0-beta.2` · Mod ID：`mtr_memory_sharing` · [MIT 协议](LICENSE)
 
+[0.4.10 候选版](docs/releases/v0.4.10.md)新增 Minecraft 1.21.1 的 Fabric 构建，并允许使用 NeoForge `21.1` 系列的后续补丁版。各目标的实测范围见[支持矩阵](docs/SUPPORT.md)。
+
 **MTR Memory Saver** 用于解决 **Minecraft Transit Railway（官方 MTR `4.1.0-beta.2`）** 在加载大型车辆资源包合集时的 `OutOfMemoryError` 崩溃与高堆内存占用问题，可将启动所需的 Java 堆上限降低 **75% 以上**。只需将模组放入 `mods/` 目录，即可在无损保留模型几何、贴图、碰撞箱、展示部位与车门逻辑的同时，保持原有资源包 ZIP 原封不动。
 
 ## 效果一览（16 个完整测试资源包）
@@ -31,7 +33,7 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 | Minecraft / Java | `1.21.1`（仅客户端）· Java `21` |
 | NeoForge 版本 | `21.1.265`（精确版本） |
 | 官方 MTR `4.1.0-beta.2` SHA-256 | `ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa` |
-| 已发布产物 JAR (`0.4.9`) SHA-256 | `3239b9395719da0dc8fd75b13584a7f410b880a6f27bb698af1af5e984c07c08` |
+| 已发布产物 JAR (`0.4.9`) SHA-256 | `3d2a1407745085a5646f0765b38f66442fdb56be2d22b7e366b7ab6407e8e34c` |
 
 ### 三步安装
 
@@ -53,7 +55,7 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 | :---: | :---: | :---: |
 | ![Mods Screen](evidence/engineering-057/screenshots/v049-mods-screen.png) | ![F3 3072MB](evidence/engineering-057/screenshots/v049-ingame-f3-3gb.png) | ![In-World Train](evidence/engineering-057/screenshots/v049-ingame-train.png) |
 
-原始记录与 SHA-256 指纹索引见 [evidence/engineering-057/screenshots/README.md](evidence/engineering-057/screenshots/README.md)。
+原始记录与 SHA-256 指纹索引见 [evidence/engineering-057/screenshots/README.md](evidence/engineering-057/screenshots/README.md)（采拍自换用新图标前的同源码 `0.4.9` 产物 `3239b939...`）。
 
 ---
 
@@ -89,10 +91,10 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 
 ### 当前验证边界（如实披露）
 
-#### 已验证通过（`0.4.9` `official-nf265`，JAR `3239b939...`）
+#### 已验证通过（`0.4.9` `official-nf265`，JAR `3d2a1407...`）
 
 - **离线自动化测试**：106 项 Java 回归测试（含 `-Xmx64M` 流式 vs `String.join` OOM 负对照）、682 份历史研究脚本校验与 354 项 Python 工具测试全部通过。
-- **打包实机与门禁检查（`engineering-057`）**：实机 `0.4.9` NF265 客户端通过 24 生命周期 + 18 严格资源 + 27 OBJ 共 **69 项检查**、工作区清零、JFR 可读性及同版本假 MTR JAR 启动前退出码 `1` 拒绝（[engineering-057/nf265-packaged](evidence/engineering-057/nf265-packaged/README.md)）；独立 `-Xmx3072M` Mods 页面与全 16 包进世界（`1,092` 声明 / `1,091` ID）实拍均以退出码 `0` 结束（[engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)）。
+- **打包实机与门禁检查（`engineering-058`）**：更新图标后的 `0.4.9` NF265 精确产物（JAR `3d2a1407...`）实机通过 24 生命周期 + 18 严格资源 + 27 OBJ 共 **69 项检查**、工作区清零、JFR 可读性及同版本假 MTR JAR 启动前退出码 `1` 拒绝（[engineering-058/nf265-packaged](evidence/engineering-058/nf265-packaged/README.md)）；独立 `-Xmx3072M` Mods 页面与全 16 包进世界（`1,092` 声明 / `1,091` ID）实拍留档于同源码改标前产物 `3239b939...`（[engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)）。
 - **20 次连续全 16 包热重载（`3 GiB`，沿用 `0.4.8` 运行时）**：`0.4.9` `src/` 运行时 Java 源码与 `0.4.8`（`920c1f83...`）保持一致；该运行时在独立 `-Xms512M -Xmx3072M` G1 JVM 中连续通过 **epochs 3–22 共 `20 / 20` 次真实 `F3+T` 重载**，包含 19 个中间双时钟 `>= 60 s` 稳定区间、末轮后 `14/14` 样本覆盖 `65.003 s`、`Alt+F4` 退出码 `0` 与可读 `213,901,766` 字节 JFR，可经 `verify_sealed.py` 只读复现（[engineering-056/nf265-reload20](evidence/engineering-056/nf265-reload20/README.md)）。
 
 #### 尚未认证 / 待关闭门禁
@@ -103,7 +105,7 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 
 ### 独立离线复核
 
-所有失败日志、否决方案（`v0.1.2`、`v0.2.3`–`v0.2.5`、`inconclusive` 裁决）及通过记录均已按 SHA-256 归档在 `evidence/`。无需准备游戏实例，即可只读离线重放 `0.4.8` NF265 20 次重载封存证据：
+所有失败日志、否决方案（`v0.1.2`、`v0.2.3`–`v0.2.5`、`inconclusive` 裁决）及通过记录均已按 SHA-256 归档在 `evidence/`。在 [Python 工具分支](https://github.com/teamCreating/MTR-Memory-Saver/tree/python-debugging-tools)中即可只读离线重放 `0.4.8` NF265 20 次重载封存证据：
 
 ```powershell
 python -X utf8 evidence/engineering-056/nf265-reload20/verify_sealed.py
@@ -137,11 +139,9 @@ python -X utf8 evidence/engineering-056/nf265-reload20/verify_sealed.py
 
 # 在 build/releases/ 生成可分发安装包 ZIP
 ./gradlew.bat releaseBundle
-
-# 运行 Python 工具检验与回归测试（需安装 requirements-test.txt）
-python -X utf8 -m minecraft_testkit verify
-python -X utf8 -m minecraft_testkit test
 ```
+
+离线证据校验及 354 项 Python 回归的运行方法见 [Python 工具指南](BUILDING.md#python-tools-and-regression-tests)。每个文件的用途见[脚本清单](https://github.com/teamCreating/MTR-Memory-Saver/blob/python-debugging-tools/PYTHON_DEBUGGING_TOOLS.md)。
 
 ### 目录结构
 
@@ -149,8 +149,8 @@ python -X utf8 -m minecraft_testkit test
 - `src/targets/official/java/` — 官方 MTR `4.1.0-beta.2` 专属目标实现（`StreamedObjCache`、`ResourceTextReadMixin`、`VertexColorMixin` 等）
 - `src/targets/v6/java/` — 历史定制 `Performance v6` ABI 适配代码（目前暂停）
 - `config/` — 权威构建矩阵（`targets.json`）与冻结试验配置
-- `evidence/` 与 `performance/` — 哈希索引封存的成功与失败实机记录及 `verify_sealed.py` 离线校验脚本
-- `tools/` 与 `tests/` — 实机验收工具、JFR/Spark 导出器及 354 项 Python 回归测试
+- `evidence/` 与 `performance/` — 哈希索引封存的成功与失败实机记录
+- [`python-debugging-tools`](https://github.com/teamCreating/MTR-Memory-Saver/tree/python-debugging-tools) — Python 实机验收工具、分析脚本、回归测试及历史重放源码
 
 ### 文档导航与协议
 

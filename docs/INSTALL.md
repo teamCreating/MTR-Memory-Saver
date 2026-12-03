@@ -1,14 +1,16 @@
 # Install MTR Memory Saver
 
 Build or obtain the bundle for your exact target in [SUPPORT.md](SUPPORT.md).
-Inside it, put the single companion JAR in the Minecraft client's `mods/` directory,
-alongside the matching MTR and NeoForge releases. Remove an older memory companion
+Inside it, put the single companion JAR in the Minecraft client's `mods/` directory
+alongside the matching MTR build. On Fabric, install Fabric API for that Minecraft
+version as well. On NeoForge, use the loader range listed for the companion.
+Remove an older memory companion
 before installing the new one. The mod ID remains `mtr_memory_sharing`.
 
 Official MTR beta.2 and custom Performance v6 require different companions. Their
 version labels alone do not identify compatible binaries. The companion checks the
-loaded MTR SHA-256 before applying its Mixins and declares an exact NeoForge version.
-An incompatible target should produce an explicit startup error, not guessed hooks.
+loaded MTR SHA-256 before applying its Mixins. The product metadata specifies the
+loader range and Minecraft version for each build.
 
 Resource packs belong in `resourcepacks/`, not in the mod JAR. This companion changes
 loading/storage and does not repair missing model, sound, doorway or floor data.

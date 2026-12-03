@@ -825,3 +825,10 @@ engineering-056/nf265-reload20保留40个选定record闭包、所有literal inpu
 - 修改 [build.gradle](build.gradle)（统一 `jar`、`buildManifest`、`verifyRelease`、`bundleReadme`、`releaseBundle`、`probeJar`/`probeManifest` 命名并新增 `releaseJar` 任务将独立 `.jar` 复制至 `build/releases/`）、[tools/ci.py](tools/ci.py)（新增 `artifact_stem()`、`checksums` 同时校验 `.zip`/`.jar` 并强化 `verify_assets` 对独立 `.jar` 字节哈希与规范命名校验）、[.github/workflows/build.yml](.github/workflows/build.yml) 及 [tests/test_ci.py](tests/test_ci.py)。
 - 复检 JDK 21 构建：`test verifyRelease releaseBundle releaseJar verifyNeutralProbe -Ptarget=official-nf265` 通过，JAR 字节与 SHA-256 保持完全不变（`3239b9395719da0dc8fd75b13584a7f410b880a6f27bb698af1af5e984c07c08`，`bundleSupport` 与 `tools/ci.py verify-assets` 均通过）；新 ZIP SHA-256 为 `c5b0f820cc97e002a01f9d20bdd4c765b22beee871821fdc9c5d605d834dd124`。
 - 同步更新 [README.md](README.md)、[README.zh-CN.md](README.zh-CN.md)、[v0.4.9.md](docs/releases/v0.4.9.md) 与 [CI_CD.md](docs/CI_CD.md)，待 PR CI 合入 `main` 后更新线上 Release `v0.4.9` 附件并同步官网下载链接。
+
+## 2026-12-03T20:35:00+08:00 — 准备 0.4.10 跨加载器候选版
+
+- `official-nf265` 继续以 NeoForge `21.1.265` 构建，产品依赖声明放宽为 `[21.1.265,21.2)`，同时保持 Minecraft `1.21.1` 与官方 MTR 二进制指纹校验。Maven 版本解析实测接受 `21.1.265` 至 `21.1.268`。
+- 新增 `official-fabric` 构建，以 Fabric Loader `0.20.1`、Fabric API `0.116.17+1.21.1` 和对应的官方 MTR `4.1.0-beta.2` 为验收配置。Gradle 9.5.1 与 Fabric Loom 1.16.3 负责 remap。共用 Mixin 按调用目标和命中数匹配各加载器生成的 lambda，保留精确的 MTR JAR 校验。同步沿用主分支 0.4.9 最新图标及其封存证据。
+- 两个平台各通过 106 项 Java 回归，NeoForge 的独立观察器另通过 27 项，Python 全套通过 359 项。NeoForge 的同一产物在 `21.1.265` 和 `21.1.268` 各通过 69 项实机检查，退出码均为 0。`21.1.265` 的错包进程在注册前退出 1。Fabric 实机通过同样的 69 项。证据按产物 SHA-256 记录。
+- NeoForge 3 GiB 实例加载全部 16 包并进入测试存档，观察到 1,092 个车辆声明与 1,091 个不同 ID。外部和 JVM 两个时钟均连续稳定超过 60 秒。窗口控制超时后另外准备只随验收探针打包的 Minecraft 资源重载、截图和退出请求。其回执与实际键盘 `F3+T` 验收分别记录。

@@ -1,4 +1,4 @@
-"""Read the reviewed FML native log as one byte-preserving rolling stream.
+"""Read reviewed native logs as one byte-preserving rolling stream.
 
 Archives and the active prefix are evidence inputs, never replacement log files.
 Unsupported layouts, foreign launches and lost/changed observed bytes fail closed.
@@ -19,6 +19,9 @@ import zlib
 import windows_snapshot_io
 
 REVIEW_FILE = Path(__file__).resolve().parents[1] / "config/native-log-reader.json"
+FABRIC_STARTUP = re.compile(rb"^\[(\d{2}:\d{2}:\d{2})\] \[main/INFO\]: Loading Minecraft [^\r\n]+ with Fabric Loader [^\r\n]+$")
+CONSOLE_EVENTS = re.compile(rb"<(?:log4j:)?Event\b[^<>]*>.*?</(?:log4j:)?Event>", re.DOTALL)
+CONSOLE_LIMIT = 262144
 
 
 class LogIntegrityError(RuntimeError):
@@ -94,6 +97,10 @@ class Layout:
                 or any(p.attrib for p in policies)):
             raise LogIntegrityError("Native log layout/policies have no reviewed rolling contract.")
         strategy = appender.find("DefaultRolloverStrategy")
+        pattern = appender.find("PatternLayout")
+        if strategy is None and pattern is not None and pattern.get("pattern") == "[%d{HH:mm:ss}] [%t/%level]: %msg{nolookups}%n":
+            # Log4j's reviewed default assigns increasing indices from 1 through 7.
+            return cls(appender.get("fileName"), appender.get("filePattern"), "max", 1, 7)
         if strategy is None or strategy.get("fileIndex") != "min" or strategy.get("max") != "99" or set(strategy.attrib) != {"fileIndex", "max"}:
             raise LogIntegrityError("Native archive index strategy differs from the reviewed min strategy.")
         return cls(appender.get("fileName"), appender.get("filePattern"), "min", 1, 99)
@@ -113,34 +120,119 @@ def argument(command, name):
     return command[locations[0]+1]
 
 
+def dependency(role, candidates, expected):
+    if len(candidates) != 1:
+        raise LogIntegrityError("Actual logging dependency selection is ambiguous: "+role)
+    path = candidates[0]
+    with path.open("rb") as stream:
+        actual = hashlib.file_digest(stream, "sha256").hexdigest()
+    if actual != expected:
+        raise LogIntegrityError("Actual logging dependency differs from its reviewed release: "+role)
+    return {"role": role, "path": str(path), "sha256": actual}
+
+
+def reviewed_fabric_layout(instance, command, classpath, core, profile):
+    instance = Path(instance).resolve()
+    if command.count(profile["main_class"]) != 1 or Path(argument(command, "--gameDir")).resolve() != instance:
+        raise LogIntegrityError("Actual Fabric entry point or game directory differs from the reviewed launch.")
+    loader = [p for p in classpath if p.name == profile["loader_jar"] and "fabric-loader" in p.parts]
+    mojang = [p for p in classpath if p.name == profile["mojang_logging_jar"] and "mojang" in p.parts]
+    fingerprints = [dependency("fabric_loader", loader, profile["loader_sha256"]),
+                    dependency("log4j_core", core, profile["core_sha256"]),
+                    dependency("mojang_logging", mojang, profile["mojang_logging_sha256"])]
+    config_flag = "-Dlog4j.configurationFile="
+    config_args = [entry.removeprefix(config_flag) for entry in command if entry.startswith(config_flag)]
+    xml_path = instance / profile["xml_path"]
+    if config_args != [xml_path.as_uri()]:
+        raise LogIntegrityError("The actual Fabric logging XML argument differs from the reviewed launch.")
+    xml = xml_path.read_bytes()
+    if sha(xml) != profile["xml_sha256"]:
+        raise LogIntegrityError("Actual Fabric logging XML differs from the reviewed Mojang release.")
+    return xml, fingerprints
+
+
 def reviewed_layout(instance, plan, launch):
     review_raw = REVIEW_FILE.read_bytes()
     review = json.loads(review_raw)
     command = launch["command"]
-    profile = review["profiles"].get(argument(command, "--fml.neoForgeVersion"))
-    if (review.get("schema") != 1 or not profile or argument(command, "--launchTarget") != profile["launch_target"]
-            or argument(command, "--fml.fmlVersion") != profile["fml_version"]):
-        raise LogIntegrityError("This launched loader has no reviewed native logging profile.")
-    if Path(plan["instance"]).resolve() != Path(instance).resolve():
+    if review.get("schema") != 1 or Path(plan["instance"]).resolve() != Path(instance).resolve():
         raise LogIntegrityError("Log reader instance differs from the frozen launch plan.")
     classpath = [Path(p) for p in argument(command, "-cp").split(os.pathsep)]
-    loader = [p for p in classpath if p.name == "loader-"+profile["fml_version"]+".jar" and "fancymodloader" in p.parts]
     core = [p for p in classpath if p.name.startswith("log4j-core-") and p.suffix == ".jar"]
-    if len(loader) != 1 or len(core) != 1:
-        raise LogIntegrityError("Actual logging dependency selection is ambiguous.")
-    fingerprints = []
-    for label, path, expected in (("fml_loader", loader[0], profile["loader_sha256"]), ("log4j_core", core[0], profile["core_sha256"])):
-        with path.open("rb") as stream:
-            actual = hashlib.file_digest(stream, "sha256").hexdigest()
-        if actual != expected:
-            raise LogIntegrityError("Actual logging dependency differs from its reviewed release: "+label)
-        fingerprints.append({"role": label, "path": str(path), "sha256": actual})
-    with zipfile.ZipFile(loader[0]) as jar:
-        xml = jar.read(profile["xml_member"])
-    if sha(xml) != profile["xml_sha256"]:
-        raise LogIntegrityError("Actual FML logging XML differs from the reviewed release.")
+    if "--fml.neoForgeVersion" in command:
+        profile = review["profiles"].get(argument(command, "--fml.neoForgeVersion"))
+        if (not profile or argument(command, "--launchTarget") != profile["launch_target"]
+                or argument(command, "--fml.fmlVersion") != profile["fml_version"]):
+            raise LogIntegrityError("This launched loader has no reviewed native logging profile.")
+        loader = [p for p in classpath if p.name == "loader-"+profile["fml_version"]+".jar" and "fancymodloader" in p.parts]
+        fingerprints = [dependency("fml_loader", loader, profile["loader_sha256"]),
+                        dependency("log4j_core", core, profile["core_sha256"])]
+        with zipfile.ZipFile(loader[0]) as jar:
+            xml = jar.read(profile["xml_member"])
+        if sha(xml) != profile["xml_sha256"]:
+            raise LogIntegrityError("Actual FML logging XML differs from the reviewed release.")
+    else:
+        profile_id = argument(command, "--version")
+        profile = review.get("fabric_profiles", {}).get(profile_id)
+        if not profile or plan.get("loader_profile") != profile_id:
+            raise LogIntegrityError("This launched loader has no reviewed native logging profile.")
+        xml, fingerprints = reviewed_fabric_layout(instance, command, classpath, core, profile)
+        review = {**review, "header": profile["header"]}
     return Layout.from_xml(xml), review, xml, {"review_sha256": sha(review_raw), "dependencies": fingerprints,
                                              "xml_sha256": sha(xml), "profile": profile}
+
+
+def header_pattern(header):
+    if header.get("format") == "fabric":
+        return FABRIC_STARTUP
+    return re.compile(rb"^\[[^\r\n]*\] \[[^\r\n]*\] \["+re.escape(header["logger"].encode())+
+                      rb"\]: "+re.escape(header["message"].encode()))
+
+
+def console_event(raw):
+    document = ET.fromstring(b'<events xmlns:log4j="http://logging.apache.org/log4j/2.0/events">'+raw+b"</events>")
+    event = document[0]
+    message = next((child.text for child in event if child.tag.rsplit("}", 1)[-1] == "Message"), None)
+    return event.attrib, message
+
+
+def verify_header(data, context, header, console=None, utc_offset=None, witnessed_at=None):
+    lines = data.splitlines()
+    first = header.match(lines[0]) if lines else None
+    if not first or sum(bool(header.match(line)) for line in lines) != 1:
+        raise LogIntegrityError("Native prefix lacks a unique startup header for this exact instance.")
+    if context["header"].get("format") != "fabric":
+        if str(context["instance"]).encode("utf-8") not in lines[0]:
+            raise LogIntegrityError("Native prefix lacks the frozen game directory.")
+        return
+    expected = context["header"]["message"]
+    info, message = console_event(console)
+    if (info.get("logger") != "FabricLoader/GameProvider" or info.get("thread") != "main"
+            or info.get("level") != "INFO" or message != expected
+            or lines[0] != b"["+first[1]+b"] [main/INFO]: "+expected.encode("utf-8")):
+        raise LogIntegrityError("Fabric startup differs from the owned launch console event.")
+    event_time = dt.datetime.fromtimestamp(int(info["timestamp"])/1000, dt.timezone.utc)
+    actual_clock = event_time.astimezone(dt.timezone(dt.timedelta(seconds=utc_offset))).strftime("%H:%M:%S").encode()
+    created = dt.datetime.fromisoformat(context["process"]["created"])
+    if first[1] != actual_clock or not created <= event_time <= dt.datetime.fromisoformat(witnessed_at):
+        raise LogIntegrityError("Fabric startup was not emitted in this launch's clock window.")
+
+
+def fabric_console_witness(instance, header):
+    # The official PatternLayout omits the logger. The same JVM also emits the
+    # original timestamped and named event to the launcher-owned stdout file.
+    with windows_snapshot_io.open_snapshot(instance / "launch.stdout.log") as stream:
+        prefix = stream.read(CONSOLE_LIMIT)
+    expected = header["message"].encode()
+    events = [match[0] for match in CONSOLE_EVENTS.finditer(prefix) if expected in match[0]]
+    if not events and len(prefix) < CONSOLE_LIMIT:
+        raise LogNotAvailable("The owned Fabric console has not published its startup event.")
+    if len(events) != 1:
+        raise LogIntegrityError("The owned Fabric console lacks a unique startup event.")
+    raw = events[0]
+    info, _ = console_event(raw)
+    local = dt.datetime.fromtimestamp(int(info["timestamp"])/1000).astimezone()
+    return raw, int(local.utcoffset().total_seconds())
 
 
 class NativeLogStream:
@@ -166,7 +258,7 @@ class NativeLogStream:
         self.last = None
         self.active_identity = None
         self.active_prefix = b""
-        self.header = re.compile(rb"^\[[^\r\n]*\] \[[^\r\n]*\] \["+re.escape(review["header"]["logger"].encode())+rb"\]: "+re.escape(review["header"]["message"].encode()))
+        self.header = header_pattern(review["header"])
         write_once(self.output / "context.json", canonical(self.context))
         self.context_sha256 = sha((self.output / "context.json").read_bytes())
         if witness is not None:
@@ -196,13 +288,21 @@ class NativeLogStream:
     def _anchor(self, raw, origin):
         if not raw or not raw.endswith(b"\n"):
             raise LogIntegrityError("A startup prefix witness must contain complete raw lines.")
-        lines = raw.splitlines()
-        if not self.header.match(lines[0]) or str(self.context["instance"]).encode("utf-8") not in lines[0] or sum(bool(self.header.match(line)) for line in lines) != 1:
-            raise LogIntegrityError("Prefix witness lacks a unique startup header for this exact instance.")
+        proof = {}
+        if self.context["header"].get("format") == "fabric":
+            console, utc_offset = fabric_console_witness(self.instance, self.context["header"])
+            witnessed_at = now()
+            verify_header(raw, self.context, self.header, console, utc_offset, witnessed_at)
+            write_once(self.output / "fabric-startup-console.bin", console)
+            proof = {"fabric_console_sha256": sha(console), "fabric_utc_offset_seconds": utc_offset,
+                     "fabric_witnessed_at": witnessed_at}
+        else:
+            verify_header(raw, self.context, self.header)
         self.anchor = raw
         write_once(self.output / "anchor.bin", raw)
         write_once(self.output / "anchor.json", canonical({"origin": origin, "context_sha256": self.context_sha256,
-                                                            "bytes": len(raw), "sha256": sha(raw), "header_sha256": sha(lines[0])}))
+                                                            "bytes": len(raw), "sha256": sha(raw), "header_sha256": sha(raw.splitlines()[0]),
+                                                            **proof}))
 
     def _namespace(self):
         directory = self.instance / Path(self.layout.active).parent
@@ -247,7 +347,8 @@ class NativeLogStream:
             if not before and self.anchor is None and not self.previous:
                 raise LogNotAvailable("Fresh native logger has not published its active file.")
             raise PublicationChanged("Active native log is temporarily absent.")
-        archived = sorted((name for name in before if name != active), key=lambda name: (before[name]["date"], -before[name]["index"]))
+        direction = -1 if self.layout.index_mode == "min" else 1
+        archived = sorted((name for name in before if name != active), key=lambda name: (before[name]["date"], direction*before[name]["index"]))
         if archived and self.anchor is None:
             raise LogIntegrityError("Attaching after rollover requires an independent same-launch prefix witness.")
         pieces, segments, total = [], [], 0
@@ -318,8 +419,9 @@ class NativeLogStream:
                 old_name = re.fullmatch(r"(\d{4}-\d{2}-\d{2})-(\d+)\.log\.gz", previous["name"])
                 new_name = re.fullmatch(r"(\d{4}-\d{2}-\d{2})-(\d+)\.log\.gz", current["name"])
                 if (old_name[1] != new_name[1] or int(new_name[2]) < int(old_name[2])
+                        or (self.layout.index_mode == "max" and new_name[2] != old_name[2])
                         or (int(new_name[2]) == int(old_name[2]) and current["file_id"] != previous["file_id"])):
-                    raise LogIntegrityError("A retired segment changed identity outside the reviewed min reindex.")
+                    raise LogIntegrityError("A retired segment changed identity outside its reviewed index strategy.")
                 if current["name"] != previous["name"]:
                     current["verified_reindex_from"] = {key: previous[key] for key in ("name", "file_id", "raw_sha256")}
         if self.active_identity is not None and segments[-1]["file_id"] != self.active_identity:
@@ -399,17 +501,21 @@ def verify_capture(output, receipt_path):
             or len({segment["decoded_sha256"] for segment in segments[:-1]}) != len(segments)-1):
         raise LogIntegrityError("Native rolling-log receipt duplicates a retired identity or payload.")
     ordered = []
+    index_mode = context["layout"]["index_mode"]
+    if index_mode not in {"min", "max"}:
+        raise LogIntegrityError("Native log receipt contains an unreviewed index strategy.")
+    direction = -1 if index_mode == "min" else 1
     for name in names[:-1]:
         matched = re.fullmatch(r"(\d{4}-\d{2}-\d{2})-(\d+)\.log\.gz", name)
-        if not matched:
+        if not matched or matched[2] != str(int(matched[2])):
             raise LogIntegrityError("Native log receipt contains an unreviewed archive name.")
-        ordered.append((matched[1], -int(matched[2]), name))
+        ordered.append((matched[1], direction*int(matched[2]), name))
     if [value[2] for value in sorted(ordered)] != names[:-1]:
-        raise LogIntegrityError("Native archive receipt order differs from fileIndex=min.")
+        raise LogIntegrityError("Native archive receipt order differs from its reviewed fileIndex.")
     for date in {value[0] for value in ordered}:
-        indices = sorted(-value[1] for value in ordered if value[0] == date)
-        if indices != list(range(context["layout"]["minimum"], max(indices)+1)):
-            raise LogIntegrityError("Native archive receipt has an index gap.")
+        indices = sorted(direction*value[1] for value in ordered if value[0] == date)
+        if indices != list(range(context["layout"]["minimum"], max(indices)+1)) or indices[-1] > context["layout"]["maximum"]:
+            raise LogIntegrityError("Native archive receipt has an index gap or unsupported index.")
     if set(receipt["namespace_before"]) != set(receipt["namespace_after"]):
         raise LogIntegrityError("Native capture crossed a namespace change.")
     for segment in segments:
@@ -439,8 +545,15 @@ def verify_capture(output, receipt_path):
     data = b"".join(parts)
     if len(data) != receipt["bytes"] or sha(data) != receipt["sha256"] or not data.startswith(anchor_raw):
         raise LogIntegrityError("Reconstructed native logical prefix differs from the captured stream.")
-    header = re.compile(rb"^\[[^\r\n]*\] \[[^\r\n]*\] \["+re.escape(context["header"]["logger"].encode())+rb"\]: "+re.escape(context["header"]["message"].encode()))
-    if (not data or not header.match(data.splitlines()[0]) or sum(bool(header.match(line)) for line in data.splitlines()) != 1
-            or str(context["instance"]).encode("utf-8") not in data.splitlines()[0]):
-        raise LogIntegrityError("Reconstructed logical prefix lacks its unique same-launch header.")
+    header = header_pattern(context["header"])
+    if context["header"].get("format") == "fabric":
+        console = (output / "fabric-startup-console.bin").read_bytes()
+        if sha(console) != anchor["fabric_console_sha256"]:
+            raise LogIntegrityError("The frozen Fabric startup event changed.")
+        verify_header(data, context, header, console, anchor["fabric_utc_offset_seconds"],
+                      anchor["fabric_witnessed_at"])
+    else:
+        verify_header(data, context, header)
+    if anchor["header_sha256"] != sha(data.splitlines()[0]):
+        raise LogIntegrityError("The reconstructed native startup header changed.")
     return data

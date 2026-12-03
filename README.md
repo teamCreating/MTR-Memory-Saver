@@ -6,6 +6,8 @@
 
 Minecraft `1.21.1` (Client) · NeoForge `21.1.265` · Java `21` · Official MTR `4.1.0-beta.2` · Mod ID: `mtr_memory_sharing` · License: [MIT](LICENSE)
 
+The [0.4.10 candidate](docs/releases/v0.4.10.md) adds Fabric for Minecraft 1.21.1 and accepts newer NeoForge patches in the `21.1` series. See the [support matrix](docs/SUPPORT.md) for validation by target.
+
 **MTR Memory Saver** prevents `OutOfMemoryError` crashes and cuts required Java heap by over **75%** when running large **Official MTR `4.1.0-beta.2`** vehicle resource pack collections. Drop the JAR into `mods/`—models, textures, interaction boxes, displays, and doors stay lossless and your resource pack ZIPs stay untouched.
 
 ## At a Glance (16 Full Vehicle Packs)
@@ -31,7 +33,7 @@ The **`0.4.9`** formal release targets **`official-nf265`** (`config/targets.jso
 | Minecraft / Java | `1.21.1` (Client only) · Java `21` |
 | NeoForge | `21.1.265` (exact) |
 | Official MTR `4.1.0-beta.2` SHA-256 | `ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa` |
-| Released Companion JAR (`0.4.9`) SHA-256 | `3239b9395719da0dc8fd75b13584a7f410b880a6f27bb698af1af5e984c07c08` |
+| Released Companion JAR (`0.4.9`) SHA-256 | `3d2a1407745085a5646f0765b38f66442fdb56be2d22b7e366b7ab6407e8e34c` |
 
 ### Install in 3 Steps
 
@@ -53,7 +55,7 @@ See [docs/INSTALL.md](docs/INSTALL.md) and [docs/SUPPORT.md](docs/SUPPORT.md) fo
 | :---: | :---: | :---: |
 | ![Mods Screen](evidence/engineering-057/screenshots/v049-mods-screen.png) | ![F3 3072MB](evidence/engineering-057/screenshots/v049-ingame-f3-3gb.png) | ![In-World Train](evidence/engineering-057/screenshots/v049-ingame-train.png) |
 
-Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/README.md](evidence/engineering-057/screenshots/README.md).
+Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/README.md](evidence/engineering-057/screenshots/README.md) (captured on pre-icon-refresh `0.4.9` JAR `3239b939...`; Java runtime under `src/` is identical).
 
 ---
 
@@ -89,10 +91,10 @@ Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/R
 
 ### Current Validation Scope (Honest Boundaries)
 
-#### Verified for `0.4.9` (`official-nf265`, JAR `3239b939...`)
+#### Verified for `0.4.9` (`official-nf265`, JAR `3d2a1407...`)
 
 - **Headless Java & Python Suites**: `106` Java unit/regression tests (including `-Xmx64M` streaming vs `String.join` OOM controls), `682` historical script index checks, and `354` Python tool tests pass.
-- **Packaged Client & Fault Injection (`engineering-057`)**: Exact `0.4.9` `NeoForge 21.1.265` packaged client passes `24` lifecycle + `18` strict-resource + `27` OBJ checks (`69` total), clean workspace settlement, readable JFR, and same-version wrong-MTR JAR exit code `1` ([engineering-057/nf265-packaged](evidence/engineering-057/nf265-packaged/README.md)); live `-Xmx3072M` Mods screen and 16-pack world (`1,092` declarations / `1,091` IDs) captures pass with clean exits ([engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)).
+- **Packaged Client & Fault Injection (`engineering-058`)**: Exact icon-updated `0.4.9` `NeoForge 21.1.265` packaged client (JAR `3d2a1407...`) passes `24` lifecycle + `18` strict-resource + `27` OBJ checks (`69` total), clean workspace settlement (`exit 0`), readable JFR, and same-version wrong-MTR JAR exit code `1` ([engineering-058/nf265-packaged](evidence/engineering-058/nf265-packaged/README.md)); live `-Xmx3072M` Mods screen and 16-pack world (`1,092` declarations / `1,091` IDs) captures were sealed prior to the `pack.png` refresh on `3239b939...` ([engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)).
 - **20-Reload Endurance (`3 GiB` Heap, `0.4.8` Runtime Parity)**: Runtime Java classes under `src/` are unchanged from `0.4.8` (`920c1f83...`), which passed `20 / 20` consecutive full 16-pack native `F3+T` reloads in a fresh `-Xms512M -Xmx3072M` G1 JVM (`epochs 3–22`, `19` intermediate dual-clock `>= 60 s` windows, `14/14` post-20 samples over `65.003 s`, clean `Alt+F4` exit `0`, readable `213,901,766`-byte JFR), independently verified via `verify_sealed.py` (`607` payloads).
 
 #### Not Yet Certified / Open Gates
@@ -103,7 +105,7 @@ Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/R
 
 ### Independent Offline Verification
 
-Every failure log, rejected optimization experiment (`v0.1.2`, `v0.2.3`–`v0.2.5`, `inconclusive` trials), and passing run is hash-indexed under `evidence/`. You can cryptographically replay the sealed `0.4.8` NF265 20-reload dataset read-only (no Minecraft instance required):
+Every failure log, rejected optimization experiment (`v0.1.2`, `v0.2.3`–`v0.2.5`, `inconclusive` trials), and passing run is hash-indexed under `evidence/`. From the [Python tools branch](https://github.com/teamCreating/MTR-Memory-Saver/tree/python-debugging-tools), you can replay the sealed `0.4.8` NF265 20-reload dataset read-only (no Minecraft instance required):
 
 ```powershell
 python -X utf8 evidence/engineering-056/nf265-reload20/verify_sealed.py
@@ -137,11 +139,9 @@ Requires a **Java 21 JDK** (`JAVA_HOME`). No live Minecraft launcher instance or
 
 # Build installable release ZIP + .build.json manifest in build/releases/
 ./gradlew.bat releaseBundle
-
-# Run Python tool kit verification and regression suite (requires requirements-test.txt)
-python -X utf8 -m minecraft_testkit verify
-python -X utf8 -m minecraft_testkit test
 ```
+
+Use the [Python tools guide](BUILDING.md#python-tools-and-regression-tests) to run the offline evidence checks and 354 Python regressions. See the [script catalogue](https://github.com/teamCreating/MTR-Memory-Saver/blob/python-debugging-tools/PYTHON_DEBUGGING_TOOLS.md) for individual file purposes.
 
 ### Repository Layout
 
@@ -149,8 +149,8 @@ python -X utf8 -m minecraft_testkit test
 - `src/targets/official/java/` — Official MTR `4.1.0-beta.2` target adapters (`StreamedObjCache`, `ResourceTextReadMixin`, `VertexColorMixin`, etc.)
 - `src/targets/v6/java/` — Historical custom `Performance v6` ABI target (currently paused)
 - `config/` — Authoritative build matrix (`targets.json`) and frozen experiment policies
-- `evidence/` & `performance/` — Immutable, hash-indexed failure/pass captures with offline `verify_sealed.py` replay scripts
-- `tools/` & `tests/` — Acceptance harnesses, JFR/Spark exporters, and 354 Python regression tests
+- `evidence/` & `performance/` — Immutable, hash-indexed failure/pass captures
+- [`python-debugging-tools`](https://github.com/teamCreating/MTR-Memory-Saver/tree/python-debugging-tools) — Python acceptance harnesses, analysis tools, regression tests and historical replay scripts
 
 ### Documentation & License
 

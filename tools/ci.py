@@ -12,28 +12,50 @@ ROOT = Path(__file__).resolve().parent.parent
 RUNNERS = ("ubuntu-24.04", "windows-2022")
 
 
-def configuration(root=ROOT):
+def configuration(root=ROOT, *, scope="release"):
     matrix = json.loads((root / "config/targets.json").read_text(encoding="utf-8"))
     properties = (root / "gradle.properties").read_text(encoding="utf-8")
     versions = re.findall(r"(?m)^modVersion\s*=\s*(\S+)\s*$", properties)
     if len(versions) != 1 or not re.fullmatch(r"0\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?", versions[0]):
         raise ValueError("Require one valid 0.x.x modVersion in gradle.properties.")
     official = {name for name, value in matrix["targets"].items() if value["variant"] == "official"}
-    targets = matrix.get("releaseTargets", sorted(official))
-    if (not isinstance(targets, list) or not targets or any(not isinstance(name, str) or name not in official for name in targets)
-            or len(set(targets)) != len(targets)):
-        raise ValueError("Release targets must be a nonempty unique selection of official targets.")
-    targets = sorted(targets)
-    return matrix, versions[0], targets
+    release_targets = matrix.get("releaseTargets", sorted(official))
+    build_targets = matrix.get("buildTargets", release_targets)
+    for targets in (release_targets, build_targets):
+        if (not isinstance(targets, list) or not targets
+                or any(not isinstance(name, str) or name not in official for name in targets)
+                or len(set(targets)) != len(targets)):
+            raise ValueError("Build and release targets must be nonempty unique selections of official targets.")
+    if not set(release_targets) <= set(build_targets):
+        raise ValueError("Every release target must run in the normal CI build matrix.")
+    return matrix, versions[0], sorted(build_targets if scope == "build" else release_targets)
+
+
+def target_mtr(matrix, target):
+    return matrix["mtr"][target.get("mtr", target["variant"])]
+
+
+def target_minecraft(matrix, target):
+    return target.get("minecraft", matrix["minecraft"])
+
+
+def target_loader(target):
+    loader = target.get("loader", "neoforge")
+    if loader == "neoforge":
+        version = target["neoForge"]
+        return loader, version, target.get("neoForgeRange", f"[{version}]")
+    if loader == "fabric":
+        version = target["loaderVersion"]
+        return loader, version, f">={version}"
+    raise ValueError(f"Unsupported loader in target matrix: {loader}")
 
 
 def artifact_stem(matrix, version, target_name):
     target = matrix["targets"][target_name]
-    mc_version = matrix["minecraft"]
-    mtr_raw = str(matrix["mtr"][target["variant"]]["version"])
+    mc_version = target_minecraft(matrix, target)
+    mtr_raw = str(target_mtr(matrix, target)["version"])
     mtr_version = mtr_raw.removesuffix(f"-mc{mc_version}")
-    loader_name = target.get("loader") or "neoforge"
-    loader_version = target.get("loaderVersion") or target["neoForge"]
+    loader_name, loader_version, _ = target_loader(target)
     return f"mtr-memory-saver-{version}-mtr{mtr_version}-mc{mc_version}-{loader_name}{loader_version}"
 
 
@@ -88,8 +110,13 @@ def verify_assets(directory, root=ROOT):
             target = identity["target"]
             if target not in targets or target in found or identity["version"] != version:
                 raise ValueError("Unexpected, duplicate or wrong-version release target.")
-            if (identity["java"] != matrix["java"] or identity["neoForge"] != matrix["targets"][target]["neoForge"]
-                    or identity["mtrSha256"] != matrix["mtr"]["official"]["sha256"]):
+            specification = matrix["targets"][target]
+            loader, loader_version, loader_range = target_loader(specification)
+            mtr = target_mtr(matrix, specification)
+            expected = {"java": matrix["java"], "minecraft": target_minecraft(matrix, specification),
+                        "loader": loader, "loaderVersion": loader_version, "loaderRange": loader_range,
+                        "mtrVersion": mtr["version"], "mtrSha256": mtr["sha256"]}
+            if any(identity.get(key) != value for key, value in expected.items()):
                 raise ValueError("Bundle target differs from the audited matrix.")
             stem = artifact_stem(matrix, version, target)
             if archive.name != stem + ".zip":
@@ -113,11 +140,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("matrix", "release-ref", "checksums", "verify-assets"))
     parser.add_argument("directory", type=Path, nargs="?")
+    parser.add_argument("--scope", choices=("build", "release"), default="build")
     args = parser.parse_args()
     if args.command == "matrix":
-        config, _, targets = configuration()
+        config, _, targets = configuration(scope=args.scope)
         print("java=" + str(config["java"]))
-        print("matrix=" + json.dumps({"include": [{"os": runner, "target": target} for runner in RUNNERS for target in targets]}, separators=(",", ":")))
+        jobs = [{"os": runner, "target": target,
+                 "neutralProbe": target_loader(config["targets"][target])[0] == "neoforge"}
+                for runner in RUNNERS for target in targets]
+        print("matrix=" + json.dumps({"include": jobs}, separators=(",", ":")))
     elif args.command == "release-ref":
         print("tag=" + release_ref(os.environ["GITHUB_EVENT_NAME"], os.environ["GITHUB_REF"]))
     elif args.directory is None:

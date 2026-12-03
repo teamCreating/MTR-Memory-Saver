@@ -1,4 +1,4 @@
-"""Prepare and launch a fresh ordinary NeoForge client using fingerprinted packaged JARs.
+"""Prepare and launch a fresh ordinary client using fingerprinted packaged JARs.
 
 Profile recordings retain their complete history until stopped or dumped, with
 explicit unlimited size retention instead of JDK 21's implicit 250 MiB cap.
@@ -9,11 +9,13 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import uuid
 import zipfile
 import importlib.metadata
+from ci import target_loader, target_minecraft, target_mtr
 from legacy_identity import verify_legacy_identity
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -24,7 +26,7 @@ FROZEN_JVM_PREFIXES = (
     "-xms", "-xmx", "-xx:initialheapsize", "-xx:maxheapsize", "-xx:minheapsize",
     "-xx:ram", "-xx:maxram", "-xx:minram", "-xx:initialram", "-xx:startflightrecording",
     "-xx:flightrecorder", "-xx:+flightrecorder", "-xx:-flightrecorder", "-xx:nativememorytracking",
-    "-xlog", "-dmtr.memory.acceptance", "-djdk.virtualthreadscheduler.",
+    "-xlog", "-dmtr.memory.acceptance", "-dfabric.nogui", "-djdk.virtualthreadscheduler.",
     "-djava.util.concurrent.forkjoinpool.common.", "-xx:flags", "-xx:vmoptionsfile",
 )
 
@@ -58,14 +60,24 @@ def verified_artifact(path, matrix, legacy_baseline=None, manifest_path=None):
         raise ValueError("Require a fingerprinted official-target companion.")
     with zipfile.ZipFile(path) as archive:
         embedded = json.loads(archive.read("mtr-memory-target.json"))
-    for key in ("target", "version", "mtrSha256", "neoForge"):
+    loader, version, version_range = target_loader(target)
+    mtr = target_mtr(matrix, target)
+    minecraft = target_minecraft(matrix, target)
+    for key in ("target", "version", "mtrSha256"):
         if embedded[key] != identity[key]:
             raise ValueError(f"Packaged identity mismatch: {key}")
-    if identity["mtrSha256"] != matrix["mtr"]["official"]["sha256"] or identity["neoForge"] != target["neoForge"]:
+    if identity["mtrSha256"] != mtr["sha256"]:
         raise ValueError("Artifact differs from the audited target matrix.")
-    if (identity["java"] != matrix["java"] or embedded["minecraft"] != matrix["minecraft"]
+    if loader == "neoforge" and (identity.get("neoForge") != version or embedded.get("neoForge") != version):
+        raise ValueError("Packaged identity mismatch: audited target matrix NeoForge version.")
+    loader_fields = {"loader": loader, "loaderVersion": version, "loaderRange": version_range}
+    if loader != "neoforge" or any(key in identity or key in embedded for key in loader_fields):
+        loader_fields["mtrVersion"] = mtr["version"]
+        if any(identity.get(key) != value or embedded.get(key) != value for key, value in loader_fields.items()):
+            raise ValueError("Packaged loader or MTR version differs from the audited target matrix.")
+    if (identity["java"] != matrix["java"] or embedded["minecraft"] != minecraft
             or ("java" in embedded and embedded["java"] != matrix["java"])
-            or ("minecraft" in identity and identity["minecraft"] != matrix["minecraft"])):
+            or ("minecraft" in identity and identity["minecraft"] != minecraft)):
         raise ValueError("Packaged Java/Minecraft target differs from the matrix.")
     if "variant" in embedded and embedded["variant"] != target["variant"]:
         raise ValueError("Packaged variant differs from the official target matrix.")
@@ -180,10 +192,14 @@ def verified_observer(path, identity, matrix, manifest_path=None):
 
 
 def launcher_settings(plan):
-    return {"profile": plan["profile"], "loader": "neoforge-" + plan["artifact"]["neoForge"],
-            "customResolution": True, "resolutionWidth": str(plan.get("resolution_width", 1280)),
-            "resolutionHeight": str(plan.get("resolution_height", 720)), "disableMultiplayer": True,
-            "quickPlaySingleplayer": plan["world"]["name"] if plan["world"] else None, "token": "0"}
+    profile_id = plan.get("loader_profile") or "neoforge-" + plan["artifact"]["neoForge"]
+    settings = {"profile": plan["profile"], "loader": profile_id,
+                "customResolution": True, "resolutionWidth": str(plan.get("resolution_width", 1280)),
+                "resolutionHeight": str(plan.get("resolution_height", 720)), "disableMultiplayer": True,
+                "quickPlaySingleplayer": plan["world"]["name"] if plan["world"] else None, "token": "0"}
+    if plan["artifact"].get("loader") == "fabric":
+        settings["enableLoggingConfig"] = True
+    return settings
 
 
 def launcher_implementation():
@@ -201,6 +217,15 @@ def launch_command(instance, plan):
                                       if key not in ("profile", "loader") and value is not None},
                "executablePath": plan["java"], "gameDirectory": str(instance), "jvmArguments": jvm_arguments(plan)}
     command = launcher.command.get_minecraft_command(settings["loader"], str(instance), options)
+    if settings.get("enableLoggingConfig"):
+        property_name = "-Dlog4j.configurationFile="
+        locations = [index for index, value in enumerate(command) if value.startswith(property_name)]
+        if len(locations) != 1:
+            raise ValueError("Require the official client Log4j configuration in the Fabric command.")
+        index = locations[0]
+        # Log4j interprets the colon in a Windows drive path as a URI scheme.
+        logging_path = pathlib.Path(command[index].removeprefix(property_name)).resolve()
+        command[index] = property_name + logging_path.as_uri()
     return verify_generated_command(command, plan) if plan.get("schema") == 2 else command
 
 
@@ -246,6 +271,36 @@ def direct_filename(name):
     return name
 
 
+def version_components(value):
+    return tuple(map(int, value.split(".")))
+
+
+def loader_profile(loader, audited_version, version_range, runtime_version, minecraft):
+    if runtime_version != audited_version:
+        bounds = re.fullmatch(r"\[([\d.]+),([\d.]+)\)", version_range) if loader == "neoforge" else None
+        if not bounds or not re.fullmatch(r"\d+\.\d+\.\d+", runtime_version):
+            raise ValueError("Runtime loader is outside the target's tested launch profile or declared range.")
+        if not version_components(bounds[1]) <= version_components(runtime_version) < version_components(bounds[2]):
+            raise ValueError("Runtime NeoForge is outside the declared loader range.")
+    if loader == "fabric":
+        return f"fabric-loader-{runtime_version}-{minecraft}"
+    return f"neoforge-{runtime_version}"
+
+
+def fabric_api_jar(source, version):
+    matches = []
+    for jar in (source / "mods").glob("*.jar"):
+        with zipfile.ZipFile(jar) as archive:
+            if "fabric.mod.json" not in archive.namelist():
+                continue
+            metadata = json.loads(archive.read("fabric.mod.json"))
+        if metadata.get("id") == "fabric-api" and metadata.get("version") == version:
+            matches.append(jar)
+    if len(matches) != 1:
+        raise ValueError(f"Require exactly one Fabric API {version} JAR in the source client.")
+    return matches[0]
+
+
 def verify_prepared_inputs(instance, plan):
     instance = pathlib.Path(instance).resolve()
     for folder, entries in (("mods", plan["mods"]), ("resourcepacks", plan["packs"])):
@@ -255,6 +310,10 @@ def verify_prepared_inputs(instance, plan):
             raise ValueError(f"Prepared {folder} bytes/file set changed before launch.")
     if digest(instance / "options.txt") != plan["options_sha256"]:
         raise ValueError("Prepared settings changed before launch.")
+    if "loader_profile_sha256" in plan:
+        profile_id = direct_filename(plan["loader_profile"])
+        if digest(instance / "versions" / profile_id / (profile_id + ".json")) != plan["loader_profile_sha256"]:
+            raise ValueError("Prepared loader profile changed before launch.")
     if plan["world"]:
         world = instance / "saves" / direct_filename(plan["world"]["name"])
         expected_files = {name.replace("\\", "/"): sha for name, sha in plan["world"]["files"].items()}
@@ -359,9 +418,21 @@ def prepare(args):
         raise ValueError("Use a fresh instance outside the source checkout.")
     if any(path.suffix.lower() != ".jar" for path in [args.companion, *args.observer, *([args.probe] if args.probe else [])]):
         raise ValueError("Prepared companion/probe/observer files must be JARs.")
+    acceptance_control = getattr(args, "acceptance_control", False)
+    if acceptance_control and (not args.probe or not args.world or args.smoke or args.performance or args.expect_binary_rejection):
+        raise ValueError("Engine control requires a separate acceptance probe in an ordinary prepared world.")
     matrix = read(ROOT / "config/targets.json")
     identity = verified_artifact(args.companion.resolve(), matrix, args.legacy_baseline)
-    identity = {**identity, "artifact": args.companion.name, "minecraft": matrix["minecraft"]}
+    target = matrix["targets"][identity["target"]]
+    loader, audited_version, loader_range = target_loader(target)
+    mtr_spec = target_mtr(matrix, target)
+    minecraft = target_minecraft(matrix, target)
+    requested_version = getattr(args, "runtime_loader_version", None)
+    runtime_version = requested_version or audited_version
+    if requested_version and "loaderRange" not in identity:
+        raise ValueError("Runtime loader overrides require an artifact with a verified loader range.")
+    profile_id = loader_profile(loader, audited_version, loader_range, runtime_version, minecraft)
+    identity = {**identity, "artifact": args.companion.name, "minecraft": minecraft}
     if not args.legacy_baseline:
         identity.update(identity_format="modern_embedded", module_api_capabilities={"status": "unassessed"})
     if args.legacy_baseline and (args.probe or args.smoke or args.faults or args.expect_binary_rejection):
@@ -377,8 +448,9 @@ def prepare(args):
             raise ValueError("Legacy baselines allow one independent observer only.")
         observer_identity = verified_observer(args.observer[0], identity, matrix)
     if args.performance:
-        if not args.controls or not args.world or not args.catalogue or len(args.observer) != 1 or args.probe or args.smoke or args.faults or args.expect_binary_rejection:
-            raise ValueError("Performance preparation requires context, world, catalogue and exactly one independent observer.")
+        if (loader != "neoforge" or runtime_version != audited_version or not args.controls or not args.world or not args.catalogue
+                or len(args.observer) != 1 or args.probe or args.smoke or args.faults or args.expect_binary_rejection):
+            raise ValueError("Performance preparation requires audited NeoForge, context, world, catalogue and one independent observer.")
         declarations = read(args.controls)
         if not isinstance(declarations, dict):
             raise ValueError("Declared performance controls must be a JSON object.")
@@ -388,7 +460,8 @@ def prepare(args):
     elif args.controls:
         raise ValueError("Declared performance controls require --performance.")
     marker = read(source / "vehicle-test-instance.json")
-    if pathlib.Path(marker["instance"]).resolve() != source or marker["loader"] != identity["neoForge"]:
+    if (pathlib.Path(marker["instance"]).resolve() != source or marker.get("mod_loader", loader) != loader
+            or marker["loader"] != runtime_version):
         raise ValueError("Source client identity/loader mismatch.")
     if marker.get("pid"):
         active = subprocess.run(["pwsh", "-NoProfile", "-Command",
@@ -399,19 +472,20 @@ def prepare(args):
     version = subprocess.run([str(java), "-version"], capture_output=True, text=True, check=True)
     if 'version "21.' not in version.stderr:
         raise ValueError("Require the observed Java 21 runtime.")
-    loader_version = "neoforge-" + identity["neoForge"]
-    if not (source / "versions" / loader_version / (loader_version + ".json")).is_file():
+    profile_metadata = source / "versions" / profile_id / (profile_id + ".json")
+    if not profile_metadata.is_file():
         raise ValueError("Prepared source lacks exact loader metadata.")
     mtr_files = [path for path in (source / "mods").glob("*.jar") if digest(path) == identity["mtrSha256"]]
     if len(mtr_files) != 1:
         raise ValueError("Require exactly one hash-matching official MTR JAR.")
+    dependencies = [fabric_api_jar(source, target["fabricApi"])] if loader == "fabric" else []
     world = None
     profile = next((entry for entry in read(source / "usercache.json") if entry["name"] == args.username), None)
     if profile is None:
         raise ValueError("Select a profile from the isolated source client's usercache.")
     measurement_mods = getattr(args, "measurement_mod", [])
     destinations = [mtr_files[0].name, args.companion.name, *[path.name for path in args.observer],
-                    *[path.name for path in measurement_mods]]
+                    *[path.name for path in measurement_mods], *[path.name for path in dependencies]]
     if args.probe:
         destinations.append(args.probe.name)
     if len({name.casefold() for name in destinations}) != len(destinations):
@@ -426,7 +500,7 @@ def prepare(args):
     packs = []
     if args.catalogue:
         catalogue = read(args.catalogue)
-        if catalogue["passed"] is not True or catalogue["target"]["mtr"] != matrix["mtr"]["official"]["version"]:
+        if catalogue["passed"] is not True or catalogue["target"]["mtr"] != mtr_spec["version"]:
             raise ValueError("Require the verified official native catalogue.")
         for entry in catalogue["packs"]:
             path = args.catalogue.parent / entry["output"]
@@ -456,6 +530,8 @@ def prepare(args):
         shutil.copyfile(observer, instance / "mods" / observer.name)
     for measurement in measurement_mods:
         shutil.copyfile(measurement, instance / "mods" / measurement.name)
+    for dependency in dependencies:
+        shutil.copyfile(dependency, instance / "mods" / dependency.name)
     for pack in packs:
         shutil.copyfile(pack["source"], instance / "resourcepacks" / pack["filename"])
     options = (source / "options.txt").read_text(encoding="utf-8-sig").splitlines()
@@ -475,9 +551,15 @@ def prepare(args):
                 "mods": [{"filename": path.name, "sha256": digest(path),
                           "role": ("companion" if path.name == args.companion.name else "mtr" if path.name == mtr.name
                                    else "probe" if args.probe and path.name == args.probe.name
-                                   else "measurement" if path.name in {mod.name for mod in measurement_mods} else "observer")}
+                                   else "measurement" if path.name in {mod.name for mod in measurement_mods}
+                                   else "dependency" if path.name in {mod.name for mod in dependencies} else "observer")}
                          for path in sorted((instance / "mods").glob("*.jar"))],
                 "source_hash": digest(pathlib.Path(__file__))}
+    if loader == "fabric" or runtime_version != audited_version:
+        manifest.update(loader_profile=profile_id, loader_profile_sha256=digest(profile_metadata),
+                        runtime_loader_version=runtime_version)
+    if acceptance_control:
+        manifest["acceptance_control"] = True
     manifest["measurement_mods"] = [mod for mod in manifest["mods"] if mod["role"] == "measurement"]
     if args.performance:
         metadata = instance / ".prepared-controls"
@@ -505,9 +587,9 @@ def prepare(args):
     else:
         manifest.update(schema=1, scope="packaged_client_preparation")
     write(instance / "packaged-client-plan.json", manifest)
-    write(instance / "vehicle-test-instance.json", {"instance": str(instance), "mod_loader": "neoforge",
-          "target": {"minecraft": matrix["minecraft"], "mtr": matrix["mtr"]["official"]["version"]},
-          "loader": identity["neoForge"], "java": str(java), "pid": None, "packs": packs,
+    write(instance / "vehicle-test-instance.json", {"instance": str(instance), "mod_loader": loader,
+          "target": {"minecraft": minecraft, "mtr": mtr_spec["version"]},
+          "loader": runtime_version, "java": str(java), "pid": None, "packs": packs,
           "session_kind": "SDK development test profile; local gameplay only"})
     if args.smoke:
         write(instance / "loader-lifecycle-request.json", {"run": str(uuid.uuid4()), "scope": "Actual packaged companion; base resources; no gameplay certification", "faults": args.faults})
@@ -527,6 +609,10 @@ def jvm_arguments(plan):
             arguments.append(f"-Djdk.virtualThreadScheduler.{property_name}={value}")
     if plan["smoke"]:
         arguments.append("-Dmtr.memory.acceptance.exit=true")
+    if plan.get("acceptance_control"):
+        arguments.append("-Dmtr.memory.acceptance.control=true")
+    if plan.get("expected_binary_rejection") and plan.get("artifact", {}).get("loader") == "fabric":
+        arguments.append("-Dfabric.noGui=true")
     if plan.get("native_memory_tracking") is not None:
         tracking = plan["native_memory_tracking"]
         if tracking not in ("summary", "detail"):
@@ -626,6 +712,7 @@ def main():
     preparation.add_argument("--instance", type=pathlib.Path, required=True)
     preparation.add_argument("--companion", type=pathlib.Path, required=True)
     preparation.add_argument("--legacy-baseline", help="Explicit catalogue key for an unchanged historical companion.")
+    preparation.add_argument("--runtime-loader-version", help="Use the supplied instance's version within the artifact's declared loader range.")
     preparation.add_argument("--probe", type=pathlib.Path)
     preparation.add_argument("--observer", type=pathlib.Path, action="append", default=[])
     preparation.add_argument("--measurement-mod", type=pathlib.Path, action="append", default=[],
@@ -646,6 +733,7 @@ def main():
     preparation.add_argument("--nmt", choices=("summary", "detail"), help="Freeze optional JVM native memory tracking before launch.")
     preparation.add_argument("--smoke", action="store_true")
     preparation.add_argument("--faults", action="store_true")
+    preparation.add_argument("--acceptance-control", action="store_true", help="Enable the isolated in-world acceptance probe's engine controls.")
     preparation.add_argument("--expect-binary-rejection", action="store_true")
     launching = commands.add_parser("launch")
     launching.add_argument("--instance", type=pathlib.Path, required=True)

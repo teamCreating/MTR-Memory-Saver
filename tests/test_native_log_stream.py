@@ -1,4 +1,5 @@
 import copy
+import datetime as dt
 import gzip
 import json
 import os
@@ -12,6 +13,11 @@ import native_log_stream as logs
 from minecraft_testkit.samples import sample_directory
 
 FIXTURE = sample_directory("native-log-rollover")
+FABRIC_XML = b"""<Configuration><Appenders>
+<RollingRandomAccessFile fileName="logs/latest.log" filePattern="logs/%d{yyyy-MM-dd}-%i.log.gz">
+<PatternLayout pattern="[%d{HH:mm:ss}] [%t/%level]: %msg{nolookups}%n" />
+<Policies><TimeBasedTriggeringPolicy /><OnStartupTriggeringPolicy /></Policies>
+</RollingRandomAccessFile></Appenders></Configuration>"""
 
 
 class NativeLogStreamTest(unittest.TestCase):
@@ -106,6 +112,69 @@ class NativeLogStreamTest(unittest.TestCase):
         migrated = second.receipt["segments"][0]["verified_reindex_from"]
         self.assertEqual(migrated["name"], "2026-11-16-1.log.gz")
         self.assertNotEqual(migrated["file_id"], second.receipt["segments"][0]["file_id"])
+
+    def test_fabric_default_rollover_and_stdout_startup_binding_are_replayable(self):
+        layout = logs.Layout.from_xml(FABRIC_XML)
+        self.assertEqual((layout.index_mode, layout.minimum, layout.maximum), ("max", 1, 7))
+        selected = next(iter(self.review["fabric_profiles"].values()))
+        self.review["header"] = selected["header"]
+        message = selected["header"]["message"]
+        startup = dt.datetime.now(dt.timezone.utc) - dt.timedelta(seconds=2)
+        self.context["process"] = {"created": (startup - dt.timedelta(seconds=1)).isoformat()}
+        stdout = self.instance / "launch.stdout.log"
+        event = (f'<log4j:Event logger="FabricLoader/GameProvider" timestamp="{int(startup.timestamp()*1000)}" level="INFO" thread="main">\n'
+                 f'<log4j:Message><![CDATA[{message}]]></log4j:Message>\n</log4j:Event>').encode()
+        stdout.write_bytes(event + b"\n")
+        clock = startup.astimezone().strftime("%H:%M:%S")
+        self.header = f"[{clock}] [main/INFO]: {message}\n".encode()
+        self.archive("2026-11-16-1.log.gz", self.header + b"first\n")
+        self.archive("2026-11-16-2.log.gz", b"second\n")
+        self.active.write_bytes(b"active\n")
+        self.layout = layout
+        reader = self.reader()
+        result = reader.read()
+        self.assertEqual(result.data, self.header + b"first\nsecond\nactive\n")
+        self.assertEqual(logs.verify_capture(reader.output, result.receipt_path), result.data)
+
+        (reader.output / "fabric-startup-console.bin").write_bytes(event + b"forged")
+        with self.assertRaisesRegex(logs.LogIntegrityError, "startup event changed"):
+            logs.verify_capture(reader.output, result.receipt_path)
+        self.context["process"]["created"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        with self.assertRaisesRegex(logs.LogIntegrityError, "launch's clock window"):
+            self.reader()
+
+    def test_fabric_layout_requires_exact_launch_profile_xml_and_dependencies(self):
+        profile_id, profile = next(iter(self.review["fabric_profiles"].items()))
+        loader = self.instance / "fabric-loader" / profile["loader_jar"]
+        core = self.instance / "log4j-core-fixture.jar"
+        mojang = self.instance / "mojang" / profile["mojang_logging_jar"]
+        xml = self.instance / profile["xml_path"]
+        for path, raw, key in ((loader, b"loader", "loader_sha256"), (core, b"core", "core_sha256"),
+                               (mojang, b"logging", "mojang_logging_sha256"), (xml, FABRIC_XML, "xml_sha256")):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+            profile[key] = logs.sha(raw)
+        plan = {"instance": str(self.instance), "loader_profile": profile_id}
+        flag = "-Dlog4j.configurationFile="+xml.as_uri()
+        command = ["java", flag, "-cp", os.pathsep.join(str(path) for path in (loader, core, mojang)),
+                   profile["main_class"], "--gameDir", str(self.instance), "--version", profile_id]
+        launch = {"command": command}
+        review = self.root / "log-review.json"
+        review.write_bytes(logs.canonical(self.review))
+        with mock.patch.object(logs, "REVIEW_FILE", review):
+            layout, selected, raw, configuration = logs.reviewed_layout(self.instance, plan, launch)
+            self.assertEqual(layout.index_mode, "max")
+            self.assertEqual(selected["header"], profile["header"])
+            self.assertEqual(raw, FABRIC_XML)
+            self.assertEqual([item["role"] for item in configuration["dependencies"]],
+                             ["fabric_loader", "log4j_core", "mojang_logging"])
+            command[1] = "-Dlog4j.configurationFile="+str(xml)
+            with self.assertRaisesRegex(logs.LogIntegrityError, "XML argument"):
+                logs.reviewed_layout(self.instance, plan, launch)
+            command[1] = flag
+            loader.write_bytes(b"changed loader")
+            with self.assertRaisesRegex(logs.LogIntegrityError, "fabric_loader"):
+                logs.reviewed_layout(self.instance, plan, launch)
 
     def test_unwitnessed_midrun_attach_foreign_startup_and_sequence_gap_fail(self):
         self.archive("2026-11-16-1.log.gz", self.header)

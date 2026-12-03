@@ -1,24 +1,27 @@
 # Development build
 
-Install a Java 21 JDK and select it with `JAVA_HOME`. The checked-in Gradle 8.14.3
+Install a Java 21 JDK and select it with `JAVA_HOME`. The checked-in Gradle
 wrapper verifies the distribution checksum. On Windows use PowerShell 7 and
 `./gradlew.bat`; on Linux/macOS use `./gradlew`.
 
 ```powershell
 ./gradlew.bat build
 ./gradlew.bat build -Ptarget=official-nf265
+./gradlew.bat build -Ptarget=official-fabric
 ./gradlew.bat build -Ptarget=v6-nf248 -PmtrJar='<exact custom MTR JAR>'
 ./gradlew.bat build -Ptarget=v6-nf265 -PmtrJar='<exact custom MTR JAR>'
 ./gradlew.bat releaseBundle
 ```
 
-`config/targets.json` determines the official/v6 source directory, exact MTR SHA-256,
-exact NeoForge version, metadata and Mixin set. The default is `official-nf265`.
-`releaseTargets` selects the targets built and published by CI; 0.4.8 selects
-only `official-nf265`. Historical presets remain explicit build options.
+`config/targets.json` defines the source variant, loader, build version, runtime
+dependency range, Minecraft version, exact MTR SHA-256 and Mixin set per target.
+The default is `official-nf265`. `buildTargets` selects the regular CI matrix,
+and `releaseTargets` selects the artifacts eligible for tagged builds.
+Historical presets remain explicit build options.
 `gradle.properties` contains the sole current version, which must stay `0.x.x`.
-The ModDevGradle plugin generates development game dependencies in its own cache;
-it does not read a vehicle-test-instance marker or any launcher-private Python API.
+NeoForge uses ModDevGradle for game dependencies, and Fabric Loom remaps the
+official Fabric MTR dependency for compilation and the bundled JAR for runtime.
+Both use their own Gradle caches.
 
 For official MTR, the build downloads and verifies the pinned public release on
 first use. For offline use, supply that exact JAR with `-PmtrJar=<path>`. v6 has no
@@ -39,6 +42,7 @@ updating a dependency requires a matrix change and fresh validation.
 
 ```powershell
 ./gradlew.bat test
+./gradlew.bat test -Ptarget=official-fabric
 python -m pip install -r requirements-test.txt
 python -m minecraft_testkit verify
 python -m minecraft_testkit test
@@ -58,8 +62,9 @@ separate optional client observation tool; ordinary bundles exclude it.
 
 ## Artwork and resources
 
-`src/main/resources/` provides pack format 34 metadata, locale descriptions and the
-512-pixel icon. The generated loader/Mixin/target metadata comes from the matrix.
+`src/main/resources/` provides the resource pack metadata template, locale descriptions
+and the 512-pixel icon. The loader, Mixin, pack format and target metadata come from
+the selected matrix entry.
 Optional `requirements-artwork.txt` supplies Pillow for `tools/render_pack_icon.py`;
 normal builds use the committed PNG and need no artwork/Python dependencies.
 

@@ -29,6 +29,8 @@ jobs:
   checks:
     needs: validate
     uses: ./.github/workflows/build.yml
+    with:
+      matrix_scope: release
     permissions:
       contents: read
 
