@@ -838,3 +838,9 @@ engineering-056/nf265-reload20保留40个选定record闭包、所有literal inpu
 Fabric 在等待加载遮罩消失后重新运行同一套实机用例，24 项生命周期、18 项资源、27 项 OBJ 均通过。候选 JAR 字节未变化。独立错包进程使用 Fabric Loader 的无界面选项，保留真实的注册前退出码 1。两份关闭后的 JFR 均可读。将 Fabric 加入 0.4.10 发行矩阵并绑定 [打包验收](evidence/engineering-059/fabric-1.21.1/assessment.json)。
 
 Windows Actions 在短路径别名下运行 `%TEMP%`。验收日志测试夹具现在生成与生产启动器一致的规范 `file:` URI，本机用目录联接复现并通过目标用例，日志完整性约束沿用原规则。
+
+## 2026-12-03T21:06:00+08:00 — 记录 Minecraft 1.21.4 兼容性与 NeoForge 重载
+
+用当前 0.4.10 共用源码构建 Minecraft 1.21.4 的独立测试产物。官方 MTR 4.1.0-beta.2 分别在 NeoForge 21.4.161 和 Fabric Loader 0.20.1 + Fabric API 0.119.4+1.21.4 通过 69 项用例并退出 0。两个同版本错包均在资源重载前退出 1，四份 JFR 可读。兼容性测试使用基础夹具和 46 号资源包格式，23 个缺失的原版音频文件及测试边界见 [1.21.4 验证](evidence/engineering-059/minecraft-1.21.4/README.md)。发行矩阵保留两个 Minecraft 1.21.1 目标。
+
+另保存 NeoForge 21.1.265 全 16 包在 3 GiB 下的三次原生引擎重载，逐轮匹配 MTR 渲染线程回执及双时钟至少 60 秒稳定观测。为给 Fabric 的连续验收释放本机资源，NeoForge 观察器在三轮后停止。已发出的下一轮完成后，客户端正常保存退出，最终 JFR 可读。发布候选包的独立 JAR、ZIP 与校验和均通过资产验证，Windows 和 Linux 的候选 CI 均通过。
