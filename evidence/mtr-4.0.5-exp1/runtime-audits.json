@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "cases": [
+    {
+      "mode": "fabric1204-text-audit",
+      "artifact": {
+        "target": "experimental-mtr405-fabric-1204",
+        "minecraft": "1.20.4",
+        "java": 17,
+        "version": "0.4.10-mtr40-exp.1",
+        "sha256": "d28a6b0bd05d622d8308b21772d64323e7f55263134cf29f08d3e53255fd0441",
+        "mtrVersion": "4.0.5",
+        "mtrSha256": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962",
+        "loaderVersion": "0.20.1"
+      },
+      "mods": [
+        {
+          "filename": "fabric-api-0.97.3+1.20.4.jar",
+          "sha256": "5c11c93b21e0fbcd83dd11c6059479143f3d422bceac4153c3e55806ba9371f1",
+          "role": "dependency"
+        },
+        {
+          "filename": "MTR-fabric-4.0.5+1.20.4.jar",
+          "sha256": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962",
+          "role": "mtr"
+        },
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr40-exp.1-mtr4.0.5-mc1.20.4-fabric0.20.1-acceptance-probe.jar",
+          "sha256": "448ea4bdfa02c883771001a1e931cd8315543b6600fadfbfb7305a75a99e3d45",
+          "role": "probe"
+        },
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr40-exp.1-mtr4.0.5-mc1.20.4-fabric0.20.1.jar",
+          "sha256": "d28a6b0bd05d622d8308b21772d64323e7f55263134cf29f08d3e53255fd0441",
+          "role": "companion"
+        }
+      ],
+      "pid": 49580,
+      "plan_sha256": "4b9b5168819327392a12908dd421c3d8dface9a4d95b9a563638234039d7060a",
+      "exit": {
+        "timestamp": "2026-12-04T00:55:32.679009+08:00",
+        "pid": 49580,
+        "exited": true,
+        "exit_code": 0,
+        "launch_sha256": "50d332449bd511d70b8f390c3b5080a376b6b4c68cad7eeea5c1e37e19371e5c"
+      },
+      "passed": true,
+      "jfr_summary_exit": 0,
+      "jfr_sha256": "bd4bbe4275b914d2e8489292ba0d1a4d4fbff5b0e21e5bc5181680e6c5123b8c",
+      "native_registration_before_audit": {
+        "declarations": 519,
+        "distinct_ids": 518,
+        "epoch": 1,
+        "snapshot_sha256": "7fd3a9a7034e3d3e90e1a7585dafdd8566a7ef88b68e6b180efe054ebc799535"
+      },
+      "native_lookups": [
+        {
+          "request": {
+            "id": "21d63cb0-1e21-4bbd-9a3a-d81ab113ebc1",
+            "action": "audit_text",
+            "expected_count": 518,
+            "resource_id": "mtr:df11g.bbmodel",
+            "expected_sha256": "d3bd6833e5a6600bf27d0144ccb954bf25588f52bbb7cb318cc5c98af44e3498"
+          },
+          "events": [
+            {
+              "schema_version": 1,
+              "timestamp": "2026-12-04T00:55:22.400004900+08:00",
+              "monotonic_nanos": 817733093135600,
+              "pid": 49580,
+              "id": "21d63cb0-1e21-4bbd-9a3a-d81ab113ebc1",
+              "action": "audit_text",
+              "status": "requested",
+              "sample_timestamp": "2026-12-04T00:55:22.391546100+08:00",
+              "sample_game_time": null,
+              "sample_registered_count": 518,
+              "sample_native_epoch": 1
+            },
+            {
+              "schema_version": 1,
+              "timestamp": "2026-12-04T00:55:23.350131600+08:00",
+              "monotonic_nanos": 817734043046200,
+              "pid": 49580,
+              "id": "21d63cb0-1e21-4bbd-9a3a-d81ab113ebc1",
+              "action": "audit_text",
+              "status": "completed",
+              "sample_timestamp": "2026-12-04T00:55:22.391546100+08:00",
+              "sample_game_time": null,
+              "sample_registered_count": 518,
+              "sample_native_epoch": 1,
+              "detail": "{\"resource_id\":\"mtr:df11g.bbmodel\",\"sha256\":\"d3bd6833e5a6600bf27d0144ccb954bf25588f52bbb7cb318cc5c98af44e3498\",\"decoded_code_units\":10816718,\"reads_before_second\":724,\"reads_after_second\":724,\"hits_before_second\":4999,\"hits_after_second\":5000}"
+            }
+          ],
+          "native_result": {
+            "resource_id": "mtr:df11g.bbmodel",
+            "sha256": "d3bd6833e5a6600bf27d0144ccb954bf25588f52bbb7cb318cc5c98af44e3498",
+            "decoded_code_units": 10816718,
+            "reads_before_second": 724,
+            "reads_after_second": 724,
+            "hits_before_second": 4999,
+            "hits_after_second": 5000
+          }
+        },
+        {
+          "request": {
+            "id": "2fa013cc-d760-4182-b7a0-a91e17f4a181",
+            "action": "audit_text",
+            "expected_count": 518,
+            "resource_id": "mtr:hxd3d/hxd3d.obj",
+            "expected_sha256": "08607ec198a9a1ad0b30bbdfe8c37e12704e976715093d4b97b4e7833245651c"
+          },
+          "events": [
+            {
+              "schema_version": 1,
+              "timestamp": "2026-12-04T00:55:23.506008200+08:00",
+              "monotonic_nanos": 817734199791900,
+              "pid": 49580,
+              "id": "2fa013cc-d760-4182-b7a0-a91e17f4a181",
+              "action": "audit_text",
+              "status": "requested",
+              "sample_timestamp": "2026-12-04T00:55:23.390870500+08:00",
+              "sample_game_time": null,
+              "sample_registered_count": 518,
+              "sample_native_epoch": 1
+            },
+            {
+              "schema_version": 1,
+              "timestamp": "2026-12-04T00:55:24.644622700+08:00",
+              "monotonic_nanos": 817735338132700,
+              "pid": 49580,
+              "id": "2fa013cc-d760-4182-b7a0-a91e17f4a181",
+              "action": "audit_text",
+              "status": "completed",
+              "sample_timestamp": "2026-12-04T00:55:23.390870500+08:00",
+              "sample_game_time": null,
+              "sample_registered_count": 518,
+              "sample_native_epoch": 1,
+              "detail": "{\"resource_id\":\"mtr:hxd3d/hxd3d.obj\",\"sha256\":\"08607ec198a9a1ad0b30bbdfe8c37e12704e976715093d4b97b4e7833245651c\",\"decoded_code_units\":22111184,\"reads_before_second\":725,\"reads_after_second\":725,\"hits_before_second\":5000,\"hits_after_second\":5001}"
+            }
+          ],
+          "native_result": {
+            "resource_id": "mtr:hxd3d/hxd3d.obj",
+            "sha256": "08607ec198a9a1ad0b30bbdfe8c37e12704e976715093d4b97b4e7833245651c",
+            "decoded_code_units": 22111184,
+            "reads_before_second": 725,
+            "reads_after_second": 725,
+            "hits_before_second": 5000,
+            "hits_after_second": 5001
+          }
+        }
+      ],
+      "shutdown": {
+        "request": {
+          "id": "7e4af6fa-59bc-4f59-bd9a-d85ed000adf4",
+          "action": "shutdown",
+          "expected_count": 518
+        },
+        "events": [
+          {
+            "schema_version": 1,
+            "timestamp": "2026-12-04T00:55:24.821095+08:00",
+            "monotonic_nanos": 817735514228100,
+            "pid": 49580,
+            "id": "7e4af6fa-59bc-4f59-bd9a-d85ed000adf4",
+            "action": "shutdown",
+            "status": "requested",
+            "sample_timestamp": "2026-12-04T00:55:24.651617700+08:00",
+            "sample_game_time": null,
+            "sample_registered_count": 518,
+            "sample_native_epoch": 1
+          },
+          {
+            "schema_version": 1,
+            "timestamp": "2026-12-04T00:55:24.822097+08:00",
+            "monotonic_nanos": 817735515290300,
+            "pid": 49580,
+            "id": "7e4af6fa-59bc-4f59-bd9a-d85ed000adf4",
+            "action": "shutdown",
+            "status": "completed",
+            "sample_timestamp": "2026-12-04T00:55:24.651617700+08:00",
+            "sample_game_time": null,
+            "sample_registered_count": 518,
+            "sample_native_epoch": 1
+          }
+        ]
+      }
+    },
+    {
+      "mode": "fabric1204-mismatch",
+      "artifact": {
+        "target": "experimental-mtr405-fabric-1204",
+        "minecraft": "1.20.4",
+        "java": 17,
+        "version": "0.4.10-mtr40-exp.1",
+        "sha256": "d28a6b0bd05d622d8308b21772d64323e7f55263134cf29f08d3e53255fd0441",
+        "mtrVersion": "4.0.5",
+        "mtrSha256": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962",
+        "loaderVersion": "0.20.1"
+      },
+      "mods": [
+        {
+          "filename": "fabric-api-0.97.3+1.20.4.jar",
+          "sha256": "5c11c93b21e0fbcd83dd11c6059479143f3d422bceac4153c3e55806ba9371f1",
+          "role": "dependency"
+        },
+        {
+          "filename": "MTR-fabric-4.0.5+1.20.4.jar",
+          "sha256": "63632223dc1db08212f89ab4a3ed609ec0475d2467d395f17a7ff9cc89857f75",
+          "role": "mtr"
+        },
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr40-exp.1-mtr4.0.5-mc1.20.4-fabric0.20.1.jar",
+          "sha256": "d28a6b0bd05d622d8308b21772d64323e7f55263134cf29f08d3e53255fd0441",
+          "role": "companion"
+        }
+      ],
+      "pid": 52084,
+      "plan_sha256": "f5f5638fef8f2a94510cf6c90ced12dbf0f47026d55c3153e5f3d39add6d8677",
+      "exit": {
+        "timestamp": "2026-12-04T00:54:22.604335+08:00",
+        "pid": 52084,
+        "exited": true,
+        "exit_code": 1,
+        "launch_sha256": "504a16ea63e4bde2f2859d9b266ad239622e2f2551c737ba011f051406e04e40"
+      },
+      "passed": true,
+      "jfr_summary_exit": 0,
+      "jfr_sha256": "b6698cf04f48ccd6131f9d10d780ccb5b741f7f411288ebdfc54c62a0ca74354",
+      "rejected_before_resource_reload": true,
+      "guard_message": "Loaded MTR fingerprint does not match the audited build target"
+    },
+    {
+      "mode": "fabric1201-mismatch",
+      "artifact": {
+        "target": "experimental-mtr405-fabric-1201",
+        "minecraft": "1.20.1",
+        "java": 17,
+        "version": "0.4.10-mtr40-exp.1",
+        "sha256": "63e3bfd6157fa789a57d0d8b11147edae2d5d6d5fabc54bb98ec54bb79a22912",
+        "mtrVersion": "4.0.5",
+        "mtrSha256": "68309633128fc5a70aff5cd467496ad64ec7d60dadfcdb1221f059cffed630c3",
+        "loaderVersion": "0.20.1"
+      },
+      "mods": [
+        {
+          "filename": "fabric-api-0.92.12+1.20.1.jar",
+          "sha256": "4197ff4fbdac13cffccd267c1bc59e9fbabb2b5683a9d5f8023f4b5ea16a1c1e",
+          "role": "dependency"
+        },
+        {
+          "filename": "MTR-fabric-4.0.5+1.20.1.jar",
+          "sha256": "451072d580e32def99e564db64dfcc982fb90fd26afb9831279ce3d324244a74",
+          "role": "mtr"
+        },
+        {
+          "filename": "mtr-memory-saver-0.4.10-mtr40-exp.1-mtr4.0.5-mc1.20.1-fabric0.20.1.jar",
+          "sha256": "63e3bfd6157fa789a57d0d8b11147edae2d5d6d5fabc54bb98ec54bb79a22912",
+          "role": "companion"
+        }
+      ],
+      "pid": 12748,
+      "plan_sha256": "aa47d05f572d75d58fbe2648a729154310c0de9e7269f073124d2db4f8164061",
+      "exit": {
+        "timestamp": "2026-12-04T00:55:35.644010+08:00",
+        "pid": 12748,
+        "exited": true,
+        "exit_code": 1,
+        "launch_sha256": "8f1ed90d308316e4d878c8a4dcc06b34cfb02f9e73f94842f247de2c4c89cebb"
+      },
+      "passed": true,
+      "jfr_summary_exit": 0,
+      "jfr_sha256": "4965760aa1cc299c15f2f5b0d06b78f41d17eb7d25c5d0bad8eb25219c6fcf93",
+      "rejected_before_resource_reload": true,
+      "guard_message": "Loaded MTR fingerprint does not match the audited build target"
+    }
+  ]
+}

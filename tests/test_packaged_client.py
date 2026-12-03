@@ -102,6 +102,22 @@ class PackagedArtifactTest(unittest.TestCase):
         identity = self.artifact()
         self.assertEqual(client.verified_artifact(self.path, self.matrix), identity)
 
+    def test_experimental_artifact_uses_its_audited_mtr_game_and_java(self):
+        target_name = "experimental-mtr405-fabric-1204"
+        target = self.matrix["targets"][target_name]
+        loader, version, version_range = client.target_loader(target)
+        mtr = client.target_mtr(self.matrix, target)
+        self.identity = {"target": target_name, "version": "0.4.10-mtr40-exp.1",
+                         "minecraft": "1.20.4", "java": 17, "loader": loader, "loaderVersion": version,
+                         "loaderRange": version_range, "mtrVersion": mtr["version"], "mtrSha256": mtr["sha256"]}
+        self.embedded = {**self.identity, "variant": target["variant"]}
+        identity = self.artifact()
+        self.assertEqual(client.verified_artifact(self.path, self.matrix), identity)
+        self.embedded["java"] = self.matrix["java"]
+        self.artifact()
+        with self.assertRaisesRegex(ValueError, "Java/Minecraft"):
+            client.verified_artifact(self.path, self.matrix)
+
     def test_rejects_changed_jar_bytes(self):
         self.artifact()
         with zipfile.ZipFile(self.path, "a") as archive:

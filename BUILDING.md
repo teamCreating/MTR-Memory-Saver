@@ -18,6 +18,8 @@ dependency range, Minecraft version, exact MTR SHA-256 and Mixin set per target.
 The default is `official-nf265`. `buildTargets` selects the regular CI matrix,
 and `releaseTargets` selects the artifacts eligible for tagged builds.
 Historical presets remain explicit build options.
+The optional MTR 4.0.5 builds use their own Java 17 toolchain and fixture.
+[MTR 4.0.5 experiment](docs/EXPERIMENT_MTR_4_0_5.md)
 `gradle.properties` contains the sole current version, which must stay `0.x.x`.
 NeoForge uses ModDevGradle for game dependencies, and Fabric Loom remaps the
 official Fabric MTR dependency for compilation and the bundled JAR for runtime.
