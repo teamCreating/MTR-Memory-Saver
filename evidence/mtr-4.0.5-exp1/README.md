@@ -1,5 +1,8 @@
 # MTR 4.0.5 experiment evidence
 
+The clean-client comparison against NeoForge uses the same 16 legacy archives
+on every runtime. [Full 16-pack comparison](full-16-clean/README.md)
+
 The [fixture catalogue](fixture-catalogue.json) records five original packs by
 SHA-256. Each archive passes a full ZIP read. Its MTR descriptor parses as
 standard JSON and the five descriptors declare 96 vehicles in total. The

@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "measurements": "Owned client title startup, 60 seconds external natural samples, then one explicit full GC",
+  "os": "Windows 10 22H2 (build 19045)",
+  "heap_initial_mib": 512,
+  "fixture_sha256": "4d4aae9ec27b5405831152f343a960eaea185348f1e964d116677b83631cd21b",
+  "external_samples_sha256": "d8df7376f5aea7de30e74e96b97ae0840e9ff32698e3e71d4936787b4e235ba5",
+  "pairs": [
+    {
+      "artifact": {
+        "loader": "fabric",
+        "loaderVersion": "0.20.1",
+        "mtrVersion": "4.0.5",
+        "mtrSha256": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962",
+        "minecraft": "1.20.4",
+        "version": "0.4.10-mtr40-exp.1",
+        "sha256": "d28a6b0bd05d622d8308b21772d64323e7f55263134cf29f08d3e53255fd0441",
+        "java_version": "java version \"17.0.15\" 2025-04-15 LTS\nJava(TM) SE Runtime Environment (build 17.0.15+9-LTS-241)\nJava HotSpot(TM) 64-Bit Server VM (build 17.0.15+9-LTS-241, mixed mode, sharing)\n"
+      },
+      "order": "AB",
+      "heap_max_mib": 8192,
+      "trials": [
+        {
+          "arm": "A",
+          "mods": [
+            {
+              "filename": "fabric-api-0.97.3+1.20.4.jar",
+              "sha256": "5c11c93b21e0fbcd83dd11c6059479143f3d422bceac4153c3e55806ba9371f1",
+              "role": "dependency"
+            },
+            {
+              "filename": "MTR-fabric-4.0.5+1.20.4.jar",
+              "sha256": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962",
+              "role": "mtr"
+            }
+          ],
+          "status": "passed",
+          "controls_sha256": "0ff884b34cea8556f50b267c22590c74aa291eac419ec1427930a079e4f397e9",
+          "timestamp": "2026-12-04T12:09:40.842695+08:00",
+          "first_complete_registration_seconds": 73.92538160004187,
+          "natural_window_samples": 61,
+          "natural_window_seconds": 60.37199380004313,
+          "natural_medians_bytes": {
+            "working_set": 3404611584,
+            "private_usage": 5049753600
+          },
+          "explicit_full_gc_mib": {
+            "before": 1579,
+            "after": 1221,
+            "committed": 3700
+          },
+          "jfr": {
+            "readable": true,
+            "sha256": "6463b3516cf4668cb1b36c70515fd4932e56444bdeab772cb498a587ea4a7bc4"
+          },
+          "native": {
+            "pack_reloads": 1,
+            "all_resource_reloads": 1,
+            "latest_reload_matches": true,
+            "registration_events": 5,
+            "registrations": {
+              "vehicles": 2541,
+              "signs": 149,
+              "rails": 23,
+              "objects": 290,
+              "lifts": 1
+            },
+            "diagnostics": {
+              "invalid_model": 0,
+              "error_lines": 3,
+              "duplicate_resources": 2
+            }
+          },
+          "exit_code": 0,
+          "outcome": "completed",
+          "oom_detail": null,
+          "peak_working_set_bytes": 3412561920,
+          "peak_sampled_private_bytes": 5059563520,
+          "raw_samples_sha256": "9f86ba6868aba6f15c10608680200f86eb3bb0e4475ad295119ec94cd0bb3587",
+          "runtime_stdout_sha256": "6df5376e90b0dff6595dc120b04ab0976d5dde1e8eaec4304f55ffb6d9a5509f"
+        },
+        {
+          "arm": "B",
+          "mods": [
+            {
+              "filename": "fabric-api-0.97.3+1.20.4.jar",
+              "sha256": "5c11c93b21e0fbcd83dd11c6059479143f3d422bceac4153c3e55806ba9371f1",
+              "role": "dependency"
+            },
+            {
+              "filename": "MTR-fabric-4.0.5+1.20.4.jar",
+              "sha256": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962",
+              "role": "mtr"
+            },
+            {
+              "filename": "mtr-memory-saver-0.4.10-mtr40-exp.1-mtr4.0.5-mc1.20.4-fabric0.20.1.jar",
+              "sha256": "d28a6b0bd05d622d8308b21772d64323e7f55263134cf29f08d3e53255fd0441",
+              "role": "companion"
+            }
+          ],
+          "status": "passed",
+          "controls_sha256": "0ff884b34cea8556f50b267c22590c74aa291eac419ec1427930a079e4f397e9",
+          "timestamp": "2026-12-04T12:29:15.249701+08:00",
+          "first_complete_registration_seconds": 57.1946357000852,
+          "natural_window_samples": 61,
+          "natural_window_seconds": 60.28408380004112,
+          "natural_medians_bytes": {
+            "working_set": 3279704064,
+            "private_usage": 5000982528
+          },
+          "explicit_full_gc_mib": {
+            "before": 1746,
+            "after": 1187,
+            "committed": 3676
+          },
+          "jfr": {
+            "readable": true,
+            "sha256": "eb1c38780a9ed1aa413fc39fc8ffa9d3ed3ba67305d3403efeb8c92be6105ef0"
+          },
+          "native": {
+            "pack_reloads": 1,
+            "all_resource_reloads": 1,
+            "latest_reload_matches": true,
+            "registration_events": 5,
+            "registrations": {
+              "vehicles": 2541,
+              "signs": 149,
+              "rails": 23,
+              "objects": 290,
+              "lifts": 1
+            },
+            "diagnostics": {
+              "invalid_model": 0,
+              "error_lines": 3,
+              "duplicate_resources": 2
+            }
+          },
+          "exit_code": 0,
+          "outcome": "completed",
+          "oom_detail": null,
+          "peak_working_set_bytes": 3406413824,
+          "peak_sampled_private_bytes": 5016424448,
+          "raw_samples_sha256": "77dc7838af72e92c8dc40d1454827665cb5b5b466934a3c8d59087571aa81f68",
+          "runtime_stdout_sha256": "dbdb201ff88b003f11a2271919479c2feafcef0693e63f15883a30a880c47fb4"
+        }
+      ],
+      "candidate_minus_stock": {
+        "working_set_bytes": -124907520,
+        "private_usage_bytes": -48771072,
+        "after_gc_used_mib": -34
+      },
+      "runner_sha256": "aaf237a90ce6c34d643913d83532d8d9ab9ca8265fde6c26842b33c3760eeb11"
+    },
+    {
+      "artifact": {
+        "loader": "fabric",
+        "loaderVersion": "0.20.1",
+        "mtrVersion": "4.0.5",
+        "mtrSha256": "68309633128fc5a70aff5cd467496ad64ec7d60dadfcdb1221f059cffed630c3",
+        "minecraft": "1.20.1",
+        "version": "0.4.10-mtr40-exp.1",
+        "sha256": "63e3bfd6157fa789a57d0d8b11147edae2d5d6d5fabc54bb98ec54bb79a22912",
+        "java_version": "java version \"17.0.15\" 2025-04-15 LTS\nJava(TM) SE Runtime Environment (build 17.0.15+9-LTS-241)\nJava HotSpot(TM) 64-Bit Server VM (build 17.0.15+9-LTS-241, mixed mode, sharing)\n"
+      },
+      "order": "AB",
+      "heap_max_mib": 8192,
+      "trials": [
+        {
+          "arm": "A",
+          "mods": [
+            {
+              "filename": "fabric-api-0.92.12+1.20.1.jar",
+              "sha256": "4197ff4fbdac13cffccd267c1bc59e9fbabb2b5683a9d5f8023f4b5ea16a1c1e",
+              "role": "dependency"
+            },
+            {
+              "filename": "MTR-fabric-4.0.5+1.20.1.jar",
+              "sha256": "68309633128fc5a70aff5cd467496ad64ec7d60dadfcdb1221f059cffed630c3",
+              "role": "mtr"
+            }
+          ],
+          "status": "passed",
+          "controls_sha256": "cb631bbfc3c2ac1dbd42a784bf2ab8f445da72fa5b9bf97fd265d546aeda67c8",
+          "timestamp": "2026-12-04T12:23:35.410841+08:00",
+          "first_complete_registration_seconds": 52.949328399961814,
+          "natural_window_samples": 61,
+          "natural_window_seconds": 60.277493600035086,
+          "natural_medians_bytes": {
+            "working_set": 3356745728,
+            "private_usage": 5782376448
+          },
+          "explicit_full_gc_mib": {
+            "before": 1560,
+            "after": 1220,
+            "committed": 4108
+          },
+          "jfr": {
+            "readable": true,
+            "sha256": "9def682c6d96bcdb1ee0fc59a917220b72c9a55599fdbced6e4b43e760d2ffa9"
+          },
+          "native": {
+            "pack_reloads": 1,
+            "all_resource_reloads": 1,
+            "latest_reload_matches": true,
+            "registration_events": 5,
+            "registrations": {
+              "vehicles": 2541,
+              "signs": 149,
+              "rails": 23,
+              "objects": 290,
+              "lifts": 1
+            },
+            "diagnostics": {
+              "invalid_model": 0,
+              "error_lines": 0,
+              "duplicate_resources": 2
+            }
+          },
+          "exit_code": 0,
+          "outcome": "completed",
+          "oom_detail": null,
+          "peak_working_set_bytes": 3457564672,
+          "peak_sampled_private_bytes": 5799383040,
+          "raw_samples_sha256": "7b323ce4e0da48b0b127fbad9ef2d8e5ab8c547265c50e879d82e033de98a186",
+          "runtime_stdout_sha256": "8966cc78228ab71bc10394a7c76758cebb7d66a0d5934a242dbf986e4131c36e"
+        },
+        {
+          "arm": "B",
+          "mods": [
+            {
+              "filename": "fabric-api-0.92.12+1.20.1.jar",
+              "sha256": "4197ff4fbdac13cffccd267c1bc59e9fbabb2b5683a9d5f8023f4b5ea16a1c1e",
+              "role": "dependency"
+            },
+            {
+              "filename": "MTR-fabric-4.0.5+1.20.1.jar",
+              "sha256": "68309633128fc5a70aff5cd467496ad64ec7d60dadfcdb1221f059cffed630c3",
+              "role": "mtr"
+            },
+            {
+              "filename": "mtr-memory-saver-0.4.10-mtr40-exp.1-mtr4.0.5-mc1.20.1-fabric0.20.1.jar",
+              "sha256": "63e3bfd6157fa789a57d0d8b11147edae2d5d6d5fabc54bb98ec54bb79a22912",
+              "role": "companion"
+            }
+          ],
+          "status": "passed",
+          "controls_sha256": "cb631bbfc3c2ac1dbd42a784bf2ab8f445da72fa5b9bf97fd265d546aeda67c8",
+          "timestamp": "2026-12-04T12:26:13.089704+08:00",
+          "first_complete_registration_seconds": 55.069945199997164,
+          "natural_window_samples": 61,
+          "natural_window_seconds": 60.2711236999603,
+          "natural_medians_bytes": {
+            "working_set": 3851227136,
+            "private_usage": 4791562240
+          },
+          "explicit_full_gc_mib": {
+            "before": 1469,
+            "after": 1185,
+            "committed": 3548
+          },
+          "jfr": {
+            "readable": true,
+            "sha256": "b388d424edb1b0138301233617be7af1d1c2b75765ed7b3ad54ae022f31d7019"
+          },
+          "native": {
+            "pack_reloads": 1,
+            "all_resource_reloads": 1,
+            "latest_reload_matches": true,
+            "registration_events": 5,
+            "registrations": {
+              "vehicles": 2541,
+              "signs": 149,
+              "rails": 23,
+              "objects": 290,
+              "lifts": 1
+            },
+            "diagnostics": {
+              "invalid_model": 0,
+              "error_lines": 0,
+              "duplicate_resources": 2
+            }
+          },
+          "exit_code": 0,
+          "outcome": "completed",
+          "oom_detail": null,
+          "peak_working_set_bytes": 3859378176,
+          "peak_sampled_private_bytes": 4815065088,
+          "raw_samples_sha256": "409f9c3d692e65138ed927a80c4f5ef8975afe3c0972090799cdc9dbd8ce9c9c",
+          "runtime_stdout_sha256": "a446d5869c119cdd3069fb56b23a177713cfcdb7f5130d5fbcbea0509b841089"
+        }
+      ],
+      "candidate_minus_stock": {
+        "working_set_bytes": 494481408,
+        "private_usage_bytes": -990814208,
+        "after_gc_used_mib": -35
+      },
+      "runner_sha256": "aaf237a90ce6c34d643913d83532d8d9ab9ca8265fde6c26842b33c3760eeb11"
+    },
+    {
+      "artifact": {
+        "loader": "neoforge",
+        "loaderVersion": "21.1.265",
+        "mtrVersion": "4.1.0-beta.2",
+        "mtrSha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+        "minecraft": "1.21.1",
+        "version": "0.4.10",
+        "sha256": "d8d5c07ce153cc92d842c99a0f48326408e8dc6b295a8bbb6d2095490fbae903",
+        "java_version": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n"
+      },
+      "order": "AB",
+      "heap_max_mib": 8192,
+      "trials": [
+        {
+          "arm": "A",
+          "mods": [
+            {
+              "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+              "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+              "role": "mtr"
+            }
+          ],
+          "status": "failed",
+          "controls_sha256": "a0a278c6b5c2aa2ec3f471439956b3e39a4adc1e4cf70dcd49492e4f1c95eab1",
+          "timestamp": "2026-12-04T12:13:26.668650+08:00",
+          "jfr": {
+            "readable": true,
+            "sha256": "412b202009532c3a30f70ca82ec491455a6f4afaa0120f4c2334db0cdf94e6c3"
+          },
+          "native": {
+            "pack_reloads": 1,
+            "all_resource_reloads": 2,
+            "latest_reload_matches": false,
+            "registration_events": 0,
+            "registrations": {},
+            "diagnostics": {
+              "invalid_model": 0,
+              "error_lines": 0,
+              "duplicate_resources": 0
+            }
+          },
+          "exit_code": 0,
+          "outcome": "heap_oom",
+          "oom_detail": "java.lang.OutOfMemoryError: Java heap space; the game fell back from the full package list",
+          "peak_working_set_bytes": 9674768384,
+          "peak_sampled_private_bytes": 9915179008,
+          "raw_samples_sha256": "f228d3c9a627707a746ea838d3b1968c9711bdad8ebcc808e0703ca805cb5700",
+          "runtime_stdout_sha256": "6f36faa3ac3885a6bc75e6c1348a5e57e3e5ff537c255098eeea7f7a76e3b071"
+        },
+        {
+          "arm": "B",
+          "mods": [
+            {
+              "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar",
+              "sha256": "d8d5c07ce153cc92d842c99a0f48326408e8dc6b295a8bbb6d2095490fbae903",
+              "role": "companion"
+            },
+            {
+              "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+              "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
+              "role": "mtr"
+            }
+          ],
+          "status": "passed",
+          "controls_sha256": "a0a278c6b5c2aa2ec3f471439956b3e39a4adc1e4cf70dcd49492e4f1c95eab1",
+          "timestamp": "2026-12-04T12:18:58.466975+08:00",
+          "first_complete_registration_seconds": 160.8219631999964,
+          "natural_window_samples": 61,
+          "natural_window_seconds": 60.232189400005154,
+          "natural_medians_bytes": {
+            "working_set": 5790822400,
+            "private_usage": 5976621056
+          },
+          "explicit_full_gc_mib": {
+            "before": 3245,
+            "after": 1666,
+            "committed": 4576
+          },
+          "jfr": {
+            "readable": true,
+            "sha256": "d2cbd94978591a93a244fd587484c779c395073e6955c3bd0e30d676bf8f4153"
+          },
+          "native": {
+            "pack_reloads": 1,
+            "all_resource_reloads": 1,
+            "latest_reload_matches": true,
+            "registration_events": 5,
+            "registrations": {
+              "vehicles": 2541,
+              "signs": 142,
+              "rails": 23,
+              "objects": 290,
+              "lifts": 1
+            },
+            "diagnostics": {
+              "invalid_model": 1,
+              "error_lines": 2,
+              "duplicate_resources": 2
+            }
+          },
+          "exit_code": 0,
+          "outcome": "completed",
+          "oom_detail": null,
+          "peak_working_set_bytes": 6304964608,
+          "peak_sampled_private_bytes": 6515462144,
+          "raw_samples_sha256": "78fed9a42d0a99478b3ca5c61c18626b96a79c3d19ae2593715c81e31a58a55e",
+          "runtime_stdout_sha256": "4e8a2f0b1c6a14858ad4229db53d3f4dc520ccf09f02ae2c6d5e54314fd76cfb"
+        }
+      ],
+      "candidate_minus_stock": null,
+      "runner_sha256": "0a20e0c50715d7bf240b9ff31f82c08225d107152c63250dd6055485ab85b9a0"
+    }
+  ]
+}

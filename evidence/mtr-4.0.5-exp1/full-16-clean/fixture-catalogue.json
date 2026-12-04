@@ -1,0 +1,337 @@
+{
+  "passed": true,
+  "scope": "Full ZIP CRC and byte-identical copy; native selection must be observed.",
+  "target": {
+    "mtr": "4.0.5"
+  },
+  "source_kind": "established full legacy descriptor fixture, identical bytes on both runtimes",
+  "packs": [
+    {
+      "output": "[MTR4.1][MTR] Taiwan Train V000 EMU3000 20251107.zip",
+      "output_sha256": "d741ccf09d7ce958dd6f282b52ffbf1dff1b36ec51af397cf8d1252a14059cb9",
+      "bytes": 77835274,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 35,
+          "signs": 0,
+          "rails": 0,
+          "objects": 0
+        }
+      },
+      "models": {
+        "mtl": 66,
+        "obj": 66
+      }
+    },
+    {
+      "output": "[MTR4.1][材质模型包]悠日计画 交通运输类模型 8.2505.1.zip",
+      "output_sha256": "9b7a9b19db7db6197a4652c9df31717039e47af7d1e6930e03a5ef9bf5a378bb",
+      "bytes": 166348150,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 164
+        }
+      },
+      "models": {
+        "bbmodel": 65,
+        "mtl": 41
+      }
+    },
+    {
+      "output": "[MTR4.1]ChenDianMetroWayV0.5.1R.zip",
+      "output_sha256": "3783a1fd5b21f7d133046294be8b1562560ebce94f628b87ff104e734ed1cf9a",
+      "bytes": 120880714,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 41,
+          "signs": 0,
+          "rails": 0,
+          "objects": 0,
+          "lifts": 0
+        }
+      },
+      "models": {
+        "bbmodel": 57,
+        "mtl": 26
+      }
+    },
+    {
+      "output": "[MTR4.1]HSM-2000 v1.2.1 (Adapted for MTR 4.0.x)-20260722-210944.zip",
+      "output_sha256": "3bd4eef3eb0d23c43d70efdea3be0dcd08693a58d79a5eafebc763317d1e2d86",
+      "bytes": 35205709,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 36,
+          "signs": 0,
+          "rails": 0,
+          "objects": 0,
+          "lifts": 0
+        }
+      },
+      "models": {
+        "bbmodel": 42,
+        "mtl": 36
+      }
+    },
+    {
+      "output": "[MTR4.1]rpsync-mtr4.0.0-hxd3d-yw25t.zip",
+      "output_sha256": "1f2b7e941da4fe7239cbc59c6935b441fbc71cf9f15b6f7548e963c370210897",
+      "bytes": 65185633,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 2,
+          "signs": 0,
+          "rails": 0,
+          "objects": 0,
+          "lifts": 0
+        }
+      },
+      "models": {
+        "mtl": 3,
+        "obj": 3
+      }
+    },
+    {
+      "output": "[MTR4.1]rpsync-shanghaimetroaddon_v3.4.0_creating_trimmed_v2.zip",
+      "output_sha256": "f4f9730c4dfbb8c6998b472eb90e8a1d559704f6d0df16b53ceb96556b48325e",
+      "bytes": 401318016,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 1564
+        }
+      },
+      "models": {
+        "bbmodel": 421,
+        "mtl": 396,
+        "obj": 5
+      }
+    },
+    {
+      "output": "[MTR4.1]ShirahaneVehicle v2.4.3 release_hotfix1.zip",
+      "output_sha256": "b5970dd8d193641909df20f61acbc5408539ba4f9a1f582d76c94aa240d3c5a3",
+      "bytes": 100328986,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 22,
+          "signs": 0,
+          "rails": 3,
+          "objects": 0,
+          "lifts": 0
+        }
+      },
+      "models": {
+        "bbmodel": 1,
+        "mtl": 49,
+        "obj": 49
+      }
+    },
+    {
+      "output": "[MTR4.1]STCP Bus Pack.zip",
+      "output_sha256": "1d83bb1a2d34fb4f3b4f8837ab649b37104df7036acc6501054617f0bb397b31",
+      "bytes": 17164925,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 2,
+          "signs": 0,
+          "rails": 0,
+          "objects": 0,
+          "lifts": 0,
+          "vehicleScripts": 2
+        }
+      },
+      "models": {}
+    },
+    {
+      "output": "[MTR4.1]Zhongtong Base Pack - 1.1.0.zip",
+      "output_sha256": "7044e84cd07a2b6f9adf99a2dcd57d3ace22e9c627361e25b8bcf184cd8a66f6",
+      "bytes": 22213194,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "absent"
+      },
+      "models": {}
+    },
+    {
+      "output": "[MTR4.1]§9§l现代城市系列追加包§7-v2.0.zip",
+      "output_sha256": "ad8cb6c56f3670a7eea3ba7e9a9843771451c8e28732097ec2151ecb8ce4b27b",
+      "bytes": 152117131,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "absent"
+      },
+      "models": {}
+    },
+    {
+      "output": "[MTR4.1]悠日交通资源包part3-260708.zip",
+      "output_sha256": "4525c20d89ac07641e2426f7049de502c5d89d38c8816de154a4cc77f78b3e3c",
+      "bytes": 589409,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "absent"
+      },
+      "models": {}
+    },
+    {
+      "output": "[MTR4.1]悠日计画 故事模式用材质 8.2504.zip",
+      "output_sha256": "5d5c0d2933572d072cc9e85f7e7ca3065407ad437e763d9b5776720f4c21837d",
+      "bytes": 38454506,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "custom_signs": 7
+        }
+      },
+      "models": {}
+    },
+    {
+      "output": "[MTR4.1]悠日计画交通资源包part2 release v2.1-hotfix2.zip",
+      "output_sha256": "91738fe2780bb7ae2d115702788dc2f22feb73fc70bc884441b5578f87a0fb6a",
+      "bytes": 39961613,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 15,
+          "signs": 0,
+          "rails": 3,
+          "objects": 0,
+          "lifts": 0
+        }
+      },
+      "models": {
+        "mtl": 32,
+        "obj": 32
+      }
+    },
+    {
+      "output": "[MTR4.1]新艾利都地铁_疾锋龙号(性能优化版).zip",
+      "output_sha256": "0536120420708cf9705dc397ac687cc0dfb2ee123a6f894cb546b0e5338bb837",
+      "bytes": 5835066,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 6,
+          "signs": 0,
+          "rails": 0,
+          "objects": 0,
+          "lifts": 0
+        }
+      },
+      "models": {
+        "bbmodel": 2
+      }
+    },
+    {
+      "output": "[MTR4.1]新铁路铁轨基本轨包BY默淼yams.zip",
+      "output_sha256": "6f78adf23a2f5c26d89c3413a47ef8a09ce9997f64256b793624d8eac112879a",
+      "bytes": 6407520,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "absent"
+      },
+      "models": {}
+    },
+    {
+      "output": "[MTR4.1]新艾利都地铁 ERIDU-10000一期改造型.zip",
+      "output_sha256": "5db45298b692e3aac2414d243ae916eed8f836b15fa93e1fc09285fdfba7f6e9",
+      "bytes": 8147675,
+      "pack_format": 34,
+      "supported_formats": [
+        34,
+        34
+      ],
+      "legacy_descriptor": {
+        "status": "object",
+        "group_counts": {
+          "vehicles": 15,
+          "signs": 0,
+          "rails": 0,
+          "objects": 0,
+          "lifts": 0
+        }
+      },
+      "models": {
+        "bbmodel": 39,
+        "mtl": 15
+      }
+    }
+  ]
+}

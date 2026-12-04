@@ -46,3 +46,8 @@ separately from the paired measurements.
 [Fixture catalogue](../evidence/mtr-4.0.5-exp1/fixture-catalogue.json),
 [native audit results](../evidence/mtr-4.0.5-exp1/runtime-audits.json),
 [paired experiment results](../evidence/mtr-4.0.5-exp1/README.md)
+
+The separate clean-client comparison shares the historical 16 legacy ZIPs
+across both Fabric targets and Minecraft 1.21.1 NeoForge. It measures title
+startup with the official MTR JAR and adds only Memory Saver in treatment.
+[Full 16-pack results](../evidence/mtr-4.0.5-exp1/full-16-clean/README.md)
