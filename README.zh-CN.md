@@ -4,9 +4,9 @@
 
 [English](README.md) | **简体中文**
 
-Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 MTR `4.1.0-beta.2` · Mod ID：`mtr_memory_sharing` · [MIT 协议](LICENSE)
+Minecraft `1.21.1` 客户端 · NeoForge 或 Fabric · Java `21` · 官方 MTR `4.1.0-beta.2` · Mod ID `mtr_memory_sharing` · [MIT 协议](LICENSE)
 
-[0.4.10 候选版](docs/releases/v0.4.10.md)新增 Minecraft 1.21.1 的 Fabric 构建，并允许使用 NeoForge `21.1` 系列的后续补丁版。各目标的实测范围见[支持矩阵](docs/SUPPORT.md)。
+`0.4.10` 新增 Minecraft 1.21.1 的 Fabric 构建，并允许使用 NeoForge `21.1` 系列的后续补丁版。[发布说明](docs/releases/v0.4.10.md) · [支持矩阵](docs/SUPPORT.md)
 
 **MTR Memory Saver** 用于解决 **Minecraft Transit Railway（官方 MTR `4.1.0-beta.2`）** 在加载大型车辆资源包合集时的 `OutOfMemoryError` 崩溃与高堆内存占用问题，可将启动所需的 Java 堆上限降低 **75% 以上**。只需将模组放入 `mods/` 目录，即可在无损保留模型几何、贴图、碰撞箱、展示部位与车门逻辑的同时，保持原有资源包 ZIP 原封不动。
 
@@ -25,21 +25,18 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 
 ## 面向玩家：快速安装与安全说明
 
-**`0.4.9`** 正式版本面向 **`official-nf265`** 构建并发布（依赖指纹与版本约束由 [config/targets.json](config/targets.json) 唯一定义）：
+`0.4.10` 面向 Minecraft `1.21.1` 客户端，需要 Java `21` 和与加载器匹配的官方 MTR `4.1.0-beta.2`。[目标矩阵](config/targets.json)记录了两份 MTR JAR 的精确指纹。
 
-| 配置项 | 精确要求 |
-| :--- | :--- |
-| 构建预设 | `official-nf265` |
-| Minecraft / Java | `1.21.1`（仅客户端）· Java `21` |
-| NeoForge 版本 | `21.1.265`（精确版本） |
-| 官方 MTR `4.1.0-beta.2` SHA-256 | `ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa` |
-| 已发布产物 JAR (`0.4.9`) SHA-256 | `3d2a1407745085a5646f0765b38f66442fdb56be2d22b7e366b7ab6407e8e34c` |
+| 加载器 | 运行要求 | Memory Saver JAR 文件名后缀 |
+| --- | --- | --- |
+| NeoForge | `21.1.265` 起，到 `21.2` 之前 | `-neoforge21.1.265.jar` |
+| Fabric | Fabric Loader `0.20.1` 或更高版本，以及 Minecraft `1.21.1` 的 Fabric API | `-fabric0.20.1.jar` |
 
 ### 三步安装
 
-1. 前往 [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.9) 直接下载 **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar`**（或下载含清单的 **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.zip`**，更新详情见 [0.4.9 发布说明](docs/releases/v0.4.9.md)）。
-2. 将 **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar`** 连同精确版本 **NeoForge `21.1.265`** 与 **官方 MTR `4.1.0-beta.2`** 一并放入客户端 `mods/` 目录。
-3. 资源包继续原样留在 `resourcepacks/` 目录无需修改，并将客户端最大堆设至至少 `-Xmx3072M`（`3 GiB`）。
+1. 下载与加载器匹配的 `0.4.10` JAR，或下载含构建清单的 ZIP 包。[GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.10)
+2. 将 Memory Saver JAR 和与加载器匹配的官方 MTR JAR 放入客户端 `mods/`。使用 Fabric 时也安装 Fabric API。
+3. 将资源包 ZIP 放在 `resourcepacks/`。
 
 ### 安全与回退机制
 
@@ -91,7 +88,11 @@ Minecraft `1.21.1`（客户端）· NeoForge `21.1.265` · Java `21` · 官方 M
 
 ### 当前验证边界（如实披露）
 
-#### 已验证通过（`0.4.9` `official-nf265`，JAR `3d2a1407...`）
+#### `0.4.10` 已验证范围
+
+两个 1.21.1 构建均通过 69 项打包实机检查，并在 3 GiB 堆上限下加载了全 16 包。Fabric 构建还完成了连续 20 次全包重载。[0.4.10 验收记录](evidence/engineering-059/README.md)
+
+#### `0.4.9` 历史验证（`official-nf265`，JAR `3d2a1407...`）
 
 - **离线自动化测试**：106 项 Java 回归测试（含 `-Xmx64M` 流式 vs `String.join` OOM 负对照）、682 份历史研究脚本校验与 354 项 Python 工具测试全部通过。
 - **打包实机与门禁检查（`engineering-058`）**：更新图标后的 `0.4.9` NF265 精确产物（JAR `3d2a1407...`）实机通过 24 生命周期 + 18 严格资源 + 27 OBJ 共 **69 项检查**、工作区清零、JFR 可读性及同版本假 MTR JAR 启动前退出码 `1` 拒绝（[engineering-058/nf265-packaged](evidence/engineering-058/nf265-packaged/README.md)）；独立 `-Xmx3072M` Mods 页面与全 16 包进世界（`1,092` 声明 / `1,091` ID）实拍留档于同源码改标前产物 `3239b939...`（[engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)）。

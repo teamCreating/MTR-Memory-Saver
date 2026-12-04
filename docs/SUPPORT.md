@@ -1,13 +1,13 @@
 # Support and artifact identity
 
-Updated 2026-12-03 (UTC+08:00).
+Updated 2026-12-04 (UTC+08:00).
 
 Minecraft **1.21.1**, Java **21**, client only. The authoritative build targets and
 fingerprints are in [config/targets.json](../config/targets.json).
 
-## 0.4.10 candidate
+## 0.4.10 release
 
-The Minecraft 1.21.1 candidate builds against Java 21 and the official MTR
+The Minecraft 1.21.1 release builds against Java 21 and the official MTR
 4.1.0-beta.2 binary for each loader. The embedded MTR fingerprint remains exact.
 
 | Target | Build loader | Declared runtime loader |
@@ -15,7 +15,7 @@ The Minecraft 1.21.1 candidate builds against Java 21 and the official MTR
 | `official-nf265` | NeoForge `21.1.265` | `21.1.265` through the `21.1` patch line |
 | `official-fabric` | Fabric Loader `0.20.1` | Fabric Loader `0.20.1` or later and Fabric API |
 
-Both release candidates pass 106 Java regression checks and 69 packaged client
+Both release builds pass 106 Java regression checks and 69 packaged client
 checks with an independent wrong-binary rejection. The NeoForge JAR also passes
 all 69 checks on `21.1.268`. The 3 GiB clients on both loaders enter the same
 16-pack world with 1,092 vehicle declarations and 1,091 distinct IDs. See the
@@ -31,7 +31,7 @@ NeoForge `21.4.161` and Fabric Loader `0.20.1`, using the corresponding official
 MTR 4.1.0-beta.2 JAR for each loader. The 1.21.4 tests used the base fixture.
 [Compatibility scope and results](../evidence/engineering-059/minecraft-1.21.4/README.md)
 
-## Published releases
+## Historical targets and releases
 
 | Target preset | MTR binary | NeoForge | 0.4.x status |
 | --- | --- | --- | --- |
@@ -40,8 +40,7 @@ MTR 4.1.0-beta.2 JAR for each loader. The 1.21.4 tests used the base fixture.
 | `v6-nf248` | Audited custom Performance v6 | 21.1.248 exactly | Historical 0.4.2 client smoke/GPU cycles; new validation paused |
 | `v6-nf265` | Same custom v6 binary | 21.1.265 exactly | Historical development candidate; new validation paused |
 
-The current release is **0.4.9**, with only `official-nf265` selected for release.
-The exact tested JAR SHA-256 is
+The **0.4.9** release selected only `official-nf265`. Its tested JAR SHA-256 is
 `3d2a1407745085a5646f0765b38f66442fdb56be2d22b7e366b7ab6407e8e34c`.
 [0.4.9 packaged checks](../evidence/engineering-058/nf265-packaged/README.md) binds this
 exact icon-updated artifact, while
@@ -168,7 +167,6 @@ Only the official MTR dependency has a verified public download URL in the matri
 For v6, supply the exact custom JAR with `-PmtrJar=<path>`; a game instance or marker
 is not required. Both supplied and downloaded files are checked every build.
 
-No public 0.4.x release has been published from this local repository. `gradlew
-releaseBundle` creates a local ZIP containing the JAR, build identity, license and
-installation guide. CI stores build artifacts when the workflow is run in a hosted
-repository.
+Public releases include the companion JAR, installable ZIP and SHA-256 checksums.
+`gradlew releaseBundle` creates the local ZIP with its build identity, license and
+installation guide. [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases)
