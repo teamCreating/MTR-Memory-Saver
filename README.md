@@ -4,9 +4,9 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Minecraft `1.21.1` (Client) · NeoForge `21.1.265` · Java `21` · Official MTR `4.1.0-beta.2` · Mod ID: `mtr_memory_sharing` · License: [MIT](LICENSE)
+Minecraft `1.21.1` client · NeoForge or Fabric · Java `21` · Official MTR `4.1.0-beta.2` · Mod ID `mtr_memory_sharing` · [MIT](LICENSE)
 
-The [0.4.10 candidate](docs/releases/v0.4.10.md) adds Fabric for Minecraft 1.21.1 and accepts newer NeoForge patches in the `21.1` series. See the [support matrix](docs/SUPPORT.md) for validation by target.
+Version `0.4.10` adds Fabric for Minecraft 1.21.1 and accepts newer NeoForge patches in the `21.1` series. [Release notes](docs/releases/v0.4.10.md) · [Support matrix](docs/SUPPORT.md)
 
 **MTR Memory Saver** prevents `OutOfMemoryError` crashes and cuts required Java heap by over **75%** when running large **Official MTR `4.1.0-beta.2`** vehicle resource pack collections. Drop the JAR into `mods/`—models, textures, interaction boxes, displays, and doors stay lossless and your resource pack ZIPs stay untouched.
 
@@ -25,21 +25,18 @@ The [0.4.10 candidate](docs/releases/v0.4.10.md) adds Fabric for Minecraft 1.21.
 
 ## For Players: Quick Start & Safety
 
-The **`0.4.9`** formal release targets **`official-nf265`** (`config/targets.json` is the single authority for dependency hashes and loader versions):
+The `0.4.10` downloads are for Minecraft `1.21.1` clients that use Java `21` and official MTR `4.1.0-beta.2`. Use the MTR JAR for your loader. The [target matrix](config/targets.json) records the exact MTR fingerprints.
 
-| Parameter | Required Value |
-| :--- | :--- |
-| Target Preset | `official-nf265` |
-| Minecraft / Java | `1.21.1` (Client only) · Java `21` |
-| NeoForge | `21.1.265` (exact) |
-| Official MTR `4.1.0-beta.2` SHA-256 | `ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa` |
-| Released Companion JAR (`0.4.9`) SHA-256 | `3d2a1407745085a5646f0765b38f66442fdb56be2d22b7e366b7ab6407e8e34c` |
+| Loader | Runtime requirement | Companion JAR suffix |
+| --- | --- | --- |
+| NeoForge | `21.1.265` up to `21.2` exclusive | `-neoforge21.1.265.jar` |
+| Fabric | Fabric Loader `0.20.1` or later and Fabric API for Minecraft `1.21.1` | `-fabric0.20.1.jar` |
 
 ### Install in 3 Steps
 
-1. Download **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar`** directly (or **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.zip`** with its manifest/README) from [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.9) (see [v0.4.9 Release Notes](docs/releases/v0.4.9.md)).
-2. Place **`mtr-memory-saver-0.4.9-mtr4.1.0-beta.2-mc1.21.1-neoforge21.1.265.jar`** into your client's `mods/` folder alongside exact **NeoForge `21.1.265`** and **Official MTR `4.1.0-beta.2`**.
-3. Keep your existing ZIPs inside `resourcepacks/` (no pack modification needed) and set at least `-Xmx3072M` (`3 GiB`).
+1. Download the `0.4.10` JAR for your loader or the matching ZIP bundle with its build manifest. [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.10)
+2. Put the companion JAR in the client's `mods/` directory alongside the matching official MTR JAR. Install Fabric API if you use Fabric.
+3. Keep your resource pack ZIPs in `resourcepacks/`.
 
 ### Safety & Rollback
 
@@ -91,7 +88,11 @@ Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/R
 
 ### Current Validation Scope (Honest Boundaries)
 
-#### Verified for `0.4.9` (`official-nf265`, JAR `3d2a1407...`)
+#### Verified for `0.4.10`
+
+Both 1.21.1 builds passed 69 packaged-client checks and loaded the 16-pack fixture with a 3 GiB heap limit. The Fabric build also completed 20 consecutive full-pack resource reloads. [0.4.10 acceptance results](evidence/engineering-059/README.md)
+
+#### Historical verification for `0.4.9` (`official-nf265`, JAR `3d2a1407...`)
 
 - **Headless Java & Python Suites**: `106` Java unit/regression tests (including `-Xmx64M` streaming vs `String.join` OOM controls), `682` historical script index checks, and `354` Python tool tests pass.
 - **Packaged Client & Fault Injection (`engineering-058`)**: Exact icon-updated `0.4.9` `NeoForge 21.1.265` packaged client (JAR `3d2a1407...`) passes `24` lifecycle + `18` strict-resource + `27` OBJ checks (`69` total), clean workspace settlement (`exit 0`), readable JFR, and same-version wrong-MTR JAR exit code `1` ([engineering-058/nf265-packaged](evidence/engineering-058/nf265-packaged/README.md)); live `-Xmx3072M` Mods screen and 16-pack world (`1,092` declarations / `1,091` IDs) captures were sealed prior to the `pack.png` refresh on `3239b939...` ([engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)).
