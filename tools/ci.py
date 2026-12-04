@@ -18,8 +18,7 @@ def configuration(root=ROOT, *, scope="release"):
     versions = re.findall(r"(?m)^modVersion\s*=\s*(\S+)\s*$", properties)
     if len(versions) != 1 or not re.fullmatch(r"0\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?", versions[0]):
         raise ValueError("Require one valid 0.x.x modVersion in gradle.properties.")
-    official = {name for name, value in matrix["targets"].items()
-                if value["variant"] == "official" and not value.get("experimental")}
+    official = {name for name, value in matrix["targets"].items() if value["variant"] == "official"}
     release_targets = matrix.get("releaseTargets", sorted(official))
     build_targets = matrix.get("buildTargets", release_targets)
     for targets in (release_targets, build_targets):
@@ -40,14 +39,6 @@ def target_minecraft(matrix, target):
     return target.get("minecraft", matrix["minecraft"])
 
 
-def target_java(matrix, target):
-    return target.get("java", matrix["java"])
-
-
-def target_version(version, target):
-    return version + target.get("versionSuffix", "")
-
-
 def target_loader(target):
     loader = target.get("loader", "neoforge")
     if loader == "neoforge":
@@ -65,8 +56,7 @@ def artifact_stem(matrix, version, target_name):
     mtr_raw = str(target_mtr(matrix, target)["version"])
     mtr_version = mtr_raw.removesuffix(f"-mc{mc_version}")
     loader_name, loader_version, _ = target_loader(target)
-    product_version = target_version(version, target)
-    return f"mtr-memory-saver-{product_version}-mtr{mtr_version}-mc{mc_version}-{loader_name}{loader_version}"
+    return f"mtr-memory-saver-{version}-mtr{mtr_version}-mc{mc_version}-{loader_name}{loader_version}"
 
 
 def release_ref(event, ref, root=ROOT):
@@ -118,14 +108,12 @@ def verify_assets(directory, root=ROOT):
                 raise ValueError("Require exactly one root build manifest.")
             identity = json.loads(bundle.read(manifests[0]))
             target = identity["target"]
-            if target not in targets or target in found:
+            if target not in targets or target in found or identity["version"] != version:
                 raise ValueError("Unexpected, duplicate or wrong-version release target.")
             specification = matrix["targets"][target]
-            if identity["version"] != target_version(version, specification):
-                raise ValueError("Unexpected, duplicate or wrong-version release target.")
             loader, loader_version, loader_range = target_loader(specification)
             mtr = target_mtr(matrix, specification)
-            expected = {"java": target_java(matrix, specification), "minecraft": target_minecraft(matrix, specification),
+            expected = {"java": matrix["java"], "minecraft": target_minecraft(matrix, specification),
                         "loader": loader, "loaderVersion": loader_version, "loaderRange": loader_range,
                         "mtrVersion": mtr["version"], "mtrSha256": mtr["sha256"]}
             if any(identity.get(key) != value for key, value in expected.items()):

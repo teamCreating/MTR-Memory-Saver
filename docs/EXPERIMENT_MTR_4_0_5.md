@@ -1,39 +1,20 @@
-# MTR 4.0.5 experimental build
+# Archived MTR 4.0.5 experiment
 
-`0.4.10-mtr40-exp.1` targets the official MTR 4.0.5 Fabric JARs for Minecraft
-1.20.4 and 1.20.1. The client requires Java 17 or later and Fabric Loader
-0.20.1 or later. The audited Java runtime and matching Fabric API are listed
-with the experiment results.
-
-| Minecraft | Gradle target | Tested Fabric API |
-| --- | --- | --- |
-| `1.20.4` | `experimental-mtr405-fabric-1204` | `0.97.3+1.20.4` |
-| `1.20.1` | `experimental-mtr405-fabric-1201` | `0.92.12+1.20.1` |
+The `0.4.10-mtr40-exp.1` experiment covered official MTR 4.0.5 Fabric on
+Minecraft 1.20.4 and 1.20.1. MTR 4.0.x support was discontinued after the
+full 16-pack comparison. The experiment's build targets, runtime hooks and
+acceptance probe were retired. The evidence records the tested dependencies,
+binary fingerprints and actual runtime observations.
 
 MTR 4.0.5 has its own model and resource-loader classes. Its experimental
-companion uses the bounded compressed text cache, segmented text decoding and
+companion used the bounded compressed text cache, segmented text decoding and
 incremental encoding for native OBJ and MTL readers. The game-specific MTR
-fingerprint is checked before the Mixins apply. MTR 4.0.4 and 4.0.0 have
-different model-loading and resource-provider interfaces. The experimental
-targets stay outside the regular release matrix.
+fingerprint was checked before the Mixins applied. MTR 4.0.4 and 4.0.0 have
+different model-loading and resource-provider interfaces.
 [Official MTR 1.20.4](https://modrinth.com/mod/minecraft-transit-railway/version/Xurz5xWy),
 [Official MTR 1.20.1](https://modrinth.com/mod/minecraft-transit-railway/version/5cxaj3g8)
 
-## Build
-
-Run Gradle with Java 21 and make a Java 17 toolchain available for compilation.
-The build downloads the matching audited MTR JAR. For cached dependencies,
-`-PmtrJar=<matching JAR>` supplies the same exact bytes offline.
-
-```powershell
-./gradlew.bat releaseBundle releaseJar probeManifest -Ptarget=experimental-mtr405-fabric-1204
-./gradlew.bat releaseBundle releaseJar probeManifest -Ptarget=experimental-mtr405-fabric-1201
-```
-
-Install the companion JAR in the matching game's client `mods` folder with MTR
-and Fabric API. The separate acceptance probe is used for experiments.
-
-## Experiment
+## Test record
 
 The five original resource packs are identified in the fixture catalogue by
 their complete SHA-256 hashes. The two clients in each pair use the same stock
@@ -47,7 +28,11 @@ separately from the paired measurements.
 [native audit results](../evidence/mtr-4.0.5-exp1/runtime-audits.json),
 [paired experiment results](../evidence/mtr-4.0.5-exp1/README.md)
 
-The separate clean-client comparison shares the historical 16 legacy ZIPs
-across both Fabric targets and Minecraft 1.21.1 NeoForge. It measures title
-startup with the official MTR JAR and adds only Memory Saver in treatment.
-[Full 16-pack results](../evidence/mtr-4.0.5-exp1/full-16-clean/README.md)
+The clean-client comparison used the same 16 legacy ZIPs across the two
+Fabric targets and Minecraft 1.21.1 NeoForge. Both stock 4.0.5 combinations
+loaded the packs with an 8 GiB heap limit. The experimental companion reduced
+post-Full-GC heap use by 34 MiB on 1.20.4 and 35 MiB on 1.20.1. With the same
+heap limit and stock MTR 4.1.0-beta.2, Minecraft 1.21.1 reported Java heap
+exhaustion on NeoForge and on Fabric.
+[Full 16-pack results](../evidence/mtr-4.0.5-exp1/full-16-clean/README.md) ·
+[Stock Fabric follow-up](../evidence/mtr-4.0.5-exp1/full-16-clean/fabric-java21/README.md)

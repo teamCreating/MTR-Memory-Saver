@@ -1,5 +1,8 @@
 # MTR 4.0.5 experiment evidence
 
+The MTR 4.0.x experiment has been retired. This directory preserves the test
+record. [Experiment summary](../../docs/EXPERIMENT_MTR_4_0_5.md)
+
 The clean-client comparison against NeoForge uses the same 16 legacy archives
 on every runtime. [Full 16-pack comparison](full-16-clean/README.md)
 

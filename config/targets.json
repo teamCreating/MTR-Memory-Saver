@@ -19,16 +19,6 @@
       "sha256": "5da075f7d63daea89da17348ace0959a0c216cbaf14a322d063a64bec44aae94",
       "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/JSuVAgAb/MTR-fabric-4.1.0-beta.2%2B1.21.1.jar"
     },
-    "official-4.0.5-fabric-1.20.4": {
-      "version": "4.0.5",
-      "sha256": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962",
-      "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/Xurz5xWy/MTR-fabric-4.0.5%2B1.20.4.jar"
-    },
-    "official-4.0.5-fabric-1.20.1": {
-      "version": "4.0.5",
-      "sha256": "68309633128fc5a70aff5cd467496ad64ec7d60dadfcdb1221f059cffed630c3",
-      "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/5cxaj3g8/MTR-fabric-4.0.5%2B1.20.1.jar"
-    },
     "v6": {
       "version": "4.1.0-beta.2-mc1.21.1-performance-v6",
       "sha256": "8bd419bd798c2ab2fa03e08850409387804fdeb2e4f2987c66b9984236263585",
@@ -42,18 +32,6 @@
       "variant": "official", "mtr": "official-fabric",
       "loader": "fabric", "loaderVersion": "0.20.1", "fabricApi": "0.116.17+1.21.1"
     },
-    "experimental-mtr405-fabric-1204": {
-      "variant": "official-4.0", "mtr": "official-4.0.5-fabric-1.20.4",
-      "experimental": true, "versionSuffix": "-mtr40-exp.1",
-      "minecraft": "1.20.4", "java": 17, "packFormat": 22, "log4j": "2.19.0",
-      "loader": "fabric", "loaderVersion": "0.20.1", "fabricApi": "0.97.3+1.20.4"
-    },
-    "experimental-mtr405-fabric-1201": {
-      "variant": "official-4.0", "mtr": "official-4.0.5-fabric-1.20.1",
-      "experimental": true, "versionSuffix": "-mtr40-exp.1",
-      "minecraft": "1.20.1", "java": 17, "packFormat": 15, "log4j": "2.19.0",
-      "loader": "fabric", "loaderVersion": "0.20.1", "fabricApi": "0.92.12+1.20.1"
-    },
     "v6-nf248": {"variant": "v6", "neoForge": "21.1.248"},
     "v6-nf265": {"variant": "v6", "neoForge": "21.1.265"}
   },
@@ -66,24 +44,5 @@
   "variantMixins": {
     "official": ["VertexColorMixin", "ResourceTextReadMixin", "ObjModelInputMixin", "ObjVehicleFactoryMixin", "ObjSourceLifetimeMixin"],
     "v6": ["V6LoaderLifecycleMixin"]
-  },
-  "sourceProfiles": {
-    "official-4.0": {
-      "mainIncludes": [
-        "BinaryFingerprint.java", "CompatibilityPlugin.java", "BoundedTextCache.java",
-        "CompressedResourceTextCache.java", "ReadAdmission.java", "TextWorkspace.java",
-        "Utf16TextSnapshot.java", "SegmentedResourceText.java"
-      ],
-      "testIncludes": [
-        "CompatibilityPluginTest.java", "SnapshotFilesystemFailureTest.java", "SnapshotFaultFileSystem.java"
-      ],
-      "mixins": ["LegacyResourceTextCacheMixin", "LegacyResourceTextDecodeMixin", "LegacyObjUtf8Mixin"],
-      "probe": {
-        "id": "mtr_memory_legacy_probe",
-        "entrypoint": "LegacyAcceptanceProbe",
-        "controlOnTitleScreen": true,
-        "mixins": ["LegacyResourceEpochMixin"]
-      }
-    }
   }
 }

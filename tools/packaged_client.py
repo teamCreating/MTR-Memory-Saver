@@ -15,7 +15,7 @@ import subprocess
 import uuid
 import zipfile
 import importlib.metadata
-from ci import target_java, target_loader, target_minecraft, target_mtr
+from ci import target_loader, target_minecraft, target_mtr
 from legacy_identity import verify_legacy_identity
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -56,14 +56,13 @@ def verified_artifact(path, matrix, legacy_baseline=None, manifest_path=None):
     if not isinstance(identity.get("target"), str):
         raise ValueError("Historical artifact requires explicit --legacy-baseline selection.")
     target = matrix["targets"][identity["target"]]
-    if (target["variant"] != "official" and target.get("experimental") is not True) or identity["sha256"] != digest(path):
-        raise ValueError("Require a fingerprinted official-target or declared experimental companion.")
+    if target["variant"] != "official" or identity["sha256"] != digest(path):
+        raise ValueError("Require a fingerprinted official-target companion.")
     with zipfile.ZipFile(path) as archive:
         embedded = json.loads(archive.read("mtr-memory-target.json"))
     loader, version, version_range = target_loader(target)
     mtr = target_mtr(matrix, target)
     minecraft = target_minecraft(matrix, target)
-    java = target_java(matrix, target)
     for key in ("target", "version", "mtrSha256"):
         if embedded[key] != identity[key]:
             raise ValueError(f"Packaged identity mismatch: {key}")
@@ -76,8 +75,8 @@ def verified_artifact(path, matrix, legacy_baseline=None, manifest_path=None):
         loader_fields["mtrVersion"] = mtr["version"]
         if any(identity.get(key) != value or embedded.get(key) != value for key, value in loader_fields.items()):
             raise ValueError("Packaged loader or MTR version differs from the audited target matrix.")
-    if (identity["java"] != java or embedded["minecraft"] != minecraft
-            or ("java" in embedded and embedded["java"] != java)
+    if (identity["java"] != matrix["java"] or embedded["minecraft"] != minecraft
+            or ("java" in embedded and embedded["java"] != matrix["java"])
             or ("minecraft" in identity and identity["minecraft"] != minecraft)):
         raise ValueError("Packaged Java/Minecraft target differs from the matrix.")
     if "variant" in embedded and embedded["variant"] != target["variant"]:
@@ -420,13 +419,11 @@ def prepare(args):
     if any(path.suffix.lower() != ".jar" for path in [args.companion, *args.observer, *([args.probe] if args.probe else [])]):
         raise ValueError("Prepared companion/probe/observer files must be JARs.")
     acceptance_control = getattr(args, "acceptance_control", False)
+    if acceptance_control and (not args.probe or not args.world or args.smoke or args.performance or args.expect_binary_rejection):
+        raise ValueError("Engine control requires a separate acceptance probe in an ordinary prepared world.")
     matrix = read(ROOT / "config/targets.json")
     identity = verified_artifact(args.companion.resolve(), matrix, args.legacy_baseline)
     target = matrix["targets"][identity["target"]]
-    probe_profile = matrix.get("sourceProfiles", {}).get(target["variant"], {}).get("probe", {})
-    control_scene = args.world or probe_profile.get("controlOnTitleScreen") is True
-    if acceptance_control and (not args.probe or not control_scene or args.smoke or args.performance or args.expect_binary_rejection):
-        raise ValueError("Engine control requires the target's acceptance probe and a supported prepared scene.")
     loader, audited_version, loader_range = target_loader(target)
     mtr_spec = target_mtr(matrix, target)
     minecraft = target_minecraft(matrix, target)
@@ -473,10 +470,8 @@ def prepare(args):
             raise ValueError("Source process must be stopped before copying its world.")
     java = pathlib.Path(marker["java"])
     version = subprocess.run([str(java), "-version"], capture_output=True, text=True, check=True)
-    java_feature = target_java(matrix, target)
-    actual_java = re.search(r'\bversion "(\d+)(?=[.+"-])', version.stderr)
-    if not actual_java or int(actual_java[1]) != java_feature:
-        raise ValueError(f"Require the observed Java {java_feature} runtime.")
+    if 'version "21.' not in version.stderr:
+        raise ValueError("Require the observed Java 21 runtime.")
     profile_metadata = source / "versions" / profile_id / (profile_id + ".json")
     if not profile_metadata.is_file():
         raise ValueError("Prepared source lacks exact loader metadata.")
@@ -738,7 +733,7 @@ def main():
     preparation.add_argument("--nmt", choices=("summary", "detail"), help="Freeze optional JVM native memory tracking before launch.")
     preparation.add_argument("--smoke", action="store_true")
     preparation.add_argument("--faults", action="store_true")
-    preparation.add_argument("--acceptance-control", action="store_true", help="Enable the isolated acceptance probe's engine controls.")
+    preparation.add_argument("--acceptance-control", action="store_true", help="Enable the isolated in-world acceptance probe's engine controls.")
     preparation.add_argument("--expect-binary-rejection", action="store_true")
     launching = commands.add_parser("launch")
     launching.add_argument("--instance", type=pathlib.Path, required=True)
