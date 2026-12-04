@@ -1,0 +1,264 @@
+{
+  "loader": "0.20.1",
+  "loader_sha256": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+  "java_version": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)\n",
+  "java_sha256": "5e0fab9f07952ceb6e71eb9fd33e1ed69959904ca00cf70869b7baf516a98016",
+  "runtime_modules_sha256": "61bd175675dd1218e823914ede0dc8351997a279f151b4bb2f203c6c8ddc5138",
+  "fixture_catalogue_sha256": "4d4aae9ec27b5405831152f343a960eaea185348f1e964d116677b83631cd21b",
+  "identical_client_config_sha256": "f0e696e85f977007a8a6706ffc3d2ba4f26dfa5ae216bf5040969ad30658e010",
+  "common_client_options": {
+    "lang": "en_us",
+    "fullscreen": "false",
+    "pauseOnLostFocus": "false",
+    "maxFps": "60",
+    "enableVsync": "true",
+    "renderDistance": "8",
+    "simulationDistance": "5",
+    "graphicsMode": "1",
+    "mipmapLevels": "4",
+    "particles": "0",
+    "entityShadows": "true",
+    "guiScale": "0"
+  },
+  "initial_heap_mib": 512,
+  "heap_max_mib": 8192,
+  "shared_vm_flags": [
+    "-XX:+UnlockDiagnosticVMOptions",
+    "-XX:-UseBASE64Intrinsics"
+  ],
+  "runner_sha256": "bf70de0f0e7d99f5fe968a68a7fbcfbff2f7fc4b288de62d45ea00278130c6ce",
+  "runs": [
+    {
+      "artifact": {
+        "loader": "fabric",
+        "loaderVersion": "0.20.1",
+        "minecraft": "1.20.4",
+        "mtrVersion": "4.0.5",
+        "mtrSha256": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962",
+        "fabricApi": "0.97.3+1.20.4"
+      },
+      "mods": [
+        {
+          "filename": "MTR-fabric-4.0.5+1.20.4.jar",
+          "sha256": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962",
+          "role": "mtr"
+        },
+        {
+          "filename": "fabric-api-0.97.3+1.20.4.jar",
+          "sha256": "5c11c93b21e0fbcd83dd11c6059479143f3d422bceac4153c3e55806ba9371f1",
+          "role": "dependency"
+        }
+      ],
+      "timestamp": "2026-12-04T14:09:50.175885+08:00",
+      "outcome": "completed",
+      "pid": 16264,
+      "first_ready_seconds": 63.54672430001665,
+      "stable_window": {
+        "first_elapsed_seconds": 73.85927820007782,
+        "span_seconds": 60.96997429989278,
+        "samples": 60,
+        "working_set_median_bytes": 2764972032.0,
+        "private_commit_median_bytes": 3261349888.0
+      },
+      "post_full_gc_heap_mib": 1222,
+      "close": {
+        "method": "WM_CLOSE",
+        "pid": 16264,
+        "title": "Minecraft* 1.20.4",
+        "exit_code": 0
+      },
+      "final_native_state": {
+        "pack_reloads": 1,
+        "all_resource_reloads": 1,
+        "latest_reload_matches": true,
+        "registration_events": 5,
+        "registrations": {
+          "vehicles": 2541,
+          "signs": 149,
+          "rails": 23,
+          "objects": 290,
+          "lifts": 1
+        },
+        "diagnostics": {
+          "invalid_model": 0,
+          "error_lines": 3,
+          "duplicate_resources": 2
+        }
+      },
+      "explicit_java_heap_oom": false,
+      "async_parser_timeout": false,
+      "resource_pack_fallback": false,
+      "jfr": {
+        "readable": true,
+        "sha256": "9b637ea6531592e23f893c68b5e130c0ede7e7762d3162124aa527789ec8e77a",
+        "bytes": 3554885
+      },
+      "pid_belongs_to_launch": true,
+      "sample_rows": 130,
+      "peak_working_set_bytes": 2885963776,
+      "peak_sampled_private_commit_bytes": 3370467328,
+      "peak_host_commit_bytes": 39219781632,
+      "min_host_physical_available_bytes": 11458248704,
+      "host_commit_limit_range_bytes": [
+        54682480640,
+        54682480640
+      ],
+      "last_full_gc_events": [
+        [
+          "[2026-12-04T14:12:06.104+0800]",
+          "(Diagnostic Command)",
+          "1762",
+          "1222",
+          "2168"
+        ]
+      ],
+      "external_raw_samples_sha256": "0da58e842c48a1ed666eb56c2e49b68651a46b69d3793c3ee38ae17546739fa8",
+      "stdout_sha256": "9890f9bff2d8fe4596759eda4f70f019cd8fd9d5fa0ab7a724edaa9add6c40f5",
+      "gc_log_sha256": "5f2e1cbfcf2d607d08f111343b4440156e22562879a9d05b903149293968a20d"
+    },
+    {
+      "artifact": {
+        "loader": "fabric",
+        "loaderVersion": "0.20.1",
+        "minecraft": "1.21.1",
+        "mtrVersion": "4.1.0-beta.2",
+        "mtrSha256": "5da075f7d63daea89da17348ace0959a0c216cbaf14a322d063a64bec44aae94",
+        "fabricApi": "0.116.17+1.21.1"
+      },
+      "mods": [
+        {
+          "filename": "MTR-fabric-4.1.0-beta.2+1.21.1.jar",
+          "sha256": "5da075f7d63daea89da17348ace0959a0c216cbaf14a322d063a64bec44aae94",
+          "role": "mtr"
+        },
+        {
+          "filename": "fabric-api-0.116.17+1.21.1.jar",
+          "sha256": "79ac44b40780acbd884b34c50be1e39af682847e5f5cb3b1fddeeaa768dce800",
+          "role": "dependency"
+        }
+      ],
+      "timestamp": "2026-12-04T14:13:02.307462+08:00",
+      "outcome": "heap_oom",
+      "pid": 40536,
+      "oom_during_load": {
+        "pack_reloads": 1,
+        "all_resource_reloads": 1,
+        "latest_reload_matches": true,
+        "registration_events": 5,
+        "registrations": {
+          "vehicles": 2541,
+          "signs": 142,
+          "rails": 23,
+          "objects": 290,
+          "lifts": 1
+        },
+        "diagnostics": {
+          "invalid_model": 1,
+          "error_lines": 2,
+          "duplicate_resources": 2
+        }
+      },
+      "close": {
+        "method": "forced",
+        "error": "Regular close timed out; the owned JVM was terminated afterward.",
+        "exit_code": 1
+      },
+      "final_native_state": {
+        "pack_reloads": 1,
+        "all_resource_reloads": 1,
+        "latest_reload_matches": true,
+        "registration_events": 5,
+        "registrations": {
+          "vehicles": 2541,
+          "signs": 142,
+          "rails": 23,
+          "objects": 290,
+          "lifts": 1
+        },
+        "diagnostics": {
+          "invalid_model": 1,
+          "error_lines": 2,
+          "duplicate_resources": 2
+        }
+      },
+      "explicit_java_heap_oom": true,
+      "async_parser_timeout": true,
+      "resource_pack_fallback": false,
+      "jfr": {
+        "readable": false,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "oom_log_entry": {
+        "event": "<log4j:Event logger=\"net.minecraft.class_310\" timestamp=\"1796365374552\" level=\"FATAL\" thread=\"Render thread\">",
+        "stack_head": [
+          "java.lang.OutOfMemoryError: Java heap space",
+          "]]></log4j:Throwable>",
+          "  </log4j:Event>",
+          "  <log4j:Event logger=\"net.minecraft.class_310\" timestamp=\"1796365402565\" level=\"INFO\" thread=\"Render thread\">",
+          "    <log4j:Message><![CDATA[Stopping!]]></log4j:Message>",
+          "  </log4j:Event>"
+        ],
+        "last_full_gc_before_error": [
+          "[2026-12-04T14:22:54.552+0800]",
+          "(System.gc())",
+          "8157",
+          "8156",
+          "8192"
+        ]
+      },
+      "pid_belongs_to_launch": true,
+      "sample_rows": 494,
+      "peak_working_set_bytes": 9745985536,
+      "peak_sampled_private_commit_bytes": 9974620160,
+      "peak_host_commit_bytes": 45691203584,
+      "min_host_physical_available_bytes": 4829368320,
+      "host_commit_limit_range_bytes": [
+        54682480640,
+        54682480640
+      ],
+      "last_full_gc_events": [
+        [
+          "[2026-12-04T14:23:22.564+0800]",
+          "(G1 Compaction Pause)",
+          "8184",
+          "8183",
+          "8192"
+        ],
+        [
+          "[2026-12-04T14:23:25.269+0800]",
+          "(G1 Compaction Pause)",
+          "8187",
+          "8187",
+          "8192"
+        ],
+        [
+          "[2026-12-04T14:23:28.579+0800]",
+          "(G1 Compaction Pause)",
+          "8187",
+          "8187",
+          "8192"
+        ],
+        [
+          "[2026-12-04T14:23:31.246+0800]",
+          "(G1 Compaction Pause)",
+          "8187",
+          "8187",
+          "8192"
+        ],
+        [
+          "[2026-12-04T14:23:34.681+0800]",
+          "(G1 Compaction Pause)",
+          "8187",
+          "8187",
+          "8192"
+        ]
+      ],
+      "external_raw_samples_sha256": "77a634fa60d047d3024a90c7c88e85954178bfb3786b7f35065e5e8daad4e18e",
+      "stdout_sha256": "e6b826e0a758de0f8a16eab32a41265ea3004acea080e7f981b16a67344b5068",
+      "gc_log_sha256": "9dd63cbe1826ca0f4c84e424a72497c1a5b9875c33efcbef081016794aae3a93"
+    }
+  ],
+  "scope": "Stock Fabric title startup with the same legacy 16 ZIPs",
+  "samples_csv_sha256": "934de963fd466f164cf8a22c1dce477a90f1f1f8ce1429e2d43074d308b86afa"
+}

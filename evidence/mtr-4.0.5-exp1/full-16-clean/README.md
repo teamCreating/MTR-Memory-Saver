@@ -1,5 +1,9 @@
 # Clean-client comparison with 16 legacy resource packs
 
+The follow-up fixes Java 21 and Fabric Loader across both stock clients and
+checks whether the 8 GiB failure also occurs on Fabric.
+[Stock Fabric follow-up](fabric-java21/README.md)
+
 The experiment uses the existing 16 legacy archives from the historical v0.3.0
 acceptance fixture. All three runtimes use the same ZIP bytes and load order.
 The `[MTR4.1]` prefix is part of these filenames. The archives retain the legacy
