@@ -4,13 +4,13 @@
 
 1. Create two disposable client instances from the same saved world snapshot.
    Use the same Minecraft, loader, Java, official MTR JAR, required dependencies,
-   JVM settings and Java heap cap. Enable the same 16 resource pack archives in
+   client settings, JVM settings and heap cap. Enable the same 16 pack archives in
    the same order. The baseline runs official MTR. The second instance adds the
    Memory Saver JAR.
 2. Start each instance in a fresh JVM and load the world. For each arm that
-   can start, perform **10 consecutive full resource reloads** with `F3+T`.
-   Count a reload after the game finishes loading all 16 packs and returns to
-   the playable world. Wait for that result before triggering the next reload.
+   can start, perform **10 consecutive full resource reloads** through Minecraft,
+   for example with `F3+T`. Count a reload after all 16 packs finish loading and
+   the client returns to the playable world. Wait before triggering the next reload.
 3. Record the startup result, completed reload count and memory at the same
    settled point in each arm. Keep the original heap cap for the pair. If an arm
    exhausts the heap, crashes or fails a reload, record the stage and completed
