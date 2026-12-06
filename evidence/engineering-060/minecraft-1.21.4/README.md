@@ -92,3 +92,19 @@ heap values are samples across the settled windows. Natural GC and
 allocation during those windows contribute to the spread.
 [Fabric sample analysis](fabric-reloads/sampled-heap.json)
 [NeoForge sample analysis](neoforge-4096-reloads/sampled-heap.json)
+
+## Additional Fabric runtime controls
+
+A fresh official MTR client used the same stock configuration with an 8 GiB
+heap cap. It activated all 16 packs, registered 1,092 vehicle declarations,
+then exhausted the Java heap before the player joined. The last Full GC
+still retained 8,181 MiB of heap. Some of the same MTR recipe errors appeared
+in this stock client before it ran out of heap. The result establishes that
+the recipe errors also occur with official MTR alone in this isolated
+instance. [8 GiB stock evidence](fabric-stock-8192.json)
+
+A separate 3 GiB Fabric client reloaded all 16 packs with the physical
+`F3+T` shortcut. The observer matched the Windows input receipt to the
+ResourceManager reload and a new native render-thread epoch. The first
+two input attempts produced no new resource epoch. The successful attempt
+used the active Latin input mode. [Physical keyboard evidence](fabric-keyboard-reload.json)

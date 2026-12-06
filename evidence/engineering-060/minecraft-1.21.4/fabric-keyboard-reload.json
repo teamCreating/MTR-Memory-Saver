@@ -1,0 +1,60 @@
+{
+  "minecraft": "1.21.4",
+  "loader": "fabric",
+  "pid": 67792,
+  "passed": true,
+  "verified_keyboard_reloads": 1,
+  "baseline_epoch": 1,
+  "pack_order_verified": true,
+  "resource_packs": 16,
+  "declared_vehicle_count": 1092,
+  "input": {
+    "succeeded": true,
+    "method": "native_f3_t",
+    "provider": "Windows @oai/sky press_key with verified Latin input",
+    "issued_at": "2026-12-06T07:30:28.063Z",
+    "confirmed_at": "2026-12-06T07:30:28.655Z"
+  },
+  "native_epoch": {
+    "sequence": 2,
+    "verified": true,
+    "failures": [],
+    "start": {
+      "schema_version": 1,
+      "phase": "start",
+      "sequence": 2,
+      "timestamp": "2026-12-06T15:30:51.380741600+08:00",
+      "monotonic_nanos": 1043061181037000,
+      "pid": 67792,
+      "thread": "Render thread",
+      "thread_id": 1,
+      "render_thread": true,
+      "nesting": 1,
+      "in_flight": 1,
+      "started": 2,
+      "completed": 1
+    },
+    "returned": {
+      "schema_version": 1,
+      "phase": "return",
+      "sequence": 2,
+      "timestamp": "2026-12-06T15:35:00.641552200+08:00",
+      "monotonic_nanos": 1043310440953300,
+      "pid": 67792,
+      "thread": "Render thread",
+      "thread_id": 1,
+      "render_thread": true,
+      "nesting": 1,
+      "in_flight": 0,
+      "started": 2,
+      "completed": 2
+    },
+    "settled_timestamp": "2026-12-06T15:35:05.734994200+08:00",
+    "settled_state_sha256": "baf7148198d2770a84c851687855ebb50705f6ec082a588b1bf9ffe9cd09cba3"
+  },
+  "plan_sha256": "c7109c55fc681d9f05586f814cad5ff9f1042354a62653890d5f2db4dfaf456e",
+  "launch_sha256": "7dff09704865308c1d8bc02153f75491fb6e3c76bf6b98f525c49cd4d58a5ec9",
+  "input_event_sha256": "1370a83be830bfd9ab65687c6a2d9e9102de4114181080e5c7e0099ba4bdc3ef",
+  "raw_observer_report_sha256": "f5a761f89c6c4c3cf9d10834cd95fc4791739072832fa8dc3b8e1e12dc30b114",
+  "prior_input_attempts_produced_no_resource_epoch": 2
+}
