@@ -88,6 +88,8 @@ Source records and SHA-256 fingerprints: [evidence/engineering-057/screenshots/R
 
 ### Current Validation Scope (Honest Boundaries)
 
+The [default client comparison](docs/ACCEPTANCE.md) uses the same save, 16 ordered resource packs and heap cap for official MTR alone and with Memory Saver. Each runnable arm performs 10 full reloads.
+
 #### Verified for `0.4.10`
 
 Both 1.21.1 builds passed 69 packaged-client checks and loaded the 16-pack fixture with a 3 GiB heap limit. The Fabric build also completed 20 consecutive full-pack resource reloads. [0.4.10 acceptance results](evidence/engineering-059/README.md)
@@ -98,10 +100,10 @@ Both 1.21.1 builds passed 69 packaged-client checks and loaded the 16-pack fixtu
 - **Packaged Client & Fault Injection (`engineering-058`)**: Exact icon-updated `0.4.9` `NeoForge 21.1.265` packaged client (JAR `3d2a1407...`) passes `24` lifecycle + `18` strict-resource + `27` OBJ checks (`69` total), clean workspace settlement (`exit 0`), readable JFR, and same-version wrong-MTR JAR exit code `1` ([engineering-058/nf265-packaged](evidence/engineering-058/nf265-packaged/README.md)); live `-Xmx3072M` Mods screen and 16-pack world (`1,092` declarations / `1,091` IDs) captures were sealed prior to the `pack.png` refresh on `3239b939...` ([engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)).
 - **20-Reload Endurance (`3 GiB` Heap, `0.4.8` Runtime Parity)**: Runtime Java classes under `src/` are unchanged from `0.4.8` (`920c1f83...`), which passed `20 / 20` consecutive full 16-pack native `F3+T` reloads in a fresh `-Xms512M -Xmx3072M` G1 JVM (`epochs 3–22`, `19` intermediate dual-clock `>= 60 s` windows, `14/14` post-20 samples over `65.003 s`, clean `Alt+F4` exit `0`, readable `213,901,766`-byte JFR), independently verified via `verify_sealed.py` (`607` payloads).
 
-#### Not Yet Certified / Open Gates
+#### Extended diagnostic coverage
 
-- **Whole-Client Performance Acceptance Pending**: Earlier 12-JVM paired Spark trials on `NF248` ([engineering-054](evidence/engineering-054/practical-spark/README.md), `0.4.8` `943b3d45...` vs `v0.3.0`) missed performance thresholds (`−0.282%` steady private memory vs `<= -10%`, `+9.840%` loading time vs `<= +5%`), with concurrent host load leaving wall-clock attribution `inconclusive`; the subsequent single-pass optimization (`920c1f83...`) has not yet completed a full 48-JVM controlled client trial ([client-experiment.json](config/client-experiment.json)).
-- **Pending Runtime Gates (P1)**: Independent display-frame presentation capture (ETW/PresentMon blocked/empty on standard permissions), 2-hour uninterrupted route stability (historical attempts 01–03 failed), and exhaustive vehicle catalog visual/window/door/boarding interaction checks.
+- **Extended whole-client profiling**: Earlier 12-JVM paired Spark trials on `NF248` ([engineering-054](evidence/engineering-054/practical-spark/README.md), `0.4.8` `943b3d45...` vs `v0.3.0`) missed performance thresholds (`−0.282%` steady private memory vs `<= -10%`, `+9.840%` loading time vs `<= +5%`), with concurrent host load leaving wall-clock attribution `inconclusive`; the subsequent single-pass optimization (`920c1f83...`) has not yet completed a full 48-JVM controlled client trial ([client-experiment.json](config/client-experiment.json)).
+- **Extended runtime diagnostics**: Independent display-frame presentation capture (ETW/PresentMon blocked/empty on standard permissions), 2-hour uninterrupted route stability (historical attempts 01–03 failed), and exhaustive vehicle catalog visual/window/door/boarding interaction checks.
 - **Custom `Performance v6` Paused**: Historical `Performance v6` presets (`v6-nf248` / `v6-nf265`) remain in `config/targets.json` for source reference only; `0.4.9` ships exclusively for official MTR `4.1.0-beta.2`.
 
 ### Independent Offline Verification

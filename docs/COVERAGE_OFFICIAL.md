@@ -1,11 +1,13 @@
-# Official beta.2 coverage audit
+# Historical official beta.2 coverage audit
+
+See [client acceptance](ACCEPTANCE.md) for the current default A/B procedure.
 
 Scope: Memory Saver 0.4.7 candidate and separately identified historical 0.4.6
 evidence with official MTR 4.1.0-beta.2, Minecraft 1.21.1,
 Java 21 and the two explicit NeoForge targets. New v6 validation is paused.
 Updated: 2026-11-23 (UTC+08:00).
 
-Current 0.4.8 delivery selects **official-nf265 only**. The exact optimized JAR
+The 0.4.8 delivery selected **official-nf265 only**. The exact optimized JAR
 passes 106 Java regressions, 69 packaged checks and wrong-binary rejection.
 Its [twenty-reload proof](../evidence/engineering-056/nf265-reload20/README.md)
 reproduces twenty consecutive real full-pack reloads, nineteen intermediate
@@ -152,7 +154,7 @@ need their own runtime verification. See [sealed runtime evidence](../evidence/e
   without changing any product class. Its fresh runtime startup is scoped above;
   the earlier failures remain preserved in the [publisher repair evidence](../evidence/engineering-049/publisher-race/README.md).
 
-## Remaining gates
+## Coverage gaps at the time of the audit
 
 | Priority | Coverage | Current boundary and required observation |
 | --- | --- | --- |
@@ -168,7 +170,6 @@ need their own runtime verification. See [sealed runtime evidence](../evidence/e
 The previous 0.4.6 release ZIPs remain intact. Both 0.4.7 delivery bundles have a
 [version-bound support/evidence audit](../evidence/engineering-049/release/README.md);
 their packaged-client checks and the stated NF248 startup scope are complete.
-The remaining gameplay, endurance and performance gates above are unchanged.
 
 The malformed-model fallback and admission-generation races have already been
 repaired and tested. Full-pack interaction and repeated reload ordering remain

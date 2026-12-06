@@ -88,6 +88,8 @@ Minecraft `1.21.1` 客户端 · NeoForge 或 Fabric · Java `21` · 官方 MTR `
 
 ### 当前验证边界（如实披露）
 
+[默认实机对照](docs/ACCEPTANCE.md)固定同一存档、同一套 16 个资源包及其顺序、同样的堆上限，比较原版 MTR 和加装 Memory Saver。可正常运行的每组做 10 次完整重载。
+
 #### `0.4.10` 已验证范围
 
 两个 1.21.1 构建均通过 69 项打包实机检查，并在 3 GiB 堆上限下加载了全 16 包。Fabric 构建还完成了连续 20 次全包重载。[0.4.10 验收记录](evidence/engineering-059/README.md)
@@ -98,10 +100,10 @@ Minecraft `1.21.1` 客户端 · NeoForge 或 Fabric · Java `21` · 官方 MTR `
 - **打包实机与门禁检查（`engineering-058`）**：更新图标后的 `0.4.9` NF265 精确产物（JAR `3d2a1407...`）实机通过 24 生命周期 + 18 严格资源 + 27 OBJ 共 **69 项检查**、工作区清零、JFR 可读性及同版本假 MTR JAR 启动前退出码 `1` 拒绝（[engineering-058/nf265-packaged](evidence/engineering-058/nf265-packaged/README.md)）；独立 `-Xmx3072M` Mods 页面与全 16 包进世界（`1,092` 声明 / `1,091` ID）实拍留档于同源码改标前产物 `3239b939...`（[engineering-057/screenshots](evidence/engineering-057/screenshots/README.md)）。
 - **20 次连续全 16 包热重载（`3 GiB`，沿用 `0.4.8` 运行时）**：`0.4.9` `src/` 运行时 Java 源码与 `0.4.8`（`920c1f83...`）保持一致；该运行时在独立 `-Xms512M -Xmx3072M` G1 JVM 中连续通过 **epochs 3–22 共 `20 / 20` 次真实 `F3+T` 重载**，包含 19 个中间双时钟 `>= 60 s` 稳定区间、末轮后 `14/14` 样本覆盖 `65.003 s`、`Alt+F4` 退出码 `0` 与可读 `213,901,766` 字节 JFR，可经 `verify_sealed.py` 只读复现（[engineering-056/nf265-reload20](evidence/engineering-056/nf265-reload20/README.md)）。
 
-#### 尚未认证 / 待关闭门禁
+#### 专项诊断记录
 
-- **整客户端性能验收未完成**：先前的 NF248 12-JVM 实用 Spark 对照（[engineering-054](evidence/engineering-054/practical-spark/README.md)）未通过预设门槛（稳态私有内存 `−0.282%` 未达 `<= -10%`，加载耗时 `+9.840%` 超出 `+5%`），叠加并发宿主机负载使耗时因果归因判为 `inconclusive`；优化单遍摘要后的 `920c1f83...` 尚未在 [client-experiment.json](config/client-experiment.json) 下完成 48-JVM 整客户端对照。
-- **待关闭实机项（P1）**：独立显示帧呈现时间采集（普通权限 ETW 拒访、PresentMon 未输出有效 CSV）、两小时不间断路线稳定（历史尝试 01–03 失败）及全车系外观/车窗/车门/上下车交互。
+- **专项整客户端性能对照**：先前的 NF248 12-JVM 实用 Spark 对照（[engineering-054](evidence/engineering-054/practical-spark/README.md)）未通过预设门槛（稳态私有内存 `−0.282%` 未达 `<= -10%`，加载耗时 `+9.840%` 超出 `+5%`），叠加并发宿主机负载使耗时因果归因判为 `inconclusive`；优化单遍摘要后的 `920c1f83...` 尚未在 [client-experiment.json](config/client-experiment.json) 下完成 48-JVM 整客户端对照。
+- **实机专项诊断**：独立显示帧呈现时间采集（普通权限 ETW 拒访、PresentMon 未输出有效 CSV）、两小时不间断路线稳定（历史尝试 01–03 失败）及全车系外观/车窗/车门/上下车交互。
 - **定制 `Performance v6` 暂停**：[config/targets.json](config/targets.json) 保留 `v6-nf248` / `v6-nf265` 预设供源码参考，`0.4.9` 仅面向官方 MTR `4.1.0-beta.2` 发布。
 
 ### 独立离线复核

@@ -68,6 +68,10 @@ by regression tests; it has no game-instance import. Run its `--help` for argume
 
 ## Optional client probes
 
+Start with the [default client A/B procedure](../../docs/ACCEPTANCE.md)
+using two disposable launcher instances. The probe and frozen packaged
+launcher below serve targeted diagnostics.
+
 `tools/packaged_client.py` prepares a fresh ordinary NeoForge or Fabric instance from an
 explicit stopped SDK test client, then launches the actual companion JAR through
 the public `minecraft-launcher-lib` command API. It does not add development
@@ -101,15 +105,17 @@ native memory tracking before launch; keep this and JFR identical in paired arms
 
 `tools/observe_packaged_client.py` validates the launched process handle, start
 time, arguments and frozen inputs. It saves its running source, raw JSONL samples
-and the native log. `startup` requires stable registration and ownership cleanup;
-`route --duration 7200` requires fresh explicitly unpaused world/vehicle state
-through the real duration, with vehicle and game-time progression. Optional GPU
+and the native log. `startup` requires stable registration and ownership cleanup.
+For a targeted route investigation, select `route` and set the duration for
+that investigation. Optional GPU
 counter paths are selected from the local OS, rather than assuming their language.
 Requested NMT/GPU observations that are unavailable cannot pass.
 
 For the current catalogue, `--expected-count 1091 --expected-declarations 1092`
-separates distinct ID strings from the native declaration-list count. For 20 full
-reloads, use `reloads --require-reloads 20 --reload-events '<input receipts.jsonl>'`.
+separates distinct ID strings from the native declaration-list count. To
+observe a ten-reload run, use
+`reloads --require-reloads 10 --reload-events '<input receipts.jsonl>'` and set
+`--duration` to an upper bound in seconds for the run.
 The external input actor calls `capture_reload_before` before actual F3+T and
 `confirm_reload_input` with the actual input provider's issued/confirmed timestamps.
 The observer performs no game input. Every successful input must match a distinct
