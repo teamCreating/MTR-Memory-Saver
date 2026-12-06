@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-12-06T12:57:49.046681+08:00",
+  "status": "passed",
+  "java_runtime": "Temurin 21.0.11+10-LTS",
+  "max_heap_bytes": 536870912,
+  "same_per_case_ids_and_status": true,
+  "product_rebuilt": false,
+  "game_launched": false,
+  "scope": "Existing headless Java tests. Fabric uses the verified named pre-remap artifact. NeoForge uses the published preview JAR.",
+  "existing_fabric_remap_build_log_sha256": "0e7c714dab8fcfabd848714a993fa681a945689f35861ce1cf99f168ebdae0f6",
+  "loaders": [
+    {
+      "loader": "neoforge",
+      "product_sha256": "75d9b56056e636f22f7e6cfe0bda9f7c18a50b60bd8f232acf51e2039c62afb2",
+      "exit_code": 0,
+      "found_case_receipts": 106,
+      "tests": {
+        "SUCCESSFUL": 106,
+        "FAILED": 0,
+        "ABORTED": 0
+      },
+      "verify_all_inputs_unchanged": true,
+      "duration_ms": 8354,
+      "junit_log_sha256": "fb1da947a18dea09c55b8cd07c3fbfcb49ba5858ecd63c3fa6417e5a7294940e",
+      "cases_sha256": "d54aa1c0a2a6c395dce6c5a48552df187af29ce698177a08f9db6f4a7779e408",
+      "passed": true,
+      "compiled_existing_java_test_and_helper_files": 28,
+      "tested_named_product_jar_sha256": "75d9b56056e636f22f7e6cfe0bda9f7c18a50b60bd8f232acf51e2039c62afb2",
+      "prepared_main_class_count_matching_test_input": 73,
+      "association_sha256": "24fc5f758e820f9ce4caa48045432ab2497fe4f8684d1745ccd44380a8b9607a",
+      "classpath_artifact": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.4-neoforge21.4.161.jar"
+    },
+    {
+      "loader": "fabric",
+      "product_sha256": "ce91c11f642d705dff132a088c0f798f17f52011b3afadec37663ab01317c5f7",
+      "exit_code": 0,
+      "found_case_receipts": 106,
+      "tests": {
+        "SUCCESSFUL": 106,
+        "FAILED": 0,
+        "ABORTED": 0
+      },
+      "verify_all_inputs_unchanged": true,
+      "duration_ms": 8415,
+      "junit_log_sha256": "4a5bb8f13e0aaa08e915b060ed232fd0de0a90d1e745569d7669c3025f147bf0",
+      "cases_sha256": "d54aa1c0a2a6c395dce6c5a48552df187af29ce698177a08f9db6f4a7779e408",
+      "passed": true,
+      "compiled_existing_java_test_and_helper_files": 28,
+      "tested_named_product_jar_sha256": "b2f1e338a757155ba9407c91eb6a5bdb12769a6f5db0fef43d2fa1b0537c845f",
+      "prepared_main_class_count_matching_test_input": 73,
+      "association_sha256": "b67b9fdccbd6185a29589dada2b0682dab336af052f93724d65a65e713f07bbe",
+      "classpath_artifact": "mtr-memory-saver-official-fabric-1214-0.4.10-dev.jar"
+    }
+  ],
+  "raw_summary_sha256": "63f2a53bccfaeeaf35063e083861e90712e97c491b90bcaebcde491aef3471d7"
+}

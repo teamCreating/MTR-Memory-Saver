@@ -1,5 +1,16 @@
 # Minecraft 1.21.4 full-pack validation
 
+## Java and packaged client checks
+
+Both loader targets passed 106 Java regression cases on Temurin 21.0.11+10
+at a 512 MiB heap limit, with identical case IDs and results. NeoForge loaded
+the published JAR directly. Fabric loaded the verified named artifact from
+the existing pre-remap build. The test runs compiled only test/helper code
+and preserved the product inputs byte-for-byte. [Java results](java-regression.json)
+
+The same published JARs previously passed 69 packaged checks per loader and
+rejected modified MTR binaries before resource reload. [Packaged results](../../engineering-059/minecraft-1.21.4/results.json)
+
 ## 3 GiB startup comparison
 
 Four fresh clients ran Java 21.0.11+10 with a 512 MiB initial heap and a
