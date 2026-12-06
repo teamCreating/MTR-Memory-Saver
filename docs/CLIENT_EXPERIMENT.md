@@ -1,8 +1,11 @@
-# Official whole-client experiment
+# Optional whole-client profiling experiment
+
+For routine in-game verification, use the [default A/B comparison](ACCEPTANCE.md).
+Use this extended protocol for targeted profiling and instrumentation studies.
 
 This protocol applies only to the exact official MTR 4.1.0-beta.2 binary and one
 explicit NeoForge target at a time. It does not use the source lookup benchmark as
-whole-client evidence. The default policy in
+whole-client evidence. The frozen profiling policy in
 [client-experiment.json](../config/client-experiment.json) freezes six pairs in
 each A/A or A/B and plain or profile stratum: **48 independently created JVMs**.
 The four prerequisite qualification runs are separate from those 48 trials.

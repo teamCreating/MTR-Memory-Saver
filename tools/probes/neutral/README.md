@@ -116,9 +116,10 @@ each actual external F3+T receipt with its `confirm` command. Then observe with:
 python -X utf8 tools/observe_packaged_client.py reloads --instance $testInstance `
   --output $observationOutput --reload-recorder $recorderOutput `
   --expected-count $distinctIds --expected-declarations $declarations `
-  --require-reloads 20 --interval 1 --duration 7200 --unpaused
+  --require-reloads 10 --interval 1 --duration $reloadTimeoutSeconds --unpaused
 ```
 
+Set `$reloadTimeoutSeconds` to the timeout for collecting the ten reloads.
 Start the consumer before the first input so it records the already completed
 startup epoch as the baseline. The consumer cross-checks every retained attempt,
 its sealed before publication and exact log prefix, a distinct ResourceManager

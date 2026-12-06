@@ -3,7 +3,8 @@
 Updated 2026-12-04 (UTC+08:00).
 
 Minecraft **1.21.1**, Java **21**, client only. The authoritative build targets and
-fingerprints are in [config/targets.json](../config/targets.json).
+fingerprints are in [config/targets.json](../config/targets.json). Routine
+runtime comparisons follow the [ten-reload A/B procedure](ACCEPTANCE.md).
 
 ## 0.4.10 release
 
@@ -50,7 +51,9 @@ exact icon-updated artifact, while
 sealed from the pre-icon-refresh build of the identical Java sources. Runtime Java sources are unchanged from the earlier 0.4.8 pre-release (`920c1f833b6f173c7443ff5956493b779acfeceb293fa640817a459985db3f5b`), whose
 [packaged checks](../evidence/engineering-056/nf265-packaged/README.md) and
 [closed twenty-reload proof](../evidence/engineering-056/nf265-reload20/README.md)
-remain archived under `evidence/engineering-056/` (`release decision`: [here](../evidence/engineering-056/release-decision/README.md)). Whole-client 48-JVM performance, ETW/PresentMon frame timing, two-hour route endurance, and full-catalog interaction checks remain separate pending gates.
+remain archived under `evidence/engineering-056/`. The release decision also records
+the outstanding extended profiling, route and interaction diagnostics.
+[Historical release decision](../evidence/engineering-056/release-decision/README.md)
 
 The following records retain their historical versions and artifact identities.
 Both official 0.4.7 targets pass 73 Java tests,

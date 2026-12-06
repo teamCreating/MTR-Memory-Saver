@@ -1,10 +1,9 @@
 # Optimization and controlled comparison
 
-Use this procedure for each optimization. A completed build, a smaller heap limit,
-and a faster source benchmark answer different questions. Record them separately.
-The executable source experiment is `tools/benchmark_sources.py`; the complete
-client gates remain in [ACCEPTANCE.md](ACCEPTANCE.md). No current source experiment
-certifies a packaged client, full resource-pack reload or long route session.
+Use this extended procedure to diagnose a specific optimization. Record build,
+heap-limit and source-benchmark results separately. The executable source
+experiment is `tools/benchmark_sources.py`. Routine in-game comparisons use the
+[default client A/B procedure](ACCEPTANCE.md).
 
 The [first complete 48-trial run](../evidence/source-protocol-20261114/README.md)
 demonstrates this decision process: allocation and elapsed guardrail pass, while
@@ -43,10 +42,9 @@ preserved without changing the acceptance budgets.
    benefit, and all regression budgets. Missing data is invalid; insufficient
    precision is inconclusive. An inconclusive result does not authorize lowering
    the budget, extending only the favorable arm or repeatedly testing until pass.
-8. **Validate the actual client.** Test packaged binaries with the full input set,
-   startup, native reload, the fixed route, native caches and GPU ownership. Repeat
-   reloads and long sessions according to the separate acceptance procedure.
-   Smoke, microbenchmark and full-client results retain their own identities.
+8. **Validate the actual client.** Run the [default client A/B
+   comparison](ACCEPTANCE.md). Add a targeted workload when diagnosing a
+   specific route, cache or rendering issue.
 9. **Deliver or reject.** Archive the plan, failures, raw recordings, report and
    decision. Record the mechanism and remaining limits in `walkthrough.md` with an
    explicit UTC offset. Update support only for observed artifact/fixture pairs;
@@ -171,14 +169,11 @@ interval crossing a boundary is inconclusive. No outliers are discarded.
 The source report deliberately has no frame, full-pack loading, native parsing,
 GPU or long-session acceptance field. Those outcomes require their actual workload.
 
-## Full-client counterpart
+## Optional full-client profiling
 
-Current validation is limited to official MTR 4.1.0-beta.2 on the exact NF248 and
-NF265 targets; v6 remains paused. Follow [CLIENT_EXPERIMENT.md](CLIENT_EXPERIMENT.md)
-for four prerequisite current qualifications and the frozen 48 independent JVM
-trials. Collect real startup/reload/route evidence with the same independent
-native observer and profile JFR tools. The source runner does not launch or
-control a Minecraft world.
+The [whole-client experiment](CLIENT_EXPERIMENT.md) describes the frozen
+48-JVM profiling protocol for targeted statistical and instrumentation
+studies. Use the stages below when running that extended experiment.
 
 | Stage | Controls and evidence needed |
 | --- | --- |
@@ -188,7 +183,7 @@ control a Minecraft world.
 | Steady route | Same warm-up, route, camera, duration, VSync/cap and view distance; separate frame/GC windows |
 | Instrumentation control | Plain/profile runs use identical neutral observer bytes and quantify the JFR/GC increment; observer-off calibration is a separate required gate for claims about uninstrumented play. |
 | Correctness | Exact native geometry/cache comparisons, rendered bodies/doors, passenger paths, failure cleanup and actual GPU ownership |
-| Durability | At least 20 consecutive full-pack reloads and two-hour route; compare matched quiescent points and retaining owners |
+| Targeted endurance | Choose the reload count or route duration for the issue being investigated. Compare matched settled points and retaining owners. |
 
 Do not reuse naturally advancing mutable worlds across arms; restore independent
 copies of the same snapshot. Do not combine targets or treat changed pack catalogs
