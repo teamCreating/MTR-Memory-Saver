@@ -74,3 +74,21 @@ The native epoch returned and the JVM saved the world and exited with code
 and the overall 3 GiB endurance run. [Independent failure replay](neoforge-3072-reloads/failure-validation.json)
 [Native exception](neoforge-3072-reloads/obj-heap-error.log)
 [Shutdown receipt](neoforge-3072-reloads/shutdown-after-failure.json)
+
+## NeoForge engine reload at 4 GiB
+
+A fresh NeoForge client used the same published JAR, 205-file world, and
+ordered 16-pack fixture with a 4 GiB heap cap. It completed all 20 consecutive
+full-pack engine reloads. Independent replay verified the 21 epochs, with
+1,092 native declarations and 1,091 distinct IDs each. The shortest settled
+interval was 60.042 seconds externally and 60.082 seconds on the JVM clock.
+The client saved all dimensions and exited 0. The JDK read the entire
+135,546,128-byte JFR. [Independent replay](neoforge-4096-reloads/engine-reloads-validation.json)
+[Process exit receipt](neoforge-4096-reloads/packaged-client-exit.json)
+
+The accepted Fabric 3 GiB and NeoForge 4 GiB sessions both cleared the parser
+counters, permits, and text workspace in every accepted sample. The recorded
+heap values are samples across the settled windows. Natural GC and
+allocation during those windows contribute to the spread.
+[Fabric sample analysis](fabric-reloads/sampled-heap.json)
+[NeoForge sample analysis](neoforge-4096-reloads/sampled-heap.json)
