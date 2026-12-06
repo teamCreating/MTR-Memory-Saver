@@ -25,6 +25,8 @@ def loaderIdentity = [loader: loaderName, loaderVersion: loaderVersion, loaderRa
 if (!fabricTarget) loaderIdentity.neoForge = target.neoForge
 def mtrVersionTag = mtr.version.toString().replace("-mc${minecraftVersion}", '')
 def releaseArtifactStem = "${rootProject.name}-${providers.gradleProperty('modVersion').get()}-mtr${mtrVersionTag}-mc${minecraftVersion}-${loaderName}${loaderVersion}"
+def commonResources = file("src/main/resources")
+def variantResources = file("src/targets/${target.variant}/resources")
 def acceptanceProbe = providers.gradleProperty('acceptanceProbe').map { it.toBoolean() }.getOrElse(false)
 def probeIds = ['vehicle_performance_probe', 'mtr_memory_loader_probe', 'mtr_packaged_client_observer'] + (target.variant == 'v6' ? ['v6_memory_compatibility_probe'] : [])
 version = providers.gradleProperty('modVersion').get()
@@ -68,6 +70,7 @@ sourceSets {
     main {
         java.setSrcDirs(['src/main/java', "src/targets/${target.variant}/java", "src/loader/${loaderName}/java"])
         if (target.variant == 'v6') java.exclude('**/VertexColorMixin.java')
+        resources.srcDir(variantResources)
         resources.srcDir(layout.buildDirectory.dir("generated/resources/${targetName}"))
     }
     test {
@@ -226,6 +229,11 @@ tasks.register('generateMetadata') {
                               java: ">=${matrix.java}", mtr: mtr.version]])
             return
         }
+        def description = "Client-side memory optimization companion for MTR ${mtr.version}."
+        if (target.variant == 'official') {
+            description = """Client-side memory optimization companion for Official MTR ${mtr.version}.
+Cuts 16-pack startup heap from 12+ GiB OOM down to 3 GiB (-Xmx3072M) and passes 20 consecutive F3+T reloads via lossless 36B vertex packing, streaming snapshots, and bounded LRU caching, without changing models, textures, or gameplay."""
+        }
         new File(output, 'META-INF').mkdirs()
         new File(output, 'META-INF/neoforge.mods.toml').setText("""modLoader="lowcodefml"
 loaderVersion="[4,)"
@@ -237,8 +245,7 @@ version="${project.version}"
 displayName="${matrix.modName}"
 displayURL="https://github.com/teamCreating/MTR-Memory-Saver"
 authors="A-BenLi06"
-description='''Client-side memory optimization companion for Official MTR 4.1.0-beta.2.
-Cuts 16-pack startup heap from 12+ GiB OOM down to 3 GiB (-Xmx3072M) and passes 20 consecutive F3+T reloads via lossless 36B vertex packing, streaming snapshots, and bounded LRU caching, without changing models, textures, or gameplay.'''
+description='''${description}'''
 logoFile="pack.png"
 logoBlur=false
 [[dependencies.${matrix.modId}]]
@@ -268,6 +275,10 @@ config="mtr-memory-sharing.mixins.json"
 tasks.named('processResources') {
     dependsOn tasks.named('generateMetadata')
     inputs.property('packFormat', packFormat)
+    filesMatching("assets/${matrix.modId}/lang/*.json") {
+        if (file == new File(commonResources, path) && new File(variantResources, path).isFile())
+            exclude()
+    }
     if (packFormat != matrix.packFormat) {
         doLast {
             File metadata = new File(destinationDir, 'pack.mcmeta')
