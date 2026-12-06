@@ -1,0 +1,89 @@
+{
+  "passed": false,
+  "heap_mib": 3072,
+  "reloads_verified": 7,
+  "failed_reload": 8,
+  "failed_native_epoch": 9,
+  "blocked_by": "java.lang.OutOfMemoryError: Java heap space",
+  "model_resource": "mtr:hxd3d/25t__doors_b351ad1ecabb.obj",
+  "native_stack": "ObjUtils.makeNormalsUnique",
+  "pid": 65040,
+  "world_saved": true,
+  "exit_code": 0,
+  "artifact_sha256": "75d9b56056e636f22f7e6cfe0bda9f7c18a50b60bd8f232acf51e2039c62afb2",
+  "replayed_captures": 9,
+  "accepted_windows": [
+    {
+      "epoch": 1,
+      "seconds_external": 62.55024410004262,
+      "seconds_native": 62.2113909,
+      "sample_count": 26,
+      "first_sample": "2026-12-06T13:48:55.951415900+08:00",
+      "last_sample": "2026-12-06T13:49:58.162711300+08:00"
+    },
+    {
+      "epoch": 2,
+      "seconds_external": 60.04309449996799,
+      "seconds_native": 60.1045753,
+      "sample_count": 25,
+      "first_sample": "2026-12-06T13:51:57.487246900+08:00",
+      "last_sample": "2026-12-06T13:52:57.592810200+08:00"
+    },
+    {
+      "epoch": 3,
+      "seconds_external": 60.04479539999738,
+      "seconds_native": 60.111628,
+      "sample_count": 25,
+      "first_sample": "2026-12-06T13:54:53.694967700+08:00",
+      "last_sample": "2026-12-06T13:55:53.806101100+08:00"
+    },
+    {
+      "epoch": 4,
+      "seconds_external": 62.546671199961565,
+      "seconds_native": 62.505202,
+      "sample_count": 26,
+      "first_sample": "2026-12-06T13:57:49.444576+08:00",
+      "last_sample": "2026-12-06T13:58:51.950330700+08:00"
+    },
+    {
+      "epoch": 5,
+      "seconds_external": 60.11578190000728,
+      "seconds_native": 60.30114,
+      "sample_count": 25,
+      "first_sample": "2026-12-06T14:00:46.034287900+08:00",
+      "last_sample": "2026-12-06T14:01:46.334847200+08:00"
+    },
+    {
+      "epoch": 6,
+      "seconds_external": 62.54429269989487,
+      "seconds_native": 62.394982,
+      "sample_count": 26,
+      "first_sample": "2026-12-06T14:03:41.967978100+08:00",
+      "last_sample": "2026-12-06T14:04:44.362804900+08:00"
+    },
+    {
+      "epoch": 7,
+      "seconds_external": 60.043481900007464,
+      "seconds_native": 60.3960829,
+      "sample_count": 25,
+      "first_sample": "2026-12-06T14:06:38.756373500+08:00",
+      "last_sample": "2026-12-06T14:07:39.152895+08:00"
+    },
+    {
+      "epoch": 8,
+      "seconds_external": 60.04581329994835,
+      "seconds_native": 60.2906309,
+      "sample_count": 25,
+      "first_sample": "2026-12-06T14:09:33.658712200+08:00",
+      "last_sample": "2026-12-06T14:10:33.950148200+08:00"
+    }
+  ],
+  "failed_log_sha256": "305985991f08eafed607645712028d115591e9c60ce1493ed30631b1d031c319",
+  "samples_sha256": "89acee23b0e2a212f90a0829ad1475bf98a5f08cef9a718acea3547cfa130989",
+  "control_events_sha256": "8c0d2d58390efcfb8db73cd58c0db3f70b10d5b7ae4e9f2402406e308a6b6cc5",
+  "native_epoch_events_sha256": "9c493f970f67d2773f4c48309e2a9e737ffbbae622d9f065c25cb616651ce043",
+  "jfr_sha256": "5e87cdd0bb9a82c0541d4ea21bd08ec5827e869d0b88e4f5dac452c1fe8c8213",
+  "jfr_bytes": 68421082,
+  "jfr_exit_code": 0,
+  "jfr_summary_sha256": "65c05ffe327e20ad2f7f49390b22a8f880c4ec3e66fb184a9cb65b72a2cdde79"
+}

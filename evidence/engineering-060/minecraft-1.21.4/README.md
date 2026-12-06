@@ -59,3 +59,18 @@ These are ResourceManager reload results. A physical keyboard trigger has
 its own acceptance evidence. [Controller results](fabric-reloads/engine-reloads.json)
 [Independent replay](fabric-reloads/engine-reloads-validation.json)
 [Observations](fabric-reloads/engine-reload-samples.jsonl.gz)
+
+## NeoForge engine reload at 3 GiB
+
+NeoForge 21.4.161 passed the first seven full-pack reloads with the same
+readiness and 60-second stability criteria as Fabric. On reload 8, at native
+epoch 9, the OBJ worker hit `java.lang.OutOfMemoryError: Java heap space`.
+The stack reaches `ObjUtils.makeNormalsUnique` while converting
+`mtr:hxd3d/25t__doors_b351ad1ecabb.obj`. The entry is 102,035,449 bytes before
+ZIP compression in the HXD3D/25T resource pack.
+
+The native epoch returned and the JVM saved the world and exited with code
+0. Its JFR was readable. The allocation failure still invalidates reload 8
+and the overall 3 GiB endurance run. [Independent failure replay](neoforge-3072-reloads/failure-validation.json)
+[Native exception](neoforge-3072-reloads/obj-heap-error.log)
+[Shutdown receipt](neoforge-3072-reloads/shutdown-after-failure.json)

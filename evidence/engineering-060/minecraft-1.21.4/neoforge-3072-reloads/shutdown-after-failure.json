@@ -1,0 +1,38 @@
+{
+  "pid": 65040,
+  "process_created": "2026-12-06T05:46:14.399588+00:00",
+  "launch_sha256": "fc0ff41e28d08dcff2169d645e10260bedcb7c3417433c6ec9183cc9ce845cd8",
+  "source": "GetExitCodeProcess via a held and verified Windows process handle",
+  "requested_at_utc": "2026-12-06T06:14:29.437189+00:00",
+  "engine_shutdown_events": [
+    {
+      "id": "5b9b6a21-5c52-4498-9f07-ee09c748c118",
+      "action": "shutdown",
+      "status": "requested",
+      "timestamp": "2026-12-06T14:14:30.311069+08:00",
+      "monotonic_nanos": 1038480125625900,
+      "pid": 65040,
+      "sample_timestamp": "2026-12-06T14:14:30.307077200+08:00",
+      "sample_game_time": 1770940,
+      "sample_registered_count": 1091,
+      "sample_native_epoch": 9
+    },
+    {
+      "id": "5b9b6a21-5c52-4498-9f07-ee09c748c118",
+      "action": "shutdown",
+      "status": "completed",
+      "timestamp": "2026-12-06T14:14:30.312071400+08:00",
+      "monotonic_nanos": 1038480126235000,
+      "pid": 65040,
+      "sample_timestamp": "2026-12-06T14:14:30.307077200+08:00",
+      "sample_game_time": 1770940,
+      "sample_registered_count": 1091,
+      "sample_native_epoch": 9
+    }
+  ],
+  "exited": true,
+  "exit_code": 0,
+  "observed_exit_at_utc": "2026-12-06T06:14:33.443525+00:00",
+  "world_saved": true,
+  "server_stopped": true
+}
