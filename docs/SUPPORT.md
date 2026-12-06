@@ -29,6 +29,7 @@ included at least 60 seconds of fresh settled observations on both clocks.
 Separate compatibility builds for Minecraft 1.21.4 pass 69 packaged checks on
 NeoForge `21.4.161` and Fabric Loader `0.20.1`, using the corresponding official
 MTR 4.1.0-beta.2 JAR for each loader. The 1.21.4 tests used the base fixture.
+[Minecraft 1.21.4 compatibility preview](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/compat-v0.4.10-mc1.21.4)
 [Compatibility scope and results](../evidence/engineering-059/minecraft-1.21.4/README.md)
 
 ## Historical targets and releases
