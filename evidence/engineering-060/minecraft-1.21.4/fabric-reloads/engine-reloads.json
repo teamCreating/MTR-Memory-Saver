@@ -1,0 +1,2420 @@
+{
+  "plan_sha256": "67a1b5391511fff6ba7cf03fd50d0849ef0adaa50927a26e48bce6488e2503aa",
+  "artifact_sha256": "ce91c11f642d705dff132a088c0f798f17f52011b3afadec37663ab01317c5f7",
+  "pid": 71040,
+  "process_created": "2026-12-06T04:39:57.728831+00:00",
+  "reloads": [
+    {
+      "events": [
+        {
+          "id": "1c680379-724c-49f6-b621-c9302e34ba9e",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T12:45:28.448403+08:00",
+          "monotonic_nanos": 1033138278963300,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T12:45:28.440391600+08:00",
+          "sample_game_time": 1759658,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 1
+        },
+        {
+          "id": "1c680379-724c-49f6-b621-c9302e34ba9e",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T12:48:42.356102600+08:00",
+          "monotonic_nanos": 1033332186183700,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T12:45:28.440391600+08:00",
+          "sample_game_time": 1759658,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 1
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 2,
+          "timestamp": "2026-12-06T12:45:52.985810500+08:00",
+          "monotonic_nanos": 1033162816389700,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 2,
+          "completed": 1
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 2,
+          "timestamp": "2026-12-06T12:48:41.582412100+08:00",
+          "monotonic_nanos": 1033331412422000,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 2,
+          "completed": 2
+        }
+      ],
+      "steady": {
+        "epoch": 2,
+        "external_seconds": 60.06347779999487,
+        "native_seconds": 60.3796142,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T12:49:45.011947200+08:00",
+          "monotonic_nanos": 1033394841768600,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1760888,
+          "heap": {
+            "used_bytes": 2862612480,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 2300,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 2,
+            "completed": 2,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 2
+          }
+        }
+      },
+      "log_suffix_sha256": "dcd26a28db8b4f1306b796049512afd6e48bafb83ddcfc9194fe1188191cdcc5"
+    },
+    {
+      "events": [
+        {
+          "id": "a8ec4346-fcf9-4d31-ad46-ba8fb306536b",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T12:49:46.024357600+08:00",
+          "monotonic_nanos": 1033395853691800,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T12:49:46.017352800+08:00",
+          "sample_game_time": 1760908,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 2
+        },
+        {
+          "id": "a8ec4346-fcf9-4d31-ad46-ba8fb306536b",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T12:51:38.577774100+08:00",
+          "monotonic_nanos": 1033508406909500,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T12:49:46.017352800+08:00",
+          "sample_game_time": 1760908,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 2
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 3,
+          "timestamp": "2026-12-06T12:49:53.114635500+08:00",
+          "monotonic_nanos": 1033402944221700,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 3,
+          "completed": 2
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 3,
+          "timestamp": "2026-12-06T12:51:37.954351400+08:00",
+          "monotonic_nanos": 1033507783591100,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 3,
+          "completed": 3
+        }
+      ],
+      "steady": {
+        "epoch": 3,
+        "external_seconds": 62.54766269994434,
+        "native_seconds": 62.4852823,
+        "fresh_samples": 26,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T12:52:44.530511900+08:00",
+          "monotonic_nanos": 1033574360047000,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1762186,
+          "heap": {
+            "used_bytes": 3036468584,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 2100,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 3,
+            "completed": 3,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 3
+          }
+        }
+      },
+      "log_suffix_sha256": "d8d54d6f0bf1b83fcc383b7c5d93bb807644d9bbc8f2fbe220f3a554b37b51a3"
+    },
+    {
+      "events": [
+        {
+          "id": "305bab73-7b0f-45e6-9a39-8f69b86bce50",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T12:52:45.537949600+08:00",
+          "monotonic_nanos": 1033575367037800,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T12:52:45.534949400+08:00",
+          "sample_game_time": 1762206,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 3
+        },
+        {
+          "id": "305bab73-7b0f-45e6-9a39-8f69b86bce50",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T12:54:58.222836+08:00",
+          "monotonic_nanos": 1033708051728800,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T12:52:45.534949400+08:00",
+          "sample_game_time": 1762206,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 3
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 4,
+          "timestamp": "2026-12-06T12:52:51.291682600+08:00",
+          "monotonic_nanos": 1033581120975300,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 4,
+          "completed": 3
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 4,
+          "timestamp": "2026-12-06T12:54:57.635724200+08:00",
+          "monotonic_nanos": 1033707464726200,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 4,
+          "completed": 4
+        }
+      ],
+      "steady": {
+        "epoch": 4,
+        "external_seconds": 60.04606920003425,
+        "native_seconds": 60.3086042,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T12:56:00.984273700+08:00",
+          "monotonic_nanos": 1033770812873400,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1763421,
+          "heap": {
+            "used_bytes": 2643579736,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 700,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 4,
+            "completed": 4,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 4
+          }
+        }
+      },
+      "log_suffix_sha256": "6b032741291d5e2d804424a006bbd4e4bbda302d0df3f3362019ce4f24ef3fc7"
+    },
+    {
+      "events": [
+        {
+          "id": "1bec1a9a-2cb6-40ea-864b-d0f98a57b06c",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T12:56:01.987863900+08:00",
+          "monotonic_nanos": 1033771816017400,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T12:56:01.984864+08:00",
+          "sample_game_time": 1763441,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 4
+        },
+        {
+          "id": "1bec1a9a-2cb6-40ea-864b-d0f98a57b06c",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T12:57:57.526356700+08:00",
+          "monotonic_nanos": 1033887354418300,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T12:56:01.984864+08:00",
+          "sample_game_time": 1763441,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 4
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 5,
+          "timestamp": "2026-12-06T12:56:08.266378300+08:00",
+          "monotonic_nanos": 1033778094755500,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 5,
+          "completed": 4
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 5,
+          "timestamp": "2026-12-06T12:57:56.924917200+08:00",
+          "monotonic_nanos": 1033886753513700,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 5,
+          "completed": 5
+        }
+      ],
+      "steady": {
+        "epoch": 5,
+        "external_seconds": 60.04409570002463,
+        "native_seconds": 60.0966073,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T12:59:00.075690800+08:00",
+          "monotonic_nanos": 1033949903516200,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1764652,
+          "heap": {
+            "used_bytes": 2649184024,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 1300,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 5,
+            "completed": 5,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 5
+          }
+        }
+      },
+      "log_suffix_sha256": "d76a02ec4854df38fc0f57298f778ca68f80ff73d19647b9e871da1384949f4d"
+    },
+    {
+      "events": [
+        {
+          "id": "cdac10cf-9489-4cda-a903-4a9fc420f2d0",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T12:59:01.078920300+08:00",
+          "monotonic_nanos": 1033950907215400,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T12:59:01.076921100+08:00",
+          "sample_game_time": 1764672,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 5
+        },
+        {
+          "id": "cdac10cf-9489-4cda-a903-4a9fc420f2d0",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:00:48.870061100+08:00",
+          "monotonic_nanos": 1034058698115200,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T12:59:01.076921100+08:00",
+          "sample_game_time": 1764672,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 5
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 6,
+          "timestamp": "2026-12-06T12:59:06.929605900+08:00",
+          "monotonic_nanos": 1033956757261100,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 6,
+          "completed": 5
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 6,
+          "timestamp": "2026-12-06T13:00:48.334894600+08:00",
+          "monotonic_nanos": 1034058162916800,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 6,
+          "completed": 6
+        }
+      ],
+      "steady": {
+        "epoch": 6,
+        "external_seconds": 62.551415299996734,
+        "native_seconds": 62.4001278,
+        "fresh_samples": 26,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:01:53.827175+08:00",
+          "monotonic_nanos": 1034123654231900,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1765930,
+          "heap": {
+            "used_bytes": 2670898176,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 900,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 6,
+            "completed": 6,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 6
+          }
+        }
+      },
+      "log_suffix_sha256": "2b0a57efd549182339acfdeb430fa4f16a468dee10444b31bf94b08eec04ff4e"
+    },
+    {
+      "events": [
+        {
+          "id": "c55b2e4d-421d-4eec-b0e4-62b4d4157fd2",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:01:54.834243200+08:00",
+          "monotonic_nanos": 1034124661348300,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:01:54.831264100+08:00",
+          "sample_game_time": 1765950,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 6
+        },
+        {
+          "id": "c55b2e4d-421d-4eec-b0e4-62b4d4157fd2",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:03:43.234433+08:00",
+          "monotonic_nanos": 1034233061487500,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:01:54.831264100+08:00",
+          "sample_game_time": 1765950,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 6
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 7,
+          "timestamp": "2026-12-06T13:02:00.221659900+08:00",
+          "monotonic_nanos": 1034130048672900,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 7,
+          "completed": 6
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 7,
+          "timestamp": "2026-12-06T13:03:42.665803900+08:00",
+          "monotonic_nanos": 1034232493112000,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 7,
+          "completed": 7
+        }
+      ],
+      "steady": {
+        "epoch": 7,
+        "external_seconds": 60.05012590007391,
+        "native_seconds": 60.1996358,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:04:45.892680800+08:00",
+          "monotonic_nanos": 1034295719949200,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1767163,
+          "heap": {
+            "used_bytes": 2655904120,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 800,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 7,
+            "completed": 7,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 7
+          }
+        }
+      },
+      "log_suffix_sha256": "7d49ad787de93a66767ed6dded8a39f1b2a669ffc86025bc60f8261be8d80836"
+    },
+    {
+      "events": [
+        {
+          "id": "778dfb1f-f5e0-4c34-bd23-267fbc755932",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:04:46.899470500+08:00",
+          "monotonic_nanos": 1034296725985200,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:04:46.895494200+08:00",
+          "sample_game_time": 1767183,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 7
+        },
+        {
+          "id": "778dfb1f-f5e0-4c34-bd23-267fbc755932",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:06:33.574055500+08:00",
+          "monotonic_nanos": 1034403400299400,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:04:46.895494200+08:00",
+          "sample_game_time": 1767183,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 7
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 8,
+          "timestamp": "2026-12-06T13:04:52.353506700+08:00",
+          "monotonic_nanos": 1034302180621300,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 8,
+          "completed": 7
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 8,
+          "timestamp": "2026-12-06T13:06:33.005321300+08:00",
+          "monotonic_nanos": 1034402831489000,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 8,
+          "completed": 8
+        }
+      ],
+      "steady": {
+        "epoch": 8,
+        "external_seconds": 60.04699669999536,
+        "native_seconds": 60.0990008,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:07:36.121308400+08:00",
+          "monotonic_nanos": 1034465947573400,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1768392,
+          "heap": {
+            "used_bytes": 2884892312,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 500,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 8,
+            "completed": 8,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 8
+          }
+        }
+      },
+      "log_suffix_sha256": "d6b017b3abf9aad9e54d9e83bade2fb2a78432544eb27ff21d2e06640570ee5d"
+    },
+    {
+      "events": [
+        {
+          "id": "f8cdd776-8bdb-4624-b39a-05843a948b68",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:07:37.125088300+08:00",
+          "monotonic_nanos": 1034466951068900,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:07:37.122451900+08:00",
+          "sample_game_time": 1768412,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 8
+        },
+        {
+          "id": "f8cdd776-8bdb-4624-b39a-05843a948b68",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:09:24.006368800+08:00",
+          "monotonic_nanos": 1034573832210700,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:07:37.122451900+08:00",
+          "sample_game_time": 1768412,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 8
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 9,
+          "timestamp": "2026-12-06T13:07:42.338123+08:00",
+          "monotonic_nanos": 1034472164532300,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 9,
+          "completed": 8
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 9,
+          "timestamp": "2026-12-06T13:09:23.411556900+08:00",
+          "monotonic_nanos": 1034573237352700,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 9,
+          "completed": 9
+        }
+      ],
+      "steady": {
+        "epoch": 9,
+        "external_seconds": 60.048625999945216,
+        "native_seconds": 60.1993046,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:10:26.656059300+08:00",
+          "monotonic_nanos": 1034636482205300,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1769624,
+          "heap": {
+            "used_bytes": 3023304344,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 700,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 9,
+            "completed": 9,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 9
+          }
+        }
+      },
+      "log_suffix_sha256": "c34ef3885b2a666fa641563f3ee6f3dd23be33366c7866de38273f41c060f36d"
+    },
+    {
+      "events": [
+        {
+          "id": "952c457d-37fb-47d8-921f-d96aefd9568f",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:10:27.662966500+08:00",
+          "monotonic_nanos": 1034637488390000,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:10:27.658964200+08:00",
+          "sample_game_time": 1769644,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 9
+        },
+        {
+          "id": "952c457d-37fb-47d8-921f-d96aefd9568f",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:12:15.589043200+08:00",
+          "monotonic_nanos": 1034745414778900,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:10:27.658964200+08:00",
+          "sample_game_time": 1769644,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 9
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 10,
+          "timestamp": "2026-12-06T13:10:33.312020300+08:00",
+          "monotonic_nanos": 1034643137990000,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 10,
+          "completed": 9
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 10,
+          "timestamp": "2026-12-06T13:12:15.000866500+08:00",
+          "monotonic_nanos": 1034744826764700,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 10,
+          "completed": 10
+        }
+      ],
+      "steady": {
+        "epoch": 10,
+        "external_seconds": 60.04569539998192,
+        "native_seconds": 60.1938263,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:13:18.231501900+08:00",
+          "monotonic_nanos": 1034808056690500,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1770856,
+          "heap": {
+            "used_bytes": 2698976136,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 400,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 10,
+            "completed": 10,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 10
+          }
+        }
+      },
+      "log_suffix_sha256": "65bf99d60bc4fe29f0bbc4a4492e5e0d50377c10640e5439f2e13362bde3d8c0"
+    },
+    {
+      "events": [
+        {
+          "id": "1c8de47e-5262-42b8-ae0b-bd3f9aa365dd",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:13:19.239438+08:00",
+          "monotonic_nanos": 1034809064447900,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:13:19.235438600+08:00",
+          "sample_game_time": 1770876,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 10
+        },
+        {
+          "id": "1c8de47e-5262-42b8-ae0b-bd3f9aa365dd",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:15:08.381822600+08:00",
+          "monotonic_nanos": 1034918206787600,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:13:19.235438600+08:00",
+          "sample_game_time": 1770876,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 10
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 11,
+          "timestamp": "2026-12-06T13:13:24.768991700+08:00",
+          "monotonic_nanos": 1034814594442600,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 11,
+          "completed": 10
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 11,
+          "timestamp": "2026-12-06T13:15:07.828074200+08:00",
+          "monotonic_nanos": 1034917653415700,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 11,
+          "completed": 11
+        }
+      ],
+      "steady": {
+        "epoch": 11,
+        "external_seconds": 60.04296220000833,
+        "native_seconds": 60.1949044,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:16:11.131936300+08:00",
+          "monotonic_nanos": 1034980956682500,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1772090,
+          "heap": {
+            "used_bytes": 2603873952,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 700,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 11,
+            "completed": 11,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 11
+          }
+        }
+      },
+      "log_suffix_sha256": "15fb1b2be1076bdfb6578f2b0d7ab07e4b5cd056c53327153f7222e2a88953d4"
+    },
+    {
+      "events": [
+        {
+          "id": "9c030982-0fd3-4d96-8160-1e52bcdaeeb6",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:16:12.135179200+08:00",
+          "monotonic_nanos": 1034981960353400,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:16:12.132175200+08:00",
+          "sample_game_time": 1772110,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 11
+        },
+        {
+          "id": "9c030982-0fd3-4d96-8160-1e52bcdaeeb6",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:17:59.612062200+08:00",
+          "monotonic_nanos": 1035089436384900,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:16:12.132175200+08:00",
+          "sample_game_time": 1772110,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 11
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 12,
+          "timestamp": "2026-12-06T13:16:17.624687600+08:00",
+          "monotonic_nanos": 1034987449439700,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 12,
+          "completed": 11
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 12,
+          "timestamp": "2026-12-06T13:17:59.070891900+08:00",
+          "monotonic_nanos": 1035088895232800,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 12,
+          "completed": 12
+        }
+      ],
+      "steady": {
+        "epoch": 12,
+        "external_seconds": 60.04410290007945,
+        "native_seconds": 60.3082718,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:19:02.483056100+08:00",
+          "monotonic_nanos": 1035152307349600,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1773327,
+          "heap": {
+            "used_bytes": 2396179992,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 800,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 12,
+            "completed": 12,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 12
+          }
+        }
+      },
+      "log_suffix_sha256": "cab24e41c9ff032e4afbf149b6a44e637523e80bd428375e8adfbea1ac4e9301"
+    },
+    {
+      "events": [
+        {
+          "id": "f6afaa10-a85f-4bf1-8394-77026e19d1be",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:19:03.487697500+08:00",
+          "monotonic_nanos": 1035153311525300,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:19:03.483695200+08:00",
+          "sample_game_time": 1773347,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 12
+        },
+        {
+          "id": "f6afaa10-a85f-4bf1-8394-77026e19d1be",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:20:50.504883400+08:00",
+          "monotonic_nanos": 1035260328723500,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:19:03.483695200+08:00",
+          "sample_game_time": 1773347,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 12
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 13,
+          "timestamp": "2026-12-06T13:19:08.653468+08:00",
+          "monotonic_nanos": 1035158477895100,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 13,
+          "completed": 12
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 13,
+          "timestamp": "2026-12-06T13:20:49.911451900+08:00",
+          "monotonic_nanos": 1035259735273200,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 13,
+          "completed": 13
+        }
+      ],
+      "steady": {
+        "epoch": 13,
+        "external_seconds": 60.046721899998374,
+        "native_seconds": 60.2852795,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:21:53.246038700+08:00",
+          "monotonic_nanos": 1035323070093300,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1774558,
+          "heap": {
+            "used_bytes": 2776888992,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 400,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 13,
+            "completed": 13,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 13
+          }
+        }
+      },
+      "log_suffix_sha256": "1bce9c6dd82de0488e0485e627903f52c042a16cefa7c2c5b6f0821301bdc027"
+    },
+    {
+      "events": [
+        {
+          "id": "fa784299-2e0b-4ead-82a2-20b671275606",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:21:54.252054400+08:00",
+          "monotonic_nanos": 1035324076164400,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:21:54.249056100+08:00",
+          "sample_game_time": 1774578,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 13
+        },
+        {
+          "id": "fa784299-2e0b-4ead-82a2-20b671275606",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:23:41.393346400+08:00",
+          "monotonic_nanos": 1035431216356900,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:21:54.249056100+08:00",
+          "sample_game_time": 1774578,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 13
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 14,
+          "timestamp": "2026-12-06T13:21:59.566747600+08:00",
+          "monotonic_nanos": 1035329390574600,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 14,
+          "completed": 13
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 14,
+          "timestamp": "2026-12-06T13:23:40.779431400+08:00",
+          "monotonic_nanos": 1035430603167600,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 14,
+          "completed": 14
+        }
+      ],
+      "steady": {
+        "epoch": 14,
+        "external_seconds": 60.04309289995581,
+        "native_seconds": 60.2829622,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:24:44.130331600+08:00",
+          "monotonic_nanos": 1035493953022500,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1775792,
+          "heap": {
+            "used_bytes": 2954098336,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 800,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 14,
+            "completed": 14,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 14
+          }
+        }
+      },
+      "log_suffix_sha256": "6a81f404ac1e069c47dd5510e6158a01673aa0b5b84569b0e8c82fc326cf720c"
+    },
+    {
+      "events": [
+        {
+          "id": "8a05b4b9-854a-40aa-b3b5-1dfe51b5bf5e",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:24:45.135237800+08:00",
+          "monotonic_nanos": 1035494958723500,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:24:45.132237300+08:00",
+          "sample_game_time": 1775812,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 14
+        },
+        {
+          "id": "8a05b4b9-854a-40aa-b3b5-1dfe51b5bf5e",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:26:32.520016400+08:00",
+          "monotonic_nanos": 1035602343137100,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:24:45.132237300+08:00",
+          "sample_game_time": 1775812,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 14
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 15,
+          "timestamp": "2026-12-06T13:24:50.545707200+08:00",
+          "monotonic_nanos": 1035500368478100,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 15,
+          "completed": 14
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 15,
+          "timestamp": "2026-12-06T13:26:31.920712+08:00",
+          "monotonic_nanos": 1035601743808500,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 15,
+          "completed": 15
+        }
+      ],
+      "steady": {
+        "epoch": 15,
+        "external_seconds": 60.04597959993407,
+        "native_seconds": 60.2035872,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:27:35.175229500+08:00",
+          "monotonic_nanos": 1035664998141400,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1777024,
+          "heap": {
+            "used_bytes": 2860794984,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 1000,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 15,
+            "completed": 15,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 15
+          }
+        }
+      },
+      "log_suffix_sha256": "06fb7b555768e05a5329b624c48226b043ab201d17492b7437f2c4e39d1cc0bc"
+    },
+    {
+      "events": [
+        {
+          "id": "ab02b2b5-6f03-4070-a331-04cfdc252e75",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:27:36.181548700+08:00",
+          "monotonic_nanos": 1035666003829900,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:27:36.177547600+08:00",
+          "sample_game_time": 1777045,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 15
+        },
+        {
+          "id": "ab02b2b5-6f03-4070-a331-04cfdc252e75",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:29:23.245499800+08:00",
+          "monotonic_nanos": 1035773067609000,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:27:36.177547600+08:00",
+          "sample_game_time": 1777045,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 15
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 16,
+          "timestamp": "2026-12-06T13:27:41.363777300+08:00",
+          "monotonic_nanos": 1035671186446300,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 16,
+          "completed": 15
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 16,
+          "timestamp": "2026-12-06T13:29:22.619996100+08:00",
+          "monotonic_nanos": 1035772442712700,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 16,
+          "completed": 16
+        }
+      ],
+      "steady": {
+        "epoch": 16,
+        "external_seconds": 60.042885300004855,
+        "native_seconds": 60.2952033,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:30:25.993490100+08:00",
+          "monotonic_nanos": 1035835815585400,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1778258,
+          "heap": {
+            "used_bytes": 2620671160,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 600,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 16,
+            "completed": 16,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 16
+          }
+        }
+      },
+      "log_suffix_sha256": "79982a77b1c9b3c6c02e3a849e775c9df3b6c4ef4391dbc17ea0649518823f5e"
+    },
+    {
+      "events": [
+        {
+          "id": "a3a5a6d5-4404-4cd3-90c4-d98a26ac0baa",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:30:26.997272200+08:00",
+          "monotonic_nanos": 1035836819052700,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:30:26.994003700+08:00",
+          "sample_game_time": 1778278,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 16
+        },
+        {
+          "id": "a3a5a6d5-4404-4cd3-90c4-d98a26ac0baa",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:32:14.076544300+08:00",
+          "monotonic_nanos": 1035943898486500,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:30:26.994003700+08:00",
+          "sample_game_time": 1778278,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 16
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 17,
+          "timestamp": "2026-12-06T13:30:32.891486300+08:00",
+          "monotonic_nanos": 1035842714041400,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 17,
+          "completed": 16
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 17,
+          "timestamp": "2026-12-06T13:32:13.495144700+08:00",
+          "monotonic_nanos": 1035943317293500,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 17,
+          "completed": 17
+        }
+      ],
+      "steady": {
+        "epoch": 17,
+        "external_seconds": 60.04270510002971,
+        "native_seconds": 60.0941349,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:33:16.722972+08:00",
+          "monotonic_nanos": 1036006545047000,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1779490,
+          "heap": {
+            "used_bytes": 2492744888,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 600,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 17,
+            "completed": 17,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 17
+          }
+        }
+      },
+      "log_suffix_sha256": "b1b02e7db523c445ec4384753a5053cbb4347531cd9cbd3c23c16fdac9751d11"
+    },
+    {
+      "events": [
+        {
+          "id": "46052f6c-aac8-4bee-a321-799bfb989b7a",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:33:17.727721+08:00",
+          "monotonic_nanos": 1036007549040100,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:33:17.724703800+08:00",
+          "sample_game_time": 1779510,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 17
+        },
+        {
+          "id": "46052f6c-aac8-4bee-a321-799bfb989b7a",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:35:05.934577400+08:00",
+          "monotonic_nanos": 1036115756265900,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:33:17.724703800+08:00",
+          "sample_game_time": 1779510,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 17
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 18,
+          "timestamp": "2026-12-06T13:33:22.912728500+08:00",
+          "monotonic_nanos": 1036012734511200,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 18,
+          "completed": 17
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 18,
+          "timestamp": "2026-12-06T13:35:05.330560200+08:00",
+          "monotonic_nanos": 1036115152146900,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 18,
+          "completed": 18
+        }
+      ],
+      "steady": {
+        "epoch": 18,
+        "external_seconds": 60.047016299911775,
+        "native_seconds": 60.2007784,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:36:08.592897100+08:00",
+          "monotonic_nanos": 1036178413527600,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1780722,
+          "heap": {
+            "used_bytes": 2829337784,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 900,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 18,
+            "completed": 18,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 18
+          }
+        }
+      },
+      "log_suffix_sha256": "f935f0a1d1157060bf558418c2c6c52bc64dece5d6d79272d67ff01c69a6d2b5"
+    },
+    {
+      "events": [
+        {
+          "id": "ba32969d-e708-496d-845e-c84c47487cc1",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:36:09.598961+08:00",
+          "monotonic_nanos": 1036179419776000,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:36:09.594959600+08:00",
+          "sample_game_time": 1780743,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 18
+        },
+        {
+          "id": "ba32969d-e708-496d-845e-c84c47487cc1",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:37:56.459231600+08:00",
+          "monotonic_nanos": 1036286279572900,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:36:09.594959600+08:00",
+          "sample_game_time": 1780743,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 18
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 19,
+          "timestamp": "2026-12-06T13:36:14.750882100+08:00",
+          "monotonic_nanos": 1036184571865900,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 19,
+          "completed": 18
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 19,
+          "timestamp": "2026-12-06T13:37:55.834848600+08:00",
+          "monotonic_nanos": 1036285655591400,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 19,
+          "completed": 19
+        }
+      ],
+      "steady": {
+        "epoch": 19,
+        "external_seconds": 60.052586299949326,
+        "native_seconds": 60.299445,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:38:59.213077900+08:00",
+          "monotonic_nanos": 1036349033771000,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1781956,
+          "heap": {
+            "used_bytes": 2756986032,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 1000,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 19,
+            "completed": 19,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 19
+          }
+        }
+      },
+      "log_suffix_sha256": "41dee58715722644b240256cdedcc2166c7c2495de97f4fd360b7b53d980638b"
+    },
+    {
+      "events": [
+        {
+          "id": "8a56eecb-fe78-4b47-830b-b5ae37b2a745",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:39:00.217785800+08:00",
+          "monotonic_nanos": 1036350038674600,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:39:00.215785600+08:00",
+          "sample_game_time": 1781977,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 19
+        },
+        {
+          "id": "8a56eecb-fe78-4b47-830b-b5ae37b2a745",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:40:47.117718500+08:00",
+          "monotonic_nanos": 1036456937757600,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:39:00.215785600+08:00",
+          "sample_game_time": 1781977,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 19
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 20,
+          "timestamp": "2026-12-06T13:39:05.483451100+08:00",
+          "monotonic_nanos": 1036355303577100,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 20,
+          "completed": 19
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 20,
+          "timestamp": "2026-12-06T13:40:46.551696700+08:00",
+          "monotonic_nanos": 1036456371535800,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 20,
+          "completed": 20
+        }
+      ],
+      "steady": {
+        "epoch": 20,
+        "external_seconds": 60.04533180000726,
+        "native_seconds": 60.4008498,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:41:49.978333+08:00",
+          "monotonic_nanos": 1036519798265500,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1783192,
+          "heap": {
+            "used_bytes": 2752791736,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 500,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 20,
+            "completed": 20,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 20
+          }
+        }
+      },
+      "log_suffix_sha256": "20eba9f8014d6d28bddeb5b5753f07cecd2d51c57579616ffb4235d7b03ab431"
+    },
+    {
+      "events": [
+        {
+          "id": "a25410c5-049c-4e59-bf32-321ba459e350",
+          "action": "reload",
+          "status": "requested",
+          "timestamp": "2026-12-06T13:41:50.981939800+08:00",
+          "monotonic_nanos": 1036520802202400,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:41:50.978932500+08:00",
+          "sample_game_time": 1783212,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 20
+        },
+        {
+          "id": "a25410c5-049c-4e59-bf32-321ba459e350",
+          "action": "reload",
+          "status": "completed",
+          "timestamp": "2026-12-06T13:43:41.100910100+08:00",
+          "monotonic_nanos": 1036630920976500,
+          "pid": 71040,
+          "sample_timestamp": "2026-12-06T13:41:50.978932500+08:00",
+          "sample_game_time": 1783212,
+          "sample_registered_count": 1091,
+          "sample_native_epoch": 20
+        }
+      ],
+      "native_pair": [
+        {
+          "schema_version": 1,
+          "phase": "start",
+          "sequence": 21,
+          "timestamp": "2026-12-06T13:41:56.156471800+08:00",
+          "monotonic_nanos": 1036525976164200,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 1,
+          "started": 21,
+          "completed": 20
+        },
+        {
+          "schema_version": 1,
+          "phase": "return",
+          "sequence": 21,
+          "timestamp": "2026-12-06T13:43:40.525575600+08:00",
+          "monotonic_nanos": 1036630345654300,
+          "pid": 71040,
+          "thread": "Render thread",
+          "thread_id": 1,
+          "render_thread": true,
+          "nesting": 1,
+          "in_flight": 0,
+          "started": 21,
+          "completed": 21
+        }
+      ],
+      "steady": {
+        "epoch": 21,
+        "external_seconds": 60.04660869995132,
+        "native_seconds": 60.1975114,
+        "fresh_samples": 25,
+        "last": {
+          "schema_version": 2,
+          "timestamp": "2026-12-06T13:44:43.752188600+08:00",
+          "monotonic_nanos": 1036693572110300,
+          "pid": 71040,
+          "paused": false,
+          "in_world": true,
+          "screen": null,
+          "game_time": 1784424,
+          "heap": {
+            "used_bytes": 2906755912,
+            "committed_bytes": 3221225472,
+            "max_bytes": 3221225472
+          },
+          "shared_blockbench": {
+            "requests": 3375,
+            "path_hits": 2724,
+            "unique_parses": 651,
+            "failures": 0,
+            "pending": 0,
+            "outstanding": 0,
+            "queued": 0,
+            "paths": 0,
+            "content_keys": 0
+          },
+          "active_read_permits": 0,
+          "text_workspace": {
+            "budget_bytes": 805306368,
+            "used_bytes": 0,
+            "peak_bytes": 402653184,
+            "waiting": 0
+          },
+          "native_settled": true,
+          "native_settled_probe_nanos": 500,
+          "native_pending": 0,
+          "registered_count": 1091,
+          "resource_epochs": {
+            "started": 21,
+            "completed": 21,
+            "in_flight": 0,
+            "max_nesting": 1,
+            "last_completed_sequence": 21
+          }
+        }
+      },
+      "log_suffix_sha256": "d6a2e94e9cd3f102268627cdfbd3a6d2aead1915967c8a157d1ed09ef5358afa"
+    }
+  ],
+  "baseline": {
+    "epoch": 1,
+    "external_seconds": 60.491741099976934,
+    "native_seconds": 62.6300424,
+    "fresh_samples": 25,
+    "last": {
+      "schema_version": 2,
+      "timestamp": "2026-12-06T12:45:25.385921600+08:00",
+      "monotonic_nanos": 1033135216445200,
+      "pid": 71040,
+      "paused": false,
+      "in_world": true,
+      "screen": null,
+      "game_time": 1759597,
+      "heap": {
+        "used_bytes": 2245545992,
+        "committed_bytes": 3221225472,
+        "max_bytes": 3221225472
+      },
+      "shared_blockbench": {
+        "requests": 3375,
+        "path_hits": 2724,
+        "unique_parses": 651,
+        "failures": 0,
+        "pending": 0,
+        "outstanding": 0,
+        "queued": 0,
+        "paths": 0,
+        "content_keys": 0
+      },
+      "active_read_permits": 0,
+      "text_workspace": {
+        "budget_bytes": 805306368,
+        "used_bytes": 0,
+        "peak_bytes": 402653184,
+        "waiting": 0
+      },
+      "native_settled": true,
+      "native_settled_probe_nanos": 17900,
+      "native_pending": 0,
+      "registered_count": 1091,
+      "resource_epochs": {
+        "started": 1,
+        "completed": 1,
+        "in_flight": 0,
+        "max_nesting": 1,
+        "last_completed_sequence": 1
+      }
+    }
+  },
+  "screenshot": [
+    {
+      "id": "79d22e75-8f29-46c7-a0f3-6b8a76a49280",
+      "action": "screenshot",
+      "status": "requested",
+      "timestamp": "2026-12-06T12:45:26.400321500+08:00",
+      "monotonic_nanos": 1033136230970100,
+      "pid": 71040,
+      "sample_timestamp": "2026-12-06T12:45:26.391304+08:00",
+      "sample_game_time": 1759617,
+      "sample_registered_count": 1091,
+      "sample_native_epoch": 1
+    },
+    {
+      "id": "79d22e75-8f29-46c7-a0f3-6b8a76a49280",
+      "action": "screenshot",
+      "status": "completed",
+      "timestamp": "2026-12-06T12:45:26.781627500+08:00",
+      "monotonic_nanos": 1033136611893400,
+      "pid": 71040,
+      "sample_timestamp": "2026-12-06T12:45:26.391304+08:00",
+      "sample_game_time": 1759617,
+      "sample_registered_count": 1091,
+      "sample_native_epoch": 1,
+      "detail": "full-pack-world.png"
+    }
+  ],
+  "shutdown": [
+    {
+      "id": "dc64e5aa-88f5-413e-a431-4d3c525f8566",
+      "action": "shutdown",
+      "status": "requested",
+      "timestamp": "2026-12-06T13:44:44.756468700+08:00",
+      "monotonic_nanos": 1036694575650700,
+      "pid": 71040,
+      "sample_timestamp": "2026-12-06T13:44:44.753470100+08:00",
+      "sample_game_time": 1784444,
+      "sample_registered_count": 1091,
+      "sample_native_epoch": 21
+    },
+    {
+      "id": "dc64e5aa-88f5-413e-a431-4d3c525f8566",
+      "action": "shutdown",
+      "status": "completed",
+      "timestamp": "2026-12-06T13:44:44.756468700+08:00",
+      "monotonic_nanos": 1036694576036000,
+      "pid": 71040,
+      "sample_timestamp": "2026-12-06T13:44:44.753470100+08:00",
+      "sample_game_time": 1784444,
+      "sample_registered_count": 1091,
+      "sample_native_epoch": 21
+    }
+  ],
+  "native_log_sha256": "c88d3c5cd1fe37a80e97003b61f0b50c691624ad5e43cc82c67224e657d02816",
+  "native_diagnostics": {
+    "blocking": [],
+    "other_mtr_error_lines_requiring_review": []
+  },
+  "passed": true,
+  "screenshot_sha256": "01a2965fb74c130e57ecb5bd919d4055669d4d9bfd59d87329ca7b4c96d2c140",
+  "packs": [
+    {
+      "filename": "[MTR4.1][MTR] Taiwan Train V000 EMU3000 20251107.zip",
+      "sha256": "59252e44bc3f8337a041cc83c3e2eb4ebdaa6d97b7d756dbd578f2d5f6273ea2"
+    },
+    {
+      "filename": "[MTR4.1][材质模型包]悠日计画 交通运输类模型 8.2505.1.zip",
+      "sha256": "024484cabde00b7a020fd7213c685d7a796efa85ee4abf00921cfca4aa4d8fd9"
+    },
+    {
+      "filename": "[MTR4.1]ChenDianMetroWayV0.5.1R.zip",
+      "sha256": "53b22f198d35009af71dfc2f2da32a7b06852ef10fd125c8102e3283a0630a66"
+    },
+    {
+      "filename": "[MTR4.1]HSM-2000 v1.2.1 (Adapted for MTR 4.0.x)-20260722-210944.zip",
+      "sha256": "e1ff1857a8b4f9fbf049e009ccb5fa79aff7d73212aadec54d6727810979adcb"
+    },
+    {
+      "filename": "[MTR4.1]rpsync-mtr4.0.0-hxd3d-yw25t.zip",
+      "sha256": "fe15135afd9a53f6f72a910b09d7caf64eab3195a2bb71a3662d5c90318167a5"
+    },
+    {
+      "filename": "[MTR4.1]rpsync-shanghaimetroaddon_v3.4.0_creating_trimmed_v2.zip",
+      "sha256": "f4e722fdf459b954ba5c747146ab20b281085543b027d755784b460645126032"
+    },
+    {
+      "filename": "[MTR4.1]ShirahaneVehicle v2.4.3 release_hotfix1.zip",
+      "sha256": "4e5faea0c9bbb2f12da0aa183c99ec5618caf0d133b8db436205e93409653924"
+    },
+    {
+      "filename": "[MTR4.1]STCP Bus Pack.zip",
+      "sha256": "01793de2077d4a4cd4a0795c91c51bdcfdff3806c405c617ad81ade229d56e26"
+    },
+    {
+      "filename": "[MTR4.1]Zhongtong Base Pack - 1.1.0.zip",
+      "sha256": "395defdda548bc058d1bf3aefd6f0bf39d4cf57640deda64577b2970689f436b"
+    },
+    {
+      "filename": "[MTR4.1]§9§l现代城市系列追加包§7-v2.0.zip",
+      "sha256": "51ae8f3e3cccec5f41dae49c3a85f5c263568a0b8f43217f3bcd150f7849efe3"
+    },
+    {
+      "filename": "[MTR4.1]悠日交通资源包part3-260708.zip",
+      "sha256": "fab04085d6c7553319f391d36eeecf185e6cdc981d88c0d7ac1ca15a78b244d8"
+    },
+    {
+      "filename": "[MTR4.1]悠日计画 故事模式用材质 8.2504.zip",
+      "sha256": "6772b10629ffffca783ab7ce8bc512d960fc579d1d4510a817114a8ab665476f"
+    },
+    {
+      "filename": "[MTR4.1]悠日计画交通资源包part2 release v2.1-hotfix2.zip",
+      "sha256": "bb099ebb73630c3a0e1835e142669bbd3524b4933f70e998dccf15e8ca62f3a3"
+    },
+    {
+      "filename": "[MTR4.1]新艾利都地铁_疾锋龙号(性能优化版).zip",
+      "sha256": "32abec5da78751bf0ea22d295df4dc815366554227f075dab21ba2752917e3d3"
+    },
+    {
+      "filename": "[MTR4.1]新铁路铁轨基本轨包BY默淼yams.zip",
+      "sha256": "f3993fd8b78e7ca0f85b6ba0a148718b582cbf2cdc6fa7985d2e224b534adc42"
+    },
+    {
+      "filename": "[MTR4.1]新艾利都地铁 ERIDU-10000一期改造型.zip",
+      "sha256": "61b763b59bf98be3f860f0297dc46c00a4df972469321a310a21bcb5c3c120b4"
+    }
+  ],
+  "world_file_inventory_sha256": "27a6d165918e653b9cd30ab73df17e5313e6498e76a1a52559a59c707c357bb1",
+  "observer_mode": "Minecraft.reloadResourcePacks in isolated acceptance probe",
+  "native_declared_vehicles": 1092,
+  "native_distinct_vehicle_ids": 1091,
+  "keyboard_input_receipt": false,
+  "heap_mib": 3072,
+  "completed_reload_count": 20,
+  "process_exit": {
+    "timestamp": "2026-12-06T13:44:49.263062+08:00",
+    "pid": 71040,
+    "exited": true,
+    "exit_code": 0,
+    "wait_limit_seconds": 45,
+    "launch_sha256": "e216834dafd86f9ae2b33937217570ef789b6db0ef1587010b10ac9d55f6c72e"
+  },
+  "process_exit_timestamp_semantics": "parent sampled the clock immediately before waiting"
+}

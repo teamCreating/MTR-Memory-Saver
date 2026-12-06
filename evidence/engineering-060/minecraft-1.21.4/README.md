@@ -43,3 +43,19 @@ The integrated server on each successful run reported the same 340 rejected
 official MTR JARs. All four clients reported the default empty rail model
 diagnostic and five MTR missing sound-file warnings. These diagnostics
 remain in scope for the gameplay and audio checks.
+
+## Fabric engine reload endurance
+
+The Fabric 0.20.1 client completed 20 consecutive Minecraft resource reloads
+at a 3 GiB heap limit. Independent replay verified all 21 captures from
+startup through epoch 21, including the exact 16 active packs and load order.
+Every capture recorded 1,092 vehicle declarations, 1,091 distinct IDs, and a
+settled observation window. The shortest window was 60.043 seconds externally
+and 60.094 seconds on the JVM clock. The client saved the fixture and exited
+with code 0. The JDK read the full 11-chunk, 135,256,531-byte JFR.
+
+The separate acceptance probe called `Minecraft.reloadResourcePacks()`.
+These are ResourceManager reload results. A physical keyboard trigger has
+its own acceptance evidence. [Controller results](fabric-reloads/engine-reloads.json)
+[Independent replay](fabric-reloads/engine-reloads-validation.json)
+[Observations](fabric-reloads/engine-reload-samples.jsonl.gz)
