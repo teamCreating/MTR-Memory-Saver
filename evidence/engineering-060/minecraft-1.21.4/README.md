@@ -1,0 +1,34 @@
+# Minecraft 1.21.4 full-pack validation
+
+## 3 GiB startup comparison
+
+Four fresh clients ran Java 21.0.11+10 with a 512 MiB initial heap and a
+3,072 MiB maximum heap. Each pair used the same official MTR 4.1.0-beta.2
+binary, original 205-file world, 16 archive hashes and pack order, vanilla
+asset index, client options, and JVM settings. Fabric also used Fabric API
+0.119.4+1.21.4. The Memory Saver arms used the exact published 0.4.10 JARs.
+JFR and GC logging were enabled in all arms. No acceptance probe was installed.
+
+The 16 packs still declare format 34. The isolated client explicitly accepted
+these packs and each ResourceManager log confirmed the order. The archives kept
+their original bytes. The entire official 1.21.4 asset index was verified.
+[Compared inputs and raw receipt hashes](startup-ab.json)
+
+| Loader | Official MTR at 3 GiB | Official MTR + Memory Saver at 3 GiB |
+| --- | --- | --- |
+| Fabric 0.20.1 | Java heap exhausted after 127.2 s, before registration and world entry | 1,092 declarations, world entered in 306.4 s, observed for 60.6 s, save and exit 0 |
+| NeoForge 21.4.161 | Java heap exhausted after 179.2 s, before registration and world entry | 1,092 declarations, world entered in 229.9 s, observed for 60.6 s, save and exit 0 |
+
+The observed Java heap use at the end of each in-world window was 2.40 GiB
+on Fabric and 2.57 GiB on NeoForge. Both controls exhausted their heaps
+before reaching the equivalent measurement point, so this trial cannot
+quantify steady-state memory saved. Windows working set and private bytes
+are recorded separately from the Java heap. Both successful runs produced
+readable JFR files. The stock JVMs stopped at a heap allocation failure
+before emitting JFR data and retained complete GC logs through those failures.
+
+The integrated server on each successful run reported the same 340 rejected
+`mtr:recipe/` entries. The rejected recipe paths exist in the respective
+official MTR JARs. All four clients reported the default empty rail model
+diagnostic and five MTR missing sound-file warnings. These diagnostics
+remain in scope for the gameplay and audio checks.

@@ -1,0 +1,299 @@
+{
+  "minecraft": "1.21.4",
+  "mtr": "4.1.0-beta.2",
+  "memory_saver": "0.4.10",
+  "initial_heap_mib": 512,
+  "max_heap_mib": 3072,
+  "measurements": "one fresh, no-probe client JVM per arm, Java 21, JFR and GC logging on both arms",
+  "loaders": {
+    "fabric": {
+      "profile": "fabric-loader-0.20.1-1.21.4",
+      "profile_sha256": "14056c7eb26555b5186533e80fc20570fc341ebc4256ec82076fb961f3833129",
+      "options_sha256": "d1b14e31f94a9cceb3ffbd6a942680aa0d32be1508369393a2e062a17cd5e981",
+      "arm_controls_match": true,
+      "stock": {
+        "startup_pass": false,
+        "harness_stopped": false,
+        "pid": 71996,
+        "exit_code": 3221226505,
+        "ordered_packs_active": true,
+        "native_registered": false,
+        "in_world": false,
+        "peak_working_set_bytes": 4152467456,
+        "peak_sampled_private_bytes": 4360101888,
+        "elapsed_seconds": 127.19979069998953,
+        "heap_oom": true,
+        "sound_engine_started": true,
+        "normal_shutdown": false,
+        "started_at": "2026-12-06T12:18:39.960581+08:00",
+        "mods": [
+          {
+            "filename": "fabric-api-0.119.4+1.21.4.jar",
+            "sha256": "d183bacb845167f09264c2f90322b7ecffe8826debda6f60e597889264bef4af",
+            "role": "dependency"
+          },
+          {
+            "filename": "MTR-fabric-4.1.0-beta.2+1.21.4.jar",
+            "sha256": "1a14f4a00b5e7e2c82616b253e99a6fd8abd2f26df6461b7f1ed60028d3e8f05",
+            "role": "mtr"
+          }
+        ],
+        "full_gc_pauses": 54,
+        "full_gc_seconds": 47.147022,
+        "mtr_recipe_parse_errors": 0,
+        "mtr_rejected_recipe_ids_sha256": null,
+        "mtr_default_rail_fallback_diagnostics": 1,
+        "mtr_missing_sound_file_warnings": 5,
+        "jfr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "readable": false
+        },
+        "evidence_sha256": {
+          "memory-test-plan.json": "bd36229368c621f88cab9a41127dcf6e55d5cd10bc94006326b3fe3dbd2bb989",
+          "memory-test-result.json": "b5630404adb0ab7a7bdfa4601e4ceabca887b84d47595b86dd0c1e6d0dbe84f8",
+          "acceptance-gc.log": "333616bc5b680a566fb1b40fe20bbbb2950e90c0d223f4db52c824f75b89952e",
+          "process-samples.jsonl": "bfc28fdcf439342b3c20e9c139a31a8574e600b1ecfa1c882e92a01f18ca045f",
+          "latest.log": "68afde9f7025b45bba900708c49fd1789017bbae7b3f3c481c7a8048aa49c22c"
+        }
+      },
+      "saver": {
+        "startup_pass": true,
+        "harness_stopped": false,
+        "pid": 68388,
+        "world_ready_seconds": 306.38673470006324,
+        "settled_duration_seconds": 60.59518919989932,
+        "settled_private_median_bytes": 4849229824,
+        "settled_working_set_median_bytes": 4668293120,
+        "exit_code": 0,
+        "ordered_packs_active": true,
+        "native_registered": true,
+        "in_world": true,
+        "peak_working_set_bytes": 5188845568,
+        "peak_sampled_private_bytes": 4865400832,
+        "elapsed_seconds": 391.9654857000569,
+        "heap_oom": false,
+        "sound_engine_started": true,
+        "normal_shutdown": true,
+        "settled_heap_snapshot_kib": {
+          "committed": 3145728,
+          "used": 2517438
+        },
+        "native_declared_vehicles": 1092,
+        "started_at": "2026-12-06T12:24:06.101211+08:00",
+        "mods": [
+          {
+            "filename": "fabric-api-0.119.4+1.21.4.jar",
+            "sha256": "d183bacb845167f09264c2f90322b7ecffe8826debda6f60e597889264bef4af",
+            "role": "dependency"
+          },
+          {
+            "filename": "MTR-fabric-4.1.0-beta.2+1.21.4.jar",
+            "sha256": "1a14f4a00b5e7e2c82616b253e99a6fd8abd2f26df6461b7f1ed60028d3e8f05",
+            "role": "mtr"
+          },
+          {
+            "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.4-fabric0.20.1.jar",
+            "sha256": "ce91c11f642d705dff132a088c0f798f17f52011b3afadec37663ab01317c5f7",
+            "role": "companion"
+          }
+        ],
+        "full_gc_pauses": 0,
+        "full_gc_seconds": 0.0,
+        "mtr_recipe_parse_errors": 340,
+        "mtr_rejected_recipe_ids_sha256": "986e0957ced7ea5279147b78a28421348d6e7f2bc29ea2fa0727b0ac6642cd55",
+        "mtr_default_rail_fallback_diagnostics": 1,
+        "mtr_missing_sound_file_warnings": 5,
+        "jfr": {
+          "bytes": 13837886,
+          "sha256": "bebd9d2566deab0bcfc75207cba2f8a0a2bcce7b8c697099a1eadc79a3063447",
+          "readable": true,
+          "chunks": 2,
+          "duration_seconds": 384
+        },
+        "evidence_sha256": {
+          "memory-test-plan.json": "2713ac6290257e6c76e6931c31b175327f4f7c53e57d3134eec4401af7020f67",
+          "memory-test-result.json": "90a422471ef3fe174754d41d04b405eb36226191df2c6c4ac7a5107f0d87586f",
+          "acceptance-gc.log": "dc09452999502928ffb7a2237ad1bf21ec876e1e665e59f2cf14033e669da665",
+          "process-samples.jsonl": "8fc77639fa6910b02282b16f017edfb95e744e11808305103737828e279899c5",
+          "latest.log": "a10524ff141ea937140e0c9f3c27187469d2ec79331b24e8afcb0dd83b9ffd55"
+        }
+      }
+    },
+    "neoforge": {
+      "profile": "neoforge-21.4.161",
+      "profile_sha256": "2a273d6a56301f76650e19c9795f7a1bc5a602f368f0b9688d9f75d13fe91fb5",
+      "options_sha256": "d1b14e31f94a9cceb3ffbd6a942680aa0d32be1508369393a2e062a17cd5e981",
+      "arm_controls_match": true,
+      "stock": {
+        "startup_pass": false,
+        "harness_stopped": false,
+        "pid": 36804,
+        "exit_code": 3221226505,
+        "ordered_packs_active": true,
+        "native_registered": false,
+        "in_world": false,
+        "peak_working_set_bytes": 4249411584,
+        "peak_sampled_private_bytes": 4463927296,
+        "elapsed_seconds": 179.19582349993289,
+        "heap_oom": true,
+        "sound_engine_started": true,
+        "normal_shutdown": false,
+        "started_at": "2026-12-06T12:30:55.340587+08:00",
+        "mods": [
+          {
+            "filename": "MTR-neoforge-4.1.0-beta.2+1.21.4.jar",
+            "sha256": "8f36b90ea8ed31056caea9f23bd146b4fe83f080ad3021bc223c4da07ad1af7e",
+            "role": "mtr"
+          }
+        ],
+        "full_gc_pauses": 65,
+        "full_gc_seconds": 84.056222,
+        "mtr_recipe_parse_errors": 0,
+        "mtr_rejected_recipe_ids_sha256": null,
+        "mtr_default_rail_fallback_diagnostics": 1,
+        "mtr_missing_sound_file_warnings": 5,
+        "jfr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "readable": false
+        },
+        "evidence_sha256": {
+          "memory-test-plan.json": "0155f14c15dc65dd9a908319655b6da73b9bcf40641e28c18c3e76a49f103781",
+          "memory-test-result.json": "3b6803aba95b1bbe5957e4c9251d48e55f9bb4d36bb12673a4e737093b812588",
+          "acceptance-gc.log": "11e35149bb47b795d7aa0c7e3a21482c044b2f4e6f8253a887c654247ea2f7fd",
+          "process-samples.jsonl": "382256b46c76d96c364dd5240085e2b1c4bb328bd02b07e402dac6f559b4c927",
+          "latest.log": "ecaf4ff89bf40caf557c71dd71e7b5ca831ac5c1e1e3e7fa244c454ef6f3405d"
+        }
+      },
+      "saver": {
+        "startup_pass": true,
+        "harness_stopped": false,
+        "pid": 50080,
+        "world_ready_seconds": 229.88568820001092,
+        "settled_duration_seconds": 60.579344999976456,
+        "settled_private_median_bytes": 4912447488.0,
+        "settled_working_set_median_bytes": 4720168960.0,
+        "exit_code": 0,
+        "ordered_packs_active": true,
+        "native_registered": true,
+        "in_world": true,
+        "peak_working_set_bytes": 5254074368,
+        "peak_sampled_private_bytes": 5180620800,
+        "elapsed_seconds": 311.36531340004876,
+        "heap_oom": false,
+        "sound_engine_started": true,
+        "normal_shutdown": true,
+        "settled_heap_snapshot_kib": {
+          "committed": 3145728,
+          "used": 2697384
+        },
+        "native_declared_vehicles": 1092,
+        "started_at": "2026-12-06T12:34:18.072794+08:00",
+        "mods": [
+          {
+            "filename": "mtr-memory-saver-0.4.10-mtr4.1.0-beta.2-mc1.21.4-neoforge21.4.161.jar",
+            "sha256": "75d9b56056e636f22f7e6cfe0bda9f7c18a50b60bd8f232acf51e2039c62afb2",
+            "role": "companion"
+          },
+          {
+            "filename": "MTR-neoforge-4.1.0-beta.2+1.21.4.jar",
+            "sha256": "8f36b90ea8ed31056caea9f23bd146b4fe83f080ad3021bc223c4da07ad1af7e",
+            "role": "mtr"
+          }
+        ],
+        "full_gc_pauses": 0,
+        "full_gc_seconds": 0.0,
+        "mtr_recipe_parse_errors": 340,
+        "mtr_rejected_recipe_ids_sha256": "986e0957ced7ea5279147b78a28421348d6e7f2bc29ea2fa0727b0ac6642cd55",
+        "mtr_default_rail_fallback_diagnostics": 1,
+        "mtr_missing_sound_file_warnings": 5,
+        "jfr": {
+          "bytes": 15916159,
+          "sha256": "18579261133530e1d94c1845af115cd10bef0f4b687952555ee028ac8ba9d2e0",
+          "readable": true,
+          "chunks": 2,
+          "duration_seconds": 305
+        },
+        "evidence_sha256": {
+          "memory-test-plan.json": "a60e962b8fcdc2d4a9f886698624d31ef5f955909e2c75e30d9830bd4d496640",
+          "memory-test-result.json": "fbdf9a8d97ef8faffcecccea238d73646ed49184b8f25995f2424bc9161489f4",
+          "acceptance-gc.log": "5e120e53c9b176fd2aab520cea6b61ee26148e877c0b4af866ed407381b8e9de",
+          "process-samples.jsonl": "e05ff217f3baf55c7aed4a474be09d44d47a6f9366a63bdf7db03a618a279350",
+          "latest.log": "71f92e07c2730f5da9c09f8f7acd5ad90434c4a281d5ca17a0111cfc0a9a2908"
+        }
+      }
+    }
+  },
+  "java_version": "openjdk version \"21.0.11\" 2026-04-21 LTS",
+  "java_executable_sha256": "5e0fab9f07952ceb6e71eb9fd33e1ed69959904ca00cf70869b7baf516a98016",
+  "vanilla_client_sha1": "a7e5a6024bfd3cd614625aa05629adf760020304",
+  "asset_index_sha1": "11711b9f2b18a27b802585f88cd8536ec1e9345e",
+  "original_world_inventory_sha256": "27a6d165918e653b9cd30ab73df17e5313e6498e76a1a52559a59c707c357bb1",
+  "packs": [
+    {
+      "filename": "[MTR4.1][MTR] Taiwan Train V000 EMU3000 20251107.zip",
+      "sha256": "59252e44bc3f8337a041cc83c3e2eb4ebdaa6d97b7d756dbd578f2d5f6273ea2"
+    },
+    {
+      "filename": "[MTR4.1][材质模型包]悠日计画 交通运输类模型 8.2505.1.zip",
+      "sha256": "024484cabde00b7a020fd7213c685d7a796efa85ee4abf00921cfca4aa4d8fd9"
+    },
+    {
+      "filename": "[MTR4.1]ChenDianMetroWayV0.5.1R.zip",
+      "sha256": "53b22f198d35009af71dfc2f2da32a7b06852ef10fd125c8102e3283a0630a66"
+    },
+    {
+      "filename": "[MTR4.1]HSM-2000 v1.2.1 (Adapted for MTR 4.0.x)-20260722-210944.zip",
+      "sha256": "e1ff1857a8b4f9fbf049e009ccb5fa79aff7d73212aadec54d6727810979adcb"
+    },
+    {
+      "filename": "[MTR4.1]rpsync-mtr4.0.0-hxd3d-yw25t.zip",
+      "sha256": "fe15135afd9a53f6f72a910b09d7caf64eab3195a2bb71a3662d5c90318167a5"
+    },
+    {
+      "filename": "[MTR4.1]rpsync-shanghaimetroaddon_v3.4.0_creating_trimmed_v2.zip",
+      "sha256": "f4e722fdf459b954ba5c747146ab20b281085543b027d755784b460645126032"
+    },
+    {
+      "filename": "[MTR4.1]ShirahaneVehicle v2.4.3 release_hotfix1.zip",
+      "sha256": "4e5faea0c9bbb2f12da0aa183c99ec5618caf0d133b8db436205e93409653924"
+    },
+    {
+      "filename": "[MTR4.1]STCP Bus Pack.zip",
+      "sha256": "01793de2077d4a4cd4a0795c91c51bdcfdff3806c405c617ad81ade229d56e26"
+    },
+    {
+      "filename": "[MTR4.1]Zhongtong Base Pack - 1.1.0.zip",
+      "sha256": "395defdda548bc058d1bf3aefd6f0bf39d4cf57640deda64577b2970689f436b"
+    },
+    {
+      "filename": "[MTR4.1]§9§l现代城市系列追加包§7-v2.0.zip",
+      "sha256": "51ae8f3e3cccec5f41dae49c3a85f5c263568a0b8f43217f3bcd150f7849efe3"
+    },
+    {
+      "filename": "[MTR4.1]悠日交通资源包part3-260708.zip",
+      "sha256": "fab04085d6c7553319f391d36eeecf185e6cdc981d88c0d7ac1ca15a78b244d8"
+    },
+    {
+      "filename": "[MTR4.1]悠日计画 故事模式用材质 8.2504.zip",
+      "sha256": "6772b10629ffffca783ab7ce8bc512d960fc579d1d4510a817114a8ab665476f"
+    },
+    {
+      "filename": "[MTR4.1]悠日计画交通资源包part2 release v2.1-hotfix2.zip",
+      "sha256": "bb099ebb73630c3a0e1835e142669bbd3524b4933f70e998dccf15e8ca62f3a3"
+    },
+    {
+      "filename": "[MTR4.1]新艾利都地铁_疾锋龙号(性能优化版).zip",
+      "sha256": "32abec5da78751bf0ea22d295df4dc815366554227f075dab21ba2752917e3d3"
+    },
+    {
+      "filename": "[MTR4.1]新铁路铁轨基本轨包BY默淼yams.zip",
+      "sha256": "f3993fd8b78e7ca0f85b6ba0a148718b582cbf2cdc6fa7985d2e224b534adc42"
+    },
+    {
+      "filename": "[MTR4.1]新艾利都地铁 ERIDU-10000一期改造型.zip",
+      "sha256": "61b763b59bf98be3f860f0297dc46c00a4df972469321a310a21bcb5c3c120b4"
+    }
+  ]
+}
