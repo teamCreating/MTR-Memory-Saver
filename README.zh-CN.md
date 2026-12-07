@@ -25,7 +25,7 @@ Minecraft `1.21.1` 客户端 · NeoForge 或 Fabric · Java `21` · 官方 MTR `
 
 ## 面向玩家：快速安装与安全说明
 
-`0.4.10` 面向 Minecraft `1.21.1` 客户端，需要 Java `21` 和与加载器匹配的官方 MTR `4.1.0-beta.2`。[目标矩阵](config/targets.json)记录了两份 MTR JAR 的精确指纹。
+`0.4.10` 面向 Minecraft `1.21.1` 和 `1.21.4` 客户端，需要 Java `21` 和与加载器匹配的 MTR `4.1.0-beta.2`。[目标矩阵](config/targets.json)记录了两份 MTR JAR 的精确指纹。
 
 | 加载器 | 运行要求 | Memory Saver JAR 文件名后缀 |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Minecraft `1.21.1` 客户端 · NeoForge 或 Fabric · Java `21` · 官方 MTR `
 
 ### 三步安装
 
-1. 下载与加载器匹配的 `0.4.10` JAR，或下载含构建清单的 ZIP 包。[GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.10)
+1. 下载与 Minecraft 版本和加载器匹配的 `0.4.10` JAR。[GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.10)
 2. 将 Memory Saver JAR 和与加载器匹配的官方 MTR JAR 放入客户端 `mods/`。使用 Fabric 时也安装 Fabric API。
 3. 将资源包 ZIP 放在 `resourcepacks/`。
 

@@ -25,7 +25,7 @@ Version `0.4.10` adds Fabric for Minecraft 1.21.1 and accepts newer NeoForge pat
 
 ## For Players: Quick Start & Safety
 
-The `0.4.10` downloads are for Minecraft `1.21.1` clients that use Java `21` and official MTR `4.1.0-beta.2`. Use the MTR JAR for your loader. The [target matrix](config/targets.json) records the exact MTR fingerprints.
+The `0.4.10` downloads target Minecraft `1.21.1` and `1.21.4` clients with Java `21` and MTR `4.1.0-beta.2`. Use the MTR JAR for your loader. The [target matrix](config/targets.json) records the exact MTR fingerprints.
 
 | Loader | Runtime requirement | Companion JAR suffix |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ The `0.4.10` downloads are for Minecraft `1.21.1` clients that use Java `21` and
 
 ### Install in 3 Steps
 
-1. Download the `0.4.10` JAR for your loader or the matching ZIP bundle with its build manifest. [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.10)
+1. Download the `0.4.10` JAR for your Minecraft version and loader. [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.10)
 2. Put the companion JAR in the client's `mods/` directory alongside the matching official MTR JAR. Install Fabric API if you use Fabric.
 3. Keep your resource pack ZIPs in `resourcepacks/`.
 
