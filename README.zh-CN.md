@@ -25,12 +25,7 @@ Minecraft `1.21.1` 客户端 · NeoForge 或 Fabric · Java `21` · 官方 MTR `
 
 ## 面向玩家：快速安装与安全说明
 
-`0.4.10` 面向 Minecraft `1.21.1` 和 `1.21.4` 客户端，需要 Java `21` 和与加载器匹配的 MTR `4.1.0-beta.2`。[目标矩阵](config/targets.json)记录了两份 MTR JAR 的精确指纹。
-
-| 加载器 | 运行要求 | Memory Saver JAR 文件名后缀 |
-| --- | --- | --- |
-| NeoForge | `21.1.265` 起，到 `21.2` 之前 | `-neoforge21.1.265.jar` |
-| Fabric | Fabric Loader `0.20.1` 或更高版本，以及 Minecraft `1.21.1` 的 Fabric API | `-fabric0.20.1.jar` |
+`0.4.10` 面向 Minecraft `1.21.1` 和 `1.21.4` 客户端，需要 Java `21` 和与加载器匹配的 MTR `4.1.0-beta.2`。[下载表](docs/releases/v0.4.10.md)列出各包的加载器要求。
 
 ### 三步安装
 
@@ -41,7 +36,7 @@ Minecraft `1.21.1` 客户端 · NeoForge 或 Fabric · Java `21` · 官方 MTR `
 ### 安全与回退机制
 
 - **切勿混装双份**：安装前先移除旧版 `mtr-memory-saver` / `mtr_memory_sharing` JAR。
-- **MTR 原包强校验**：启动阶段会流式核对磁盘上 MTR JAR 的全文件 SHA-256，不匹配则在车辆注册前抛出 `MixinInitialisationError` 并以退出码 `1` 中止，避免版本错配引发隐性异常。
+- **MTR 兼容性**：下载页的 `+` 构建要求匹配的 MTR 版本，指纹不同时会记录提示。自修改 MTR 的实际兼容性取决于该构建。
 - **零侵入回退**：关闭游戏后直接删除该 JAR 即可完全恢复原生 MTR 行为，不影响世界存档或资源包。
 
 完整安装规则与历史目标说明见 [docs/INSTALL.md](docs/INSTALL.md) 与 [docs/SUPPORT.md](docs/SUPPORT.md)。
