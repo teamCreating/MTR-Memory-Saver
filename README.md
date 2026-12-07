@@ -25,12 +25,7 @@ Version `0.4.10` adds Fabric for Minecraft 1.21.1 and accepts newer NeoForge pat
 
 ## For Players: Quick Start & Safety
 
-The `0.4.10` downloads target Minecraft `1.21.1` and `1.21.4` clients with Java `21` and MTR `4.1.0-beta.2`. Use the MTR JAR for your loader. The [target matrix](config/targets.json) records the exact MTR fingerprints.
-
-| Loader | Runtime requirement | Companion JAR suffix |
-| --- | --- | --- |
-| NeoForge | `21.1.265` up to `21.2` exclusive | `-neoforge21.1.265.jar` |
-| Fabric | Fabric Loader `0.20.1` or later and Fabric API for Minecraft `1.21.1` | `-fabric0.20.1.jar` |
+The `0.4.10` downloads target Minecraft `1.21.1` and `1.21.4` clients with Java `21` and MTR `4.1.0-beta.2`. Use the MTR JAR for your loader. The [download table](docs/releases/v0.4.10.md) lists the loader requirements.
 
 ### Install in 3 Steps
 
@@ -41,7 +36,7 @@ The `0.4.10` downloads target Minecraft `1.21.1` and `1.21.4` clients with Java 
 ### Safety & Rollback
 
 - **No double-install**: Remove any older `mtr-memory-saver` / `mtr_memory_sharing` companion JAR first.
-- **Exact MTR JAR guard**: Validates the active MTR JAR SHA-256 at startup before vehicle registration and exits with code `1` (`MixinInitialisationError`) if bytes differ, preventing silent corruption.
+- **MTR compatibility**: The downloadable `+` builds require the matching MTR version and log fingerprint differences. Modified MTR builds can differ in compatibility.
 - **Clean rollback**: Close Minecraft and delete the companion JAR from `mods/`—world saves and resource packs are unaffected.
 
 See [docs/INSTALL.md](docs/INSTALL.md) and [docs/SUPPORT.md](docs/SUPPORT.md) for full compatibility rules and historical targets.
