@@ -28,6 +28,21 @@ first use. For offline use, supply that exact JAR with `-PmtrJar=<path>`. v6 has
 configured public source and always needs an explicit audited JAR. Gradle itself
 also needs cached dependencies when run offline (`--offline`).
 
+## MTR 4.0.5 compatibility builds
+
+These are separate Fabric targets for the official MTR 4.0.5 builds for Minecraft
+1.20.1 and 1.20.4. Both compile against Java 17 and need the Fabric API for the
+selected Minecraft version. Use a Java 21 Gradle runtime and install a Java 17
+toolchain for these targets.
+
+```powershell
+./gradlew.bat verifyRelease -Ptarget=experimental-mtr405-fabric-1201
+./gradlew.bat verifyRelease -Ptarget=experimental-mtr405-fabric-1204
+```
+
+The resulting JARs are in `build/libs/`. Each accepts its matching official MTR
+JAR by fingerprint.
+
 ## Outputs and verification
 
 `build/libs/` contains the target-named JAR and `.build.json` identity manifest.
