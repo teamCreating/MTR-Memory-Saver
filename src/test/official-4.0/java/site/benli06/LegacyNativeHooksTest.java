@@ -43,6 +43,14 @@ class LegacyNativeHooksTest {
                 IO_UTILS, "toInputStream", conversion));
     }
 
+    @Test void nativeCacheRegistrationAndExpiryUseOneRegistry() throws IOException {
+        String cache = "org/mtr/mod/resource/CachedResource";
+        String list = "org/mtr/libraries/it/unimi/dsi/fastutil/objects/ObjectArrayList";
+        assertEquals(1, nativeCalls(cache, "<init>", "(Ljava/util/function/Supplier;J)V",
+                list, "add", "(Ljava/lang/Object;)Z"));
+        assertEquals(1, nativeCalls(cache, "tick", "()V", list, "forEach", "(Ljava/util/function/Consumer;)V"));
+    }
+
     @Test void incrementalObjAndMaterialInputUsesTheOriginalUtf8Bytes() throws Exception {
         var mixin = Class.forName("site.benli06.mixin.LegacyObjUtf8Mixin");
         var action = mixin.getDeclaredMethod("streamModelText", String.class, Charset.class);

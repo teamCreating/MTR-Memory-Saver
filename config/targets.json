@@ -44,13 +44,13 @@
     },
     "experimental-mtr405-fabric-1204": {
       "variant": "official-4.0", "mtr": "official-4.0.5-fabric-1.20.4",
-      "experimental": true, "versionSuffix": "-mtr40-exp.1",
+      "experimental": true, "versionSuffix": "-mtr40-exp.2",
       "minecraft": "1.20.4", "java": 17, "packFormat": 22, "log4j": "2.19.0",
       "loader": "fabric", "loaderVersion": "0.20.1", "fabricApi": "0.97.3+1.20.4"
     },
     "experimental-mtr405-fabric-1201": {
       "variant": "official-4.0", "mtr": "official-4.0.5-fabric-1.20.1",
-      "experimental": true, "versionSuffix": "-mtr40-exp.1",
+      "experimental": true, "versionSuffix": "-mtr40-exp.2",
       "minecraft": "1.20.1", "java": 17, "packFormat": 15, "log4j": "2.19.0",
       "loader": "fabric", "loaderVersion": "0.20.1", "fabricApi": "0.92.12+1.20.1"
     },
@@ -77,7 +77,7 @@
       "testIncludes": [
         "CompatibilityPluginTest.java", "SnapshotFilesystemFailureTest.java", "SnapshotFaultFileSystem.java"
       ],
-      "mixins": ["LegacyResourceTextCacheMixin", "LegacyResourceTextDecodeMixin", "LegacyObjUtf8Mixin"],
+      "mixins": ["LegacyResourceTextCacheMixin", "LegacyResourceTextDecodeMixin", "LegacyObjUtf8Mixin", "LegacyCachedResourceMixin"],
       "probe": {
         "id": "mtr_memory_legacy_probe",
         "entrypoint": "LegacyAcceptanceProbe",
