@@ -84,6 +84,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Install the target Java toolchain
+        if: matrix.java != fromJSON(needs.metadata.outputs.java)
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -91,10 +97,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
       - name: Build, test and verify official artifacts (Linux)
         if: runner.os != 'Windows'
-        run: ./gradlew releaseBundle releaseJar probeJar -Ptarget=${{ matrix.target }} --console=plain --stacktrace
+        run: ./gradlew releaseBundle releaseJar ${{ matrix.probe && 'probeJar' || '' }} -Ptarget=${{ matrix.target }} -Porg.gradle.java.installations.fromEnv=JAVA_HOME_${{ matrix.java }}_X64 --console=plain --stacktrace
       - name: Build, test and verify official artifacts (Windows)
         if: runner.os == 'Windows'
-        run: ./gradlew.bat releaseBundle releaseJar probeJar -Ptarget=${{ matrix.target }} --console=plain --stacktrace
+        run: ./gradlew.bat releaseBundle releaseJar ${{ matrix.probe && 'probeJar' || '' }} -Ptarget=${{ matrix.target }} -Porg.gradle.java.installations.fromEnv=JAVA_HOME_${{ matrix.java }}_X64 --console=plain --stacktrace
       - name: Verify the separate native observer (Linux)
         if: runner.os != 'Windows' && matrix.neutralProbe
         run: ./gradlew verifyNeutralProbe -Ptarget=${{ matrix.target }} --console=plain --stacktrace

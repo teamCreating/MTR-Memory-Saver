@@ -1,17 +1,3 @@
-pluginManagement {
-    repositories {
-        gradlePluginPortal()
-        maven { url = 'https://maven.neoforged.net/releases' }
-        maven {
-            url = 'https://maven.fabricmc.net/'
-            content {
-                includeGroup('net.fabricmc')
-                includeGroup('net.fabricmc.fabric-loom-remap')
-                includeGroup('net.fabricmc.unpick')
-            }
-        }
-    }
-}
 rootProject.name = 'mtr-memory-saver'
 
 def matrix = new groovy.json.JsonSlurper().parse(file('config/targets.json'))
@@ -24,14 +10,7 @@ def loaderPlugin = [
     neoforge: [id: 'net.neoforged.moddev', version: '2.0.148'],
     fabric: [id: 'net.fabricmc.fabric-loom-remap', version: '1.16.3']
 ][loaderName]
-if (loaderPlugin == null) throw new GradleException("Unknown loader '${loaderName}' for target '${targetName}'.")
+if (loaderPlugin == null && loaderName != 'forge')
+    throw new GradleException("Unknown loader '${loaderName}' for target '${targetName}'.")
 
-gradle.ext.memorySaverTarget = [matrix: matrix, name: targetName, loader: loaderName, pluginId: loaderPlugin.id]
-
-dependencyResolutionManagement {
-    versionCatalogs {
-        create('loaderPlugins') {
-            plugin('selected', loaderPlugin.id).version(loaderPlugin.version)
-        }
-    }
-}
+gradle.ext.memorySaverTarget = [matrix: matrix, name: targetName, loader: loaderName, plugin: loaderPlugin]

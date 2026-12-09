@@ -12,7 +12,7 @@ main 经 PR 合入；自动 push 更新工作分支。提交作者和 walkthroug
 
 - Linux、Windows Server 2022 分别运行 Python 工具测试。涉及 Python 的构建和发布步骤从 `.github/python-tools-revision` 指定的不可变提交恢复 Python 文件，再用当前检出的产品配置运行。
 - 统一入口 `python -m minecraft_testkit verify` 校验历史脚本索引和样例来源，再由 `python -m minecraft_testkit test` 运行 `tests/` 回归；历史冻结脚本不会被批量执行。
-- 常规 CI 依据 `buildTargets` 构建官方候选，在 Linux、Windows 分别运行 Java 测试和发行包校验。NeoForge 目标同时运行独立观察器检查。
+- 常规 CI 依据 `buildTargets` 构建官方候选，在 Linux、Windows 按各目标指定的 Java 版本运行测试和发行包校验。NeoForge 目标同时运行独立观察器检查。
 - 发布流程依据 `releaseTargets` 选择同一构建流程的目标，校验的发行资产只来自该选择。
 - Linux 生成按 `mtr-memory-saver-<version>-mtr<mtrVersion>-mc<mcVersion>-<loader><loaderVersion>` 命名的官方目标 `.zip`、直接可用 `.jar`、构建身份清单及对应 `.sha256`，作为 14 天保留的 Actions artifacts；各平台保留测试报告，包括失败报告。
 - 固定名称 CI 汇总全部任务。任何失败、取消或跳过的必需任务都会使检查失败。

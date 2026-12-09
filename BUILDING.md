@@ -30,14 +30,16 @@ also needs cached dependencies when run offline (`--offline`).
 
 ## MTR 4.0.5 compatibility builds
 
-These are separate Fabric targets for the official MTR 4.0.5 builds for Minecraft
-1.20.1 and 1.20.4. Both compile against Java 17 and need the Fabric API for the
-selected Minecraft version. Use a Java 21 Gradle runtime and install a Java 17
-toolchain for these targets.
+Memory Saver 0.4.10 has separate Fabric and Forge builds for Minecraft 1.20.1
+and 1.20.4 with the corresponding official MTR 4.0.5 JAR. The Fabric builds
+also require Fabric API. Run Gradle on Java 21 with a Java 17 toolchain installed
+for these four targets.
 
 ```powershell
-./gradlew.bat verifyRelease -Ptarget=experimental-mtr405-fabric-1201
-./gradlew.bat verifyRelease -Ptarget=experimental-mtr405-fabric-1204
+./gradlew.bat build -Ptarget=official-mtr405-fabric-1201
+./gradlew.bat build -Ptarget=official-mtr405-fabric-1204
+./gradlew.bat build -Ptarget=official-mtr405-forge-1201
+./gradlew.bat build -Ptarget=official-mtr405-forge-1204
 ```
 
 The resulting JARs are in `build/libs/`. Each accepts its matching official MTR

@@ -20,7 +20,7 @@ abstract class LegacyResourceTextCacheMixin {
     private static void boundedResourceText(Identifier id, CallbackInfoReturnable<String> callback) {
         // The native debug branch has its own local-file lookup and cache lifetime.
         if (!Keys.DEBUG) {
-            callback.setReturnValue(CompressedResourceTextCache.get(id.data.toString(),
+            callback.setReturnValue(CompressedResourceTextCache.get(id.getNamespace() + ":" + id.getPath(),
                     key -> ResourceManagerHelper.readResource(id)));
         }
     }

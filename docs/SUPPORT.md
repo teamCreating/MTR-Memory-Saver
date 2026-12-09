@@ -1,9 +1,9 @@
 # Support and artifact identity
 
-Updated 2026-12-04 (UTC+08:00).
+Updated 2026-12-09 (UTC+08:00).
 
-Minecraft **1.21.1**, Java **21**, client only. The authoritative build targets and
-fingerprints are in [config/targets.json](../config/targets.json). Routine
+Install on the client. The authoritative build targets and fingerprints are in
+[config/targets.json](../config/targets.json). Routine
 runtime comparisons follow the [ten-reload A/B procedure](ACCEPTANCE.md).
 
 ## 0.4.10 release
@@ -32,6 +32,22 @@ NeoForge `21.4.161` and Fabric Loader `0.20.1`, using the corresponding official
 MTR 4.1.0-beta.2 JAR for each loader. The 1.21.4 tests used the base fixture.
 [Minecraft 1.21.4 compatibility preview](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/compat-v0.4.10-mc1.21.4)
 [Compatibility scope and results](../evidence/engineering-059/minecraft-1.21.4/README.md)
+
+### Minecraft 1.20.1 and 1.20.4 adaptation
+
+These 0.4.10 builds require Java 17 and the official MTR 4.0.5 JAR for the
+matching Minecraft version and loader. Fabric also requires Fabric API.
+
+| Minecraft | Loader | Build target |
+| --- | --- | --- |
+| 1.20.1 | Fabric Loader `0.20.1+` | `official-mtr405-fabric-1201` |
+| 1.20.4 | Fabric Loader `0.20.1+` | `official-mtr405-fabric-1204` |
+| 1.20.1 | Forge `47.4.28` | `official-mtr405-forge-1201` |
+| 1.20.4 | Forge `49.2.13` | `official-mtr405-forge-1204` |
+
+The Fabric adaptation completed 10 reloads of the same 16-pack fixture at
+`-Xmx1664m`. Both stock Fabric clients ran out of Java heap during the first
+reload. [Fabric development build evidence](../evidence/mtr-4.0.5-exp3/heap-1664-assessment.json)
 
 ## Historical targets and releases
 

@@ -27,6 +27,8 @@ Minecraft `1.21.1` 客户端 · NeoForge 或 Fabric · Java `21` · 官方 MTR `
 
 `0.4.10` 面向 Minecraft `1.21.1` 和 `1.21.4` 客户端，需要 Java `21` 和与加载器匹配的 MTR `4.1.0-beta.2`。[下载表](docs/releases/v0.4.10.md)列出各包的加载器要求。
 
+Minecraft `1.20.1` 和 `1.20.4` 的 0.4.10 适配使用 Java `17` 和官方 MTR `4.0.5`，并按 Fabric 与 Forge 分包。[1.20.x 支持矩阵](docs/SUPPORT.md#minecraft-1201-and-1204-adaptation)
+
 ### 三步安装
 
 1. 下载与 Minecraft 版本和加载器匹配的 `0.4.10` JAR。[GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.10)

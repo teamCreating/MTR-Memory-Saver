@@ -27,6 +27,8 @@ Version `0.4.10` adds Fabric for Minecraft 1.21.1 and accepts newer NeoForge pat
 
 The `0.4.10` downloads target Minecraft `1.21.1` and `1.21.4` clients with Java `21` and MTR `4.1.0-beta.2`. Use the MTR JAR for your loader. The [download table](docs/releases/v0.4.10.md) lists the loader requirements.
 
+The 0.4.10 adaptation for Minecraft `1.20.1` and `1.20.4` uses Java `17` and official MTR `4.0.5`, with separate Fabric and Forge builds. [1.20.x support matrix](docs/SUPPORT.md#minecraft-1201-and-1204-adaptation)
+
 ### Install in 3 Steps
 
 1. Download the `0.4.10` JAR for your Minecraft version and loader. [GitHub Releases](https://github.com/teamCreating/MTR-Memory-Saver/releases/tag/v0.4.10)

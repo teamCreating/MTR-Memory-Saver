@@ -3,7 +3,8 @@
 Build or obtain the bundle for your exact target in [SUPPORT.md](SUPPORT.md).
 Inside it, put the single companion JAR in the Minecraft client's `mods/` directory
 alongside the matching MTR build. On Fabric, install Fabric API for that Minecraft
-version as well. On NeoForge, use the loader range listed for the companion.
+version as well. On Forge and NeoForge, use the loader version or range listed
+for the companion.
 Remove an older memory companion
 before installing the new one. The mod ID remains `mtr_memory_sharing`.
 
