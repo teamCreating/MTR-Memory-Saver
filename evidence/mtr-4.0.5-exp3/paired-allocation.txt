@@ -1,0 +1,25 @@
+SESSION heap1792-1204-exp2-r01 event bounds 2026-12-09T06:33:58.071742095Z .. 2026-12-09T06:42:29.373052121Z
+round duration_sec sample_count total_mib mtr_path_mib parse_color_mib parse_color_throwable_mib enum_mib enum_throwable_mib all_throwable_mib
+1 25.539 6688 6023.1 3939.2 660.2 505.5 399.2 276.4 784.9
+2 22.722 6212 6018.6 3935.2 684.7 530.5 373.7 310.3 841.3
+3 25.438 6314 6052.8 3945.6 715.1 580.4 408.2 351.8 936.8
+4 19.008 5165 5991.1 3943.0 722.0 625.2 417.7 274.5 900.0
+5 20.034 5708 5997.8 3939.3 664.0 490.3 345.1 282.8 776.5
+6 14.730 4134 5935.6 3928.5 770.0 626.3 399.2 249.0 875.5
+7 14.365 4011 5961.2 3932.2 675.7 515.5 390.7 317.9 833.4
+8 13.817 3854 5919.1 3941.9 726.5 566.4 383.8 286.5 857.4
+9 14.063 4171 5933.9 3960.1 758.1 561.4 417.7 272.0 833.4
+mean MiB across 9 selected windows: total 5981.5 mtr 3940.6 target Throwable 847.0 (color 555.7 + enum 291.2)
+SESSION heap1792-1204-exp3-r01 event bounds 2026-12-09T06:42:34.733132232Z .. 2026-12-09T06:49:22.725898610Z
+round duration_sec sample_count total_mib mtr_path_mib parse_color_mib parse_color_throwable_mib enum_mib enum_throwable_mib all_throwable_mib
+1 17.915 4477 4947.5 2860.5 0.0 0.0 0.0 0.0 0.1
+2 11.984 3442 4923.8 2847.6 0.0 0.0 0.0 0.0 3.0
+3 10.764 3021 4927.3 2806.6 0.0 0.0 0.0 0.0 0.5
+4 11.180 2963 4903.3 2850.4 0.0 0.0 0.0 0.0 99.7
+5 10.992 2855 4929.3 2852.2 0.0 0.0 0.0 0.0 1.5
+6 10.684 3004 4932.4 2846.2 0.0 0.0 0.0 0.0 1.6
+7 10.533 3046 4866.0 2842.5 0.0 0.0 0.0 0.0 0.2
+8 12.609 3427 4882.4 2832.2 0.0 0.0 0.0 0.0 2.7
+9 10.596 2975 4894.0 2876.4 0.0 0.0 0.0 0.0 0.5
+mean MiB across 9 selected windows: total 4911.8 mtr 2846.1 target Throwable 0.0 (color 0.0 + enum 0.0)
+Weights are statistical allocation throughput estimates, not peak or retained heap.
