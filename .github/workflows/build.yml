@@ -100,7 +100,7 @@ jobs:
         run: ./gradlew releaseBundle releaseJar ${{ matrix.probe && 'probeJar' || '' }} -Ptarget=${{ matrix.target }} -Porg.gradle.java.installations.fromEnv=JAVA_HOME_${{ matrix.java }}_X64 --console=plain --stacktrace
       - name: Build, test and verify official artifacts (Windows)
         if: runner.os == 'Windows'
-        run: ./gradlew.bat releaseBundle releaseJar ${{ matrix.probe && 'probeJar' || '' }} -Ptarget=${{ matrix.target }} -Porg.gradle.java.installations.fromEnv=JAVA_HOME_${{ matrix.java }}_X64 --console=plain --stacktrace
+        run: ./gradlew.bat releaseBundle releaseJar ${{ matrix.probe && 'probeJar' || '' }} -Ptarget=${{ matrix.target }} '-Porg.gradle.java.installations.fromEnv=JAVA_HOME_${{ matrix.java }}_X64' --console=plain --stacktrace
       - name: Verify the separate native observer (Linux)
         if: runner.os != 'Windows' && matrix.neutralProbe
         run: ./gradlew verifyNeutralProbe -Ptarget=${{ matrix.target }} --console=plain --stacktrace

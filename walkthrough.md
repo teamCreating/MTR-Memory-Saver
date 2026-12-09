@@ -1032,3 +1032,11 @@ CI 按目标安装 Java 工具链，产物校验读取各目标的 Java 版本�
 工具分支 08f561c 的 361 项 Python 测试通过。两版 Forge 及 1.20.1 Fabric
 已通过本机构建、发行校验和各 22 项 Java 测试。正式包的存档和重载验证另行
 记录产物指纹与原版对照结果。
+
+## 2026-12-09T17:06:00+08:00 (UTC+08:00)
+
+首轮 CI 的 Windows 构建将带点的 Gradle 工具链选项拆成了任务参数。
+为 PowerShell 调用保留该选项的完整参数边界。Linux 的 Forge 1.20.1 构建
+还遇到 Maven Central 限流，导致 Forge、Mixin 和 Commons IO 依赖未解析。
+按依赖归属从 Forge 与 Minecraft 仓库解析对应坐标，Commons IO 继续从
+Maven Central 解析。重新运行完整构建矩阵。
