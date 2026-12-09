@@ -18,8 +18,10 @@ def configuration(root=ROOT, *, scope="release"):
     versions = re.findall(r"(?m)^modVersion\s*=\s*(\S+)\s*$", properties)
     if len(versions) != 1 or not re.fullmatch(r"0\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?", versions[0]):
         raise ValueError("Require one valid 0.x.x modVersion in gradle.properties.")
-    official = {name for name, value in matrix["targets"].items() if value["variant"] == "official"}
-    release_targets = matrix.get("releaseTargets", sorted(official))
+    specifications = matrix["targets"]
+    official = {name for name, target in specifications.items() if official_target(matrix, target)}
+    default_release = sorted(name for name in official if specifications[name]["variant"] == "official")
+    release_targets = matrix.get("releaseTargets", default_release)
     build_targets = matrix.get("buildTargets", release_targets)
     for targets in (release_targets, build_targets):
         if (not isinstance(targets, list) or not targets
@@ -31,12 +33,27 @@ def configuration(root=ROOT, *, scope="release"):
     return matrix, versions[0], sorted(build_targets if scope == "build" else release_targets)
 
 
+def official_target(matrix, target):
+    variant = target["variant"]
+    profile_variant = variant.startswith("official-") and variant in matrix.get("sourceProfiles", {})
+    if target.get("experimental") or (variant != "official" and not profile_variant):
+        return False
+    mtr = matrix["mtr"].get(target.get("mtr", variant), {})
+    return str(mtr.get("url", "")).startswith("https://") and bool(
+        re.fullmatch(r"[0-9a-f]{64}", str(mtr.get("sha256", "")))
+    )
+
+
 def target_mtr(matrix, target):
     return matrix["mtr"][target.get("mtr", target["variant"])]
 
 
 def target_minecraft(matrix, target):
     return target.get("minecraft", matrix["minecraft"])
+
+
+def target_java(matrix, target):
+    return target.get("java", matrix["java"])
 
 
 def target_loader(target):
@@ -47,7 +64,26 @@ def target_loader(target):
     if loader == "fabric":
         version = target["loaderVersion"]
         return loader, version, f">={version}"
+    if loader == "forge":
+        version = target["loaderVersion"]
+        return loader, version, target.get("forgeRange", f"[{version}]")
     raise ValueError(f"Unsupported loader in target matrix: {loader}")
+
+
+def build_jobs(matrix, targets):
+    jobs = []
+    for runner in RUNNERS:
+        for name in targets:
+            target = matrix["targets"][name]
+            loader, _, _ = target_loader(target)
+            jobs.append({
+                "os": runner,
+                "target": name,
+                "java": target_java(matrix, target),
+                "probe": loader != "forge",
+                "neutralProbe": loader == "neoforge",
+            })
+    return jobs
 
 
 def artifact_stem(matrix, version, target_name):
@@ -113,7 +149,8 @@ def verify_assets(directory, root=ROOT):
             specification = matrix["targets"][target]
             loader, loader_version, loader_range = target_loader(specification)
             mtr = target_mtr(matrix, specification)
-            expected = {"java": matrix["java"], "minecraft": target_minecraft(matrix, specification),
+            expected = {"java": target_java(matrix, specification),
+                        "minecraft": target_minecraft(matrix, specification),
                         "loader": loader, "loaderVersion": loader_version, "loaderRange": loader_range,
                         "mtrVersion": mtr["version"], "mtrSha256": mtr["sha256"]}
             if any(identity.get(key) != value for key, value in expected.items()):
@@ -145,9 +182,7 @@ def main():
     if args.command == "matrix":
         config, _, targets = configuration(scope=args.scope)
         print("java=" + str(config["java"]))
-        jobs = [{"os": runner, "target": target,
-                 "neutralProbe": target_loader(config["targets"][target])[0] == "neoforge"}
-                for runner in RUNNERS for target in targets]
+        jobs = build_jobs(config, targets)
         print("matrix=" + json.dumps({"include": jobs}, separators=(",", ":")))
     elif args.command == "release-ref":
         print("tag=" + release_ref(os.environ["GITHUB_EVENT_NAME"], os.environ["GITHUB_REF"]))

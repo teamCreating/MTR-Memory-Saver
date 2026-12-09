@@ -32,14 +32,15 @@ class ReleaseTest(unittest.TestCase):
         self.git("commit", "-m", "Fixture main")
         self.git("update-ref", "refs/remotes/origin/main", "HEAD")
 
-    def bundle(self, target, *, version="0.8.1", bad_jar=False, bad_standalone_jar=False):
+    def bundle(self, target, *, version="0.8.1", java=None, bad_jar=False, bad_standalone_jar=False):
         stem = ci.artifact_stem(self.matrix, "0.8.1", target)
         jar_name = stem + ".jar"
         jar = b"fixture companion bytes"
         specification = self.matrix["targets"][target]
         loader, loader_version, loader_range = ci.target_loader(specification)
         mtr = ci.target_mtr(self.matrix, specification)
-        identity = {"target": target, "version": version, "java": self.matrix["java"],
+        identity = {"target": target, "version": version,
+                    "java": ci.target_java(self.matrix, specification) if java is None else java,
                     "minecraft": ci.target_minecraft(self.matrix, specification),
                     "loader": loader, "loaderVersion": loader_version, "loaderRange": loader_range,
                     "mtrSha256": mtr["sha256"], "mtrVersion": mtr["version"],
@@ -95,6 +96,64 @@ class ReleaseTest(unittest.TestCase):
             self.bundle(target)
         ci.checksums(self.assets)
         self.assertEqual(ci.verify_assets(self.assets, self.root), ["official-fabric", "official-nf265"])
+
+    def configure_legacy_forge(self):
+        name = "fixture-legacy-forge"
+        mtr_identity = "fixture-legacy-forge-mtr"
+        self.matrix.setdefault("sourceProfiles", {}).setdefault("official-4.0", {})
+        self.matrix["mtr"][mtr_identity] = {
+            "version": "4.0.5", "url": "https://example.test/mtr.jar", "sha256": "a" * 64,
+        }
+        self.matrix["targets"][name] = {
+            "variant": "official-4.0", "mtr": mtr_identity,
+            "java": 17, "minecraft": "1.20.1", "loader": "forge",
+            "loaderVersion": "47.4.28", "forgeRange": "[47.4.28,48)",
+        }
+        for field in ("buildTargets", "releaseTargets"):
+            self.matrix[field] = ["official-nf265", name]
+        (self.root / "config/targets.json").write_text(json.dumps(self.matrix), encoding="utf-8")
+        return name, self.matrix["targets"][name], self.matrix["mtr"][mtr_identity]
+
+    def test_legacy_forge_uses_target_java_loader_range_and_supported_probes(self):
+        name, target, _ = self.configure_legacy_forge()
+        matrix, _, targets = ci.configuration(self.root)
+        self.assertEqual(targets, [name, "official-nf265"])
+        self.assertEqual(ci.artifact_stem(matrix, "0.4.10", name),
+                         "mtr-memory-saver-0.4.10-mtr4.0.5-mc1.20.1-forge47.4.28")
+        self.assertEqual(ci.target_loader(target), ("forge", "47.4.28", "[47.4.28,48)"))
+        self.assertEqual(
+            ci.target_loader({key: value for key, value in target.items() if key != "forgeRange"}),
+            ("forge", "47.4.28", "[47.4.28]"),
+        )
+        jobs = ci.build_jobs(matrix, targets)
+        self.assertEqual(len(jobs), 2 * len(ci.RUNNERS))
+        for job in jobs:
+            if job["target"] == name:
+                self.assertEqual((job["java"], job["probe"], job["neutralProbe"]), (17, False, False))
+            else:
+                self.assertEqual((job["java"], job["probe"], job["neutralProbe"]),
+                                 (matrix["java"], True, True))
+        for release_target in targets:
+            self.bundle(release_target)
+        ci.checksums(self.assets)
+        self.assertEqual(ci.verify_assets(self.assets, self.root), targets)
+        self.bundle(name, java=matrix["java"])
+        ci.checksums(self.assets)
+        with self.assertRaisesRegex(ValueError, "audited matrix"):
+            ci.verify_assets(self.assets, self.root)
+
+    def test_legacy_entry_requires_production_scope_and_public_mtr_pin(self):
+        _, target, mtr = self.configure_legacy_forge()
+        for mapping, key, value in ((target, "experimental", True),
+                                    (mtr, "url", None),
+                                    (mtr, "sha256", "not-a-fingerprint")):
+            with self.subTest(key=key):
+                previous = mapping.get(key)
+                mapping[key] = value
+                (self.root / "config/targets.json").write_text(json.dumps(self.matrix), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "official targets"):
+                    ci.configuration(self.root)
+                mapping[key] = previous
 
     def test_tag_and_dispatch_guard_including_real_off_main_commit(self):
         self.initialize_git()
