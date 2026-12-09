@@ -51,6 +51,28 @@ class LegacyNativeHooksTest {
         assertEquals(1, nativeCalls(cache, "tick", "()V", list, "forEach", "(Ljava/util/function/Consumer;)V"));
     }
 
+    @Test void legacyColorParsingMatchesNativeFallbackAndSignedHex() throws Exception {
+        assertEquals(1, nativeCalls("org/mtr/mod/resource/ModelPropertiesPart",
+                "parseColor", "(Ljava/lang/String;I)I", "java/lang/Integer",
+                "parseInt", "(Ljava/lang/String;I)I"));
+        var mixin = Class.forName("site.benli06.mixin.LegacyColorParserMixin");
+        var action = mixin.getDeclaredMethod("parseColorOrDefault",
+                String.class, int.class, String.class, int.class);
+        action.setAccessible(true);
+        int fallback = 23;
+        for (String value : new String[]{null, "", "+", "-", "+0", "-0", "fF", "+7fffffff",
+                "-80000000", "80000000", "-80000001", "000000000000ff", "ff ",
+                "#ffffff", "0xffffff", "ＦＦ", "١a", "\uD800"}) {
+            int expected;
+            try {
+                expected = Integer.parseInt(value, 16);
+            } catch (NumberFormatException error) {
+                expected = fallback;
+            }
+            assertEquals(expected, action.invoke(null, value, 16, value, fallback), String.valueOf(value));
+        }
+    }
+
     @Test void incrementalObjAndMaterialInputUsesTheOriginalUtf8Bytes() throws Exception {
         var mixin = Class.forName("site.benli06.mixin.LegacyObjUtf8Mixin");
         var action = mixin.getDeclaredMethod("streamModelText", String.class, Charset.class);
