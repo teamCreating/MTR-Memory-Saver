@@ -1,0 +1,148 @@
+[
+  {
+    "minecraft": "1.20.1",
+    "mtr": "4.0.5",
+    "heap_mib": 1664,
+    "java": "java version \"17.0.15\" 2025-04-15 LTS",
+    "java_sha256": "9140fdefb0b860cf61f866f9fee06c8d948579e002f69883e37d76a208e779a8",
+    "fabric_profile": "fabric-loader-0.20.1-1.20.1",
+    "ordered_packs": 16,
+    "fixture_world_files": {
+      "level.dat": "110b42c04aed7d9e580a864ae2931292bb658ace3f3c5e95840be44a318b3fca"
+    },
+    "options_sha256": "2ef0e2573e661ef13088a989b43195cb63a37da23175a8894a86d76b64af8b2a",
+    "stock_mods_sha256": {
+      "fabric-api-0.92.12+1.20.1.jar": "4197ff4fbdac13cffccd267c1bc59e9fbabb2b5683a9d5f8023f4b5ea16a1c1e",
+      "MTR-fabric-4.0.5+1.20.1.jar": "68309633128fc5a70aff5cd467496ad64ec7d60dadfcdb1221f059cffed630c3"
+    },
+    "candidate_artifact": "mtr-memory-saver-0.4.10-mtr40-exp.3-mtr4.0.5-mc1.20.1-fabric0.20.1.jar",
+    "candidate_sha256": "0707fd5e5843e8bf8a8d8b4561d7171c75f45ca137d4feea38ee783ef5bc7cb9",
+    "jfr_diagnostic": false,
+    "stock_only": {
+      "run": "heap1664-1201-stock-r01",
+      "outcome": "java_heap_oom",
+      "world_joined": true,
+      "jvm_heap_argument": "-Xmx1664m",
+      "exit_code": 3,
+      "reloads_completed": 0,
+      "native_full_pack_epochs_started": 2,
+      "native_full_pack_epochs_registered": 1,
+      "programmatic_debug_handler_messages": 0,
+      "inputs_sha256": "28900091385f0ae8f96f940075503ab8b99f68ec18e1d9611a42071360d1876f",
+      "native_log_sha256": "78a836245c16ce194fa05396f06200919b6394df8fbf440d8b457ea9b16fa3a4",
+      "result_sha256": "8f2b18aa97a588e220ab5b23db7d89be8aaa81e16363d81b0156c11c93abccbb",
+      "control_sha256": "fdad989c58bc4d51396a24ee6d204ba1f51faaa2249a0cfb12cd61f5de3bc792",
+      "full_gc_count": 23,
+      "post_full_gc_occupancy_range_mib": [
+        1261,
+        1662
+      ],
+      "max_pre_gc_logged_mib": 1663,
+      "longest_gc_pause_ms": 1300.5,
+      "total_gc_pause_ms": 25740.3,
+      "sampled_post_reload_range_mib": null,
+      "gc_log_sha256": "70ff9f5fd88e4eeb96f01be51d8abf795e0d84f6eab87978c1dd2890bd02b29b"
+    },
+    "memory_saver": {
+      "run": "heap1664-1201-exp3-r01",
+      "outcome": "pass",
+      "world_joined": true,
+      "jvm_heap_argument": "-Xmx1664m",
+      "exit_code": 0,
+      "reloads_completed": 10,
+      "native_full_pack_epochs_started": 11,
+      "native_full_pack_epochs_registered": 11,
+      "programmatic_debug_handler_messages": 1,
+      "inputs_sha256": "0034bc76b916af896ad9e578fa258c6cbd25cd064467fdc0e4b93b80fcc81471",
+      "native_log_sha256": "b442eb14a53549180ee3568b984bc2f6f7a0267aedc1a36625dfbfbd564f440a",
+      "result_sha256": "3a3cde639bdb099ccff8d03bf6c0ff80ac140b109fa5cc31fbe97fad46a30663",
+      "control_sha256": "78331322fe9744dbaa26c30e4790c7d101e2aa0348da3ca47cf44d8b0c702208",
+      "full_gc_count": 5,
+      "post_full_gc_occupancy_range_mib": [
+        512,
+        562
+      ],
+      "max_pre_gc_logged_mib": 1664,
+      "longest_gc_pause_ms": 599.0,
+      "total_gc_pause_ms": 19280.3,
+      "sampled_post_reload_range_mib": [
+        1353.5,
+        1450.6
+      ],
+      "gc_log_sha256": "da9115687f1e7d71b2f309da1c3b523180d2e3bcf8d686c15b3d69114ceb8a43"
+    }
+  },
+  {
+    "minecraft": "1.20.4",
+    "mtr": "4.0.5",
+    "heap_mib": 1664,
+    "java": "java version \"17.0.15\" 2025-04-15 LTS",
+    "java_sha256": "9140fdefb0b860cf61f866f9fee06c8d948579e002f69883e37d76a208e779a8",
+    "fabric_profile": "fabric-loader-0.20.1-1.20.4",
+    "ordered_packs": 16,
+    "fixture_world_files": {
+      "level.dat": "adb8b4e88c4955bcd17010bbb5a84477d6e62c4eebb32a752c509d64f311f121"
+    },
+    "options_sha256": "2ef0e2573e661ef13088a989b43195cb63a37da23175a8894a86d76b64af8b2a",
+    "stock_mods_sha256": {
+      "fabric-api-0.97.3+1.20.4.jar": "5c11c93b21e0fbcd83dd11c6059479143f3d422bceac4153c3e55806ba9371f1",
+      "MTR-fabric-4.0.5+1.20.4.jar": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962"
+    },
+    "candidate_artifact": "mtr-memory-saver-0.4.10-mtr40-exp.3-mtr4.0.5-mc1.20.4-fabric0.20.1.jar",
+    "candidate_sha256": "9b9227079578286083c89ceae0731eff8f0c3dad174441e468ef9a54e8c185aa",
+    "jfr_diagnostic": true,
+    "stock_only": {
+      "run": "heap1664-1204-stock-r02",
+      "outcome": "java_heap_oom",
+      "world_joined": true,
+      "jvm_heap_argument": "-Xmx1664m",
+      "exit_code": 3221226505,
+      "reloads_completed": 0,
+      "native_full_pack_epochs_started": 2,
+      "native_full_pack_epochs_registered": 1,
+      "programmatic_debug_handler_messages": 0,
+      "inputs_sha256": "44c22944d3cff7a8cb8426c4a07eaa29aa398a75302c414b77b109813859a096",
+      "native_log_sha256": "9d171208e1928d05dd7e80e99513a40d35b0d690f76f059b4d7219310dbf8cee",
+      "result_sha256": "81361663bee55e239a4eee4af2d1ed1604750fd468da4d801b6a2f863724812f",
+      "control_sha256": "a3ad6dfaec670a5832ce12740e1b00d9375a839fabeed73ed69ac4a77a42e7a6",
+      "full_gc_count": 54,
+      "post_full_gc_occupancy_range_mib": [
+        1253,
+        1663
+      ],
+      "max_pre_gc_logged_mib": 1664,
+      "longest_gc_pause_ms": 1452.6,
+      "total_gc_pause_ms": 58181.4,
+      "sampled_post_reload_range_mib": null,
+      "gc_log_sha256": "c11b120d3c49ce11a0893b80f9cc800925212299b67bcce523a75b280893f727"
+    },
+    "memory_saver": {
+      "run": "heap1664-1204-exp3-r02",
+      "outcome": "pass",
+      "world_joined": true,
+      "jvm_heap_argument": "-Xmx1664m",
+      "exit_code": 0,
+      "reloads_completed": 10,
+      "native_full_pack_epochs_started": 11,
+      "native_full_pack_epochs_registered": 11,
+      "programmatic_debug_handler_messages": 1,
+      "inputs_sha256": "eb29309f84867b6c33cd1e4bb5551a41d6bc632503f71067476e07d47b45cf28",
+      "native_log_sha256": "bca9510ad94e09808bd47e588a520a80d24fc4386ad33bf6b3a418c1dc4ddb8c",
+      "result_sha256": "c77c91f7b233a2084fd7f910ab3c15d087129222e3ad513e10c8b98a90185a62",
+      "control_sha256": "79dcb76d4504a545f1b7163e89809fb3b2f09d405ee3d23d9e130638508fa4b8",
+      "full_gc_count": 8,
+      "post_full_gc_occupancy_range_mib": [
+        509,
+        534
+      ],
+      "max_pre_gc_logged_mib": 1664,
+      "longest_gc_pause_ms": 428.1,
+      "total_gc_pause_ms": 18089.0,
+      "sampled_post_reload_range_mib": [
+        1329.5,
+        1432.0
+      ],
+      "gc_log_sha256": "2e1e932525536976702cf3145bc80ba2527211f00fc5ea8c63c8d68b16c16e36"
+    }
+  }
+]
