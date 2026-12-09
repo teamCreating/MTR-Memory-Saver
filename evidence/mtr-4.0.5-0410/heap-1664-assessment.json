@@ -1,0 +1,392 @@
+{
+  "version": "0.4.10",
+  "ci_run": "https://github.com/teamCreating/MTR-Memory-Saver/actions/runs/48267299516",
+  "ci_head": "c3f147314639e6fe14ea352ba776890f6dea4dae",
+  "resource_packs_in_load_order": [
+    {
+      "name": "[MTR4.1][MTR] Taiwan Train V000 EMU3000 20251107.zip",
+      "sha256": "d741ccf09d7ce958dd6f282b52ffbf1dff1b36ec51af397cf8d1252a14059cb9"
+    },
+    {
+      "name": "[MTR4.1][材质模型包]悠日计画 交通运输类模型 8.2505.1.zip",
+      "sha256": "9b7a9b19db7db6197a4652c9df31717039e47af7d1e6930e03a5ef9bf5a378bb"
+    },
+    {
+      "name": "[MTR4.1]ChenDianMetroWayV0.5.1R.zip",
+      "sha256": "3783a1fd5b21f7d133046294be8b1562560ebce94f628b87ff104e734ed1cf9a"
+    },
+    {
+      "name": "[MTR4.1]HSM-2000 v1.2.1 (Adapted for MTR 4.0.x)-20260722-210944.zip",
+      "sha256": "3bd4eef3eb0d23c43d70efdea3be0dcd08693a58d79a5eafebc763317d1e2d86"
+    },
+    {
+      "name": "[MTR4.1]rpsync-mtr4.0.0-hxd3d-yw25t.zip",
+      "sha256": "1f2b7e941da4fe7239cbc59c6935b441fbc71cf9f15b6f7548e963c370210897"
+    },
+    {
+      "name": "[MTR4.1]rpsync-shanghaimetroaddon_v3.4.0_creating_trimmed_v2.zip",
+      "sha256": "f4f9730c4dfbb8c6998b472eb90e8a1d559704f6d0df16b53ceb96556b48325e"
+    },
+    {
+      "name": "[MTR4.1]ShirahaneVehicle v2.4.3 release_hotfix1.zip",
+      "sha256": "b5970dd8d193641909df20f61acbc5408539ba4f9a1f582d76c94aa240d3c5a3"
+    },
+    {
+      "name": "[MTR4.1]STCP Bus Pack.zip",
+      "sha256": "1d83bb1a2d34fb4f3b4f8837ab649b37104df7036acc6501054617f0bb397b31"
+    },
+    {
+      "name": "[MTR4.1]Zhongtong Base Pack - 1.1.0.zip",
+      "sha256": "7044e84cd07a2b6f9adf99a2dcd57d3ace22e9c627361e25b8bcf184cd8a66f6"
+    },
+    {
+      "name": "[MTR4.1]§9§l现代城市系列追加包§7-v2.0.zip",
+      "sha256": "ad8cb6c56f3670a7eea3ba7e9a9843771451c8e28732097ec2151ecb8ce4b27b"
+    },
+    {
+      "name": "[MTR4.1]悠日交通资源包part3-260708.zip",
+      "sha256": "4525c20d89ac07641e2426f7049de502c5d89d38c8816de154a4cc77f78b3e3c"
+    },
+    {
+      "name": "[MTR4.1]悠日计画 故事模式用材质 8.2504.zip",
+      "sha256": "5d5c0d2933572d072cc9e85f7e7ca3065407ad437e763d9b5776720f4c21837d"
+    },
+    {
+      "name": "[MTR4.1]悠日计画交通资源包part2 release v2.1-hotfix2.zip",
+      "sha256": "91738fe2780bb7ae2d115702788dc2f22feb73fc70bc884441b5578f87a0fb6a"
+    },
+    {
+      "name": "[MTR4.1]新艾利都地铁_疾锋龙号(性能优化版).zip",
+      "sha256": "0536120420708cf9705dc397ac687cc0dfb2ee123a6f894cb546b0e5338bb837"
+    },
+    {
+      "name": "[MTR4.1]新铁路铁轨基本轨包BY默淼yams.zip",
+      "sha256": "6f78adf23a2f5c26d89c3413a47ef8a09ce9997f64256b793624d8eac112879a"
+    },
+    {
+      "name": "[MTR4.1]新艾利都地铁 ERIDU-10000一期改造型.zip",
+      "sha256": "5db45298b692e3aac2414d243ae916eed8f836b15fa93e1fc09285fdfba7f6e9"
+    }
+  ],
+  "cases": [
+    {
+      "minecraft": "1.20.1",
+      "loader": "fabric",
+      "loader_version": "0.20.1",
+      "java": "java version \"17.0.15\" 2025-04-15 LTS",
+      "heap_mib": 1664,
+      "mtr": "4.0.5",
+      "target": "official-mtr405-fabric-1201",
+      "ordered_packs": 16,
+      "artifact": "mtr-memory-saver-0.4.10-mtr4.0.5-mc1.20.1-fabric0.20.1.jar",
+      "artifact_sha256": "83e242d02ba2e4b0c49ea8ad938fe4f1be43e7ab15f67ced206027bee800d548",
+      "exp3_sha256": "0707fd5e5843e8bf8a8d8b4561d7171c75f45ca137d4feea38ee783ef5bc7cb9",
+      "matching_runtime_classes": 25,
+      "changed_runtime_classes": [
+        "site/benli06/mixin/LegacyResourceTextCacheMixin.class"
+      ],
+      "stock_only": {
+        "run": "heap1664-1201-stock-r01",
+        "outcome": "java_heap_oom",
+        "world_joined": true,
+        "jvm_heap_argument": "-Xmx1664m",
+        "exit_code": 3,
+        "reloads_completed": 0,
+        "native_full_pack_epochs_started": 2,
+        "native_full_pack_epochs_registered": 1,
+        "programmatic_debug_handler_messages": 0,
+        "inputs_sha256": "28900091385f0ae8f96f940075503ab8b99f68ec18e1d9611a42071360d1876f",
+        "native_log_sha256": "78a836245c16ce194fa05396f06200919b6394df8fbf440d8b457ea9b16fa3a4",
+        "result_sha256": "8f2b18aa97a588e220ab5b23db7d89be8aaa81e16363d81b0156c11c93abccbb",
+        "control_sha256": "fdad989c58bc4d51396a24ee6d204ba1f51faaa2249a0cfb12cd61f5de3bc792",
+        "full_gc_count": 23,
+        "post_full_gc_occupancy_range_mib": [
+          1261,
+          1662
+        ],
+        "max_pre_gc_logged_mib": 1663,
+        "longest_gc_pause_ms": 1300.5,
+        "total_gc_pause_ms": 25740.3,
+        "sampled_post_reload_range_mib": null,
+        "gc_log_sha256": "70ff9f5fd88e4eeb96f01be51d8abf795e0d84f6eab87978c1dd2890bd02b29b"
+      },
+      "memory_saver": {
+        "run": "heap1664-1201-release0410-r01",
+        "outcome": "pass",
+        "world_joined": true,
+        "jvm_heap_argument": "-Xmx1664m",
+        "exit_code": 0,
+        "reloads_completed": 10,
+        "native_full_pack_epochs_started": 11,
+        "native_full_pack_epochs_registered": 11,
+        "programmatic_debug_handler_messages": 1,
+        "inputs_sha256": "d155334e0d33452067446988c367a5d47197cf08e6c7d0dd0f54a04a91f87c69",
+        "native_log_sha256": "69d3a8284afc0723a01285e9545e3bc2841b78c4d6c4031e82b827795fc7b1f8",
+        "result_sha256": "390f151b73f4f7b4da3473d17a862651502056d7c4d68e4eb5fd1106e4fe1f2a",
+        "control_sha256": "e6ed5f2040c763ca10d7da5003aee7de2458f939c5ea92f641c6d832c19bfdb8",
+        "full_gc_count": 5,
+        "post_full_gc_occupancy_range_mib": [
+          516,
+          561
+        ],
+        "max_pre_gc_logged_mib": 1663,
+        "longest_gc_pause_ms": 417.1,
+        "total_gc_pause_ms": 18837.2,
+        "sampled_post_reload_range_mib": [
+          1306.2,
+          1469.0
+        ],
+        "gc_log_sha256": "a1015de67801cd91c19d4cb3ead1e63410529d917d5962e55e4996de646d9a8c"
+      }
+    },
+    {
+      "minecraft": "1.20.1",
+      "forge": "47.4.28",
+      "forge_profile": "1.20.1-forge-47.4.28",
+      "mtr": "4.0.5",
+      "heap_mib": 1664,
+      "java": "java version \"17.0.15\" 2025-04-15 LTS",
+      "java_sha256": "9140fdefb0b860cf61f866f9fee06c8d948579e002f69883e37d76a208e779a8",
+      "ordered_packs": 16,
+      "fixture_world_files": {
+        "level.dat": "110b42c04aed7d9e580a864ae2931292bb658ace3f3c5e95840be44a318b3fca"
+      },
+      "fixture_delta": {},
+      "earlier_quick_play_crash": null,
+      "options_sha256": "2ef0e2573e661ef13088a989b43195cb63a37da23175a8894a86d76b64af8b2a",
+      "stock_mods_sha256": {
+        "MTR-forge-4.0.5+1.20.1.jar": "97466eb715ab02f50a7f7e23f920bf9fdd9d5e4bbb12620c06c6751324c66e9a"
+      },
+      "candidate_artifact": "mtr-memory-saver-0.4.10-mtr4.0.5-mc1.20.1-forge47.4.28.jar",
+      "candidate_sha256": "0ad68fd010d8611d64445bf9dcae2cef8a24ba3d2b0aafa1f99019507c28c1cf",
+      "stock_only": {
+        "run": "forge-1201-stock-1664-r01",
+        "outcome": "java_heap_oom",
+        "world_joined": true,
+        "jvm_heap_argument": "-Xmx1664m",
+        "exit_code": 3,
+        "reloads_completed": 0,
+        "native_full_pack_epochs_started": 2,
+        "native_full_pack_epochs_registered": 1,
+        "programmatic_debug_handler_messages": 0,
+        "inputs_sha256": "190fadf50b8fc58c02a4f8ae8f5ef9c9ddc9343c3d9da081cf31d68ecdd70f02",
+        "native_log_sha256": "537b412118ea60dfac3876e9173f7c4ce7fd285cc87930fa5fb3c70f2a538a78",
+        "live_vm_sha256": "932d804f7aea31a1befba0484917899f43b1fbd23c46ea55e1afc6b95d0d98ea",
+        "native_world_open_method": "quick_play",
+        "native_world_open_receipt_sha256": null,
+        "result_sha256": "2454d1fb543e181b98c399fac815a90b395fe3584e4ce692ca2a470c754ad1cf",
+        "control_sha256": "89a9342a18ce7d6cf58584d19b1ab8f7c19f681c008a279d31356b7a00531dbe",
+        "full_gc_count": 24,
+        "post_full_gc_occupancy_range_mib": [
+          1418,
+          1662
+        ],
+        "max_pre_gc_logged_mib": 1663,
+        "longest_gc_pause_ms": 1095.7,
+        "total_gc_pause_ms": 22104.0,
+        "sampled_post_reload_range_mib": null,
+        "gc_log_sha256": "2050c9d40c55c3b45ddfd9e609b6b9c15218d51ad0c030d2546f0b9ee8200bcb"
+      },
+      "memory_saver": {
+        "run": "forge-1201-candidate-1664-r01",
+        "outcome": "pass",
+        "world_joined": true,
+        "jvm_heap_argument": "-Xmx1664m",
+        "exit_code": 0,
+        "reloads_completed": 10,
+        "native_full_pack_epochs_started": 11,
+        "native_full_pack_epochs_registered": 11,
+        "programmatic_debug_handler_messages": 1,
+        "inputs_sha256": "f38b874d1d4c430513159563236fd8365841bafe4d777415437ca955bc83028d",
+        "native_log_sha256": "eb52092351c813d7f07993cb4d2472c02c917a6c77f55330bb4bcb93726d0331",
+        "live_vm_sha256": "8d3c0d138c0ebabe4fd6dd1a8bf5b145419b045ee1b2e1bd6c2b452234df2194",
+        "native_world_open_method": "quick_play",
+        "native_world_open_receipt_sha256": null,
+        "result_sha256": "937c4f19eab0ce7a65d2e76c1db6897cde008bcba165a4243017da63a33c34fe",
+        "control_sha256": "d6f7c57a03b2d487267f1ece0b8b236090cf70d14f128a08970d60d3da0df312",
+        "full_gc_count": 10,
+        "post_full_gc_occupancy_range_mib": [
+          698,
+          745
+        ],
+        "max_pre_gc_logged_mib": 1664,
+        "longest_gc_pause_ms": 578.7,
+        "total_gc_pause_ms": 22402.0,
+        "sampled_post_reload_range_mib": [
+          1391.1,
+          1477.0
+        ],
+        "gc_log_sha256": "bc7fd3b626b2b116faeaa1f49e9f452b6b8473784194b347aa4c86749edef7e7"
+      },
+      "loader": "forge",
+      "loader_version": "47.4.28",
+      "artifact": "mtr-memory-saver-0.4.10-mtr4.0.5-mc1.20.1-forge47.4.28.jar",
+      "artifact_sha256": "0ad68fd010d8611d64445bf9dcae2cef8a24ba3d2b0aafa1f99019507c28c1cf"
+    },
+    {
+      "minecraft": "1.20.4",
+      "loader": "fabric",
+      "loader_version": "0.20.1",
+      "java": "java version \"17.0.15\" 2025-04-15 LTS",
+      "heap_mib": 1664,
+      "mtr": "4.0.5",
+      "target": "official-mtr405-fabric-1204",
+      "ordered_packs": 16,
+      "artifact": "mtr-memory-saver-0.4.10-mtr4.0.5-mc1.20.4-fabric0.20.1.jar",
+      "artifact_sha256": "b5ba9380efd67508c75297ecb0489a6bb938b344d310b096f25f2fa56f1e2029",
+      "exp3_sha256": "9b9227079578286083c89ceae0731eff8f0c3dad174441e468ef9a54e8c185aa",
+      "matching_runtime_classes": 25,
+      "changed_runtime_classes": [
+        "site/benli06/mixin/LegacyResourceTextCacheMixin.class"
+      ],
+      "stock_only": {
+        "run": "heap1664-1204-stock-r02",
+        "outcome": "java_heap_oom",
+        "world_joined": true,
+        "jvm_heap_argument": "-Xmx1664m",
+        "exit_code": 3221226505,
+        "reloads_completed": 0,
+        "native_full_pack_epochs_started": 2,
+        "native_full_pack_epochs_registered": 1,
+        "programmatic_debug_handler_messages": 0,
+        "inputs_sha256": "44c22944d3cff7a8cb8426c4a07eaa29aa398a75302c414b77b109813859a096",
+        "native_log_sha256": "9d171208e1928d05dd7e80e99513a40d35b0d690f76f059b4d7219310dbf8cee",
+        "result_sha256": "81361663bee55e239a4eee4af2d1ed1604750fd468da4d801b6a2f863724812f",
+        "control_sha256": "a3ad6dfaec670a5832ce12740e1b00d9375a839fabeed73ed69ac4a77a42e7a6",
+        "full_gc_count": 54,
+        "post_full_gc_occupancy_range_mib": [
+          1253,
+          1663
+        ],
+        "max_pre_gc_logged_mib": 1664,
+        "longest_gc_pause_ms": 1452.6,
+        "total_gc_pause_ms": 58181.4,
+        "sampled_post_reload_range_mib": null,
+        "gc_log_sha256": "c11b120d3c49ce11a0893b80f9cc800925212299b67bcce523a75b280893f727"
+      },
+      "memory_saver": {
+        "run": "heap1664-1204-release0410-r01",
+        "outcome": "pass",
+        "world_joined": true,
+        "jvm_heap_argument": "-Xmx1664m",
+        "exit_code": 0,
+        "reloads_completed": 10,
+        "native_full_pack_epochs_started": 11,
+        "native_full_pack_epochs_registered": 11,
+        "programmatic_debug_handler_messages": 1,
+        "inputs_sha256": "cfa202800f1cd98f043e4a0c9d3ebef0e24faa5d5e53f00d3f09186508ebd247",
+        "native_log_sha256": "20941f34f8cb10f3f996a8f7dcb4b1da3156dd1fd40511f917dce5ee25169716",
+        "result_sha256": "59c3e82ac78cd42b277d37dc5bf0bec286eb658c8560771a276f84058414c44d",
+        "control_sha256": "72ebe0c8b943540761ab74df0ec95883a2db6106321b5ee9b1d72a9bfd048e7e",
+        "full_gc_count": 6,
+        "post_full_gc_occupancy_range_mib": [
+          495,
+          528
+        ],
+        "max_pre_gc_logged_mib": 1663,
+        "longest_gc_pause_ms": 708.9,
+        "total_gc_pause_ms": 16898.1,
+        "sampled_post_reload_range_mib": [
+          1340.9,
+          1451.9
+        ],
+        "gc_log_sha256": "709b8e268e73b3de6448c92fb69554704009151fa01427e453f341cb51488b18"
+      }
+    },
+    {
+      "minecraft": "1.20.4",
+      "forge": "49.2.13",
+      "forge_profile": "1.20.4-forge-49.2.13",
+      "mtr": "4.0.5",
+      "heap_mib": 1664,
+      "java": "java version \"17.0.15\" 2025-04-15 LTS",
+      "java_sha256": "9140fdefb0b860cf61f866f9fee06c8d948579e002f69883e37d76a208e779a8",
+      "ordered_packs": 16,
+      "fixture_world_files": {
+        "level.dat": "adb8b4e88c4955bcd17010bbb5a84477d6e62c4eebb32a752c509d64f311f121"
+      },
+      "fixture_delta": {},
+      "earlier_quick_play_crash": {
+        "run": "forge-1204-candidate-1664-r01",
+        "launcher_path": "quick_play",
+        "outcome": "forge_loot_manager_uninitialized",
+        "diagnostic": "Can not retrieve LootModifierManager until resources have loaded once.",
+        "crash_report_sha256": "91f982c194cde8afae54e528fcaf6977ff6295709b37770937e800cf53798f73",
+        "result_sha256": "6bbbb0a854bdc8c82fceb8defeb5dfbc22b791cddc67dbc099ca9fa059d7b3bd",
+        "native_log_sha256": "a69ac4eaf81cab205f6d25ecd5de8880ede3832605dd65e2c8a342eee8714822",
+        "world_joined": true,
+        "reloads_completed": 0,
+        "exit_code": 4294967295
+      },
+      "options_sha256": "2ef0e2573e661ef13088a989b43195cb63a37da23175a8894a86d76b64af8b2a",
+      "stock_mods_sha256": {
+        "MTR-forge-4.0.5+1.20.4.jar": "a70d1a5ca71ec20bb6594d1930ab061d80d7e36797a0d54b05d921111626cd30"
+      },
+      "candidate_artifact": "mtr-memory-saver-0.4.10-mtr4.0.5-mc1.20.4-forge49.2.13.jar",
+      "candidate_sha256": "8ab975c22008b0a83af3129acce1c2078f5829061b4f1eeca013fedab5da2031",
+      "stock_only": {
+        "run": "forge-1204-stock-1664-r03",
+        "outcome": "java_heap_oom",
+        "world_joined": true,
+        "jvm_heap_argument": "-Xmx1664m",
+        "exit_code": 3221226505,
+        "reloads_completed": 0,
+        "native_full_pack_epochs_started": 2,
+        "native_full_pack_epochs_registered": 1,
+        "programmatic_debug_handler_messages": 0,
+        "inputs_sha256": "ccf1ced9ef033c2aa14cf2b2baf526fb7f2376ee8578a1a210c617ec23819692",
+        "native_log_sha256": "0055a8417da486f77e02a505261b4441720ddebc4776d19126c36885797975d9",
+        "live_vm_sha256": "caf97fef22cb428a6bc8dd18da7d8078bb234970f4db892fb0f00bdc219785e2",
+        "native_world_open_method": "title",
+        "native_world_open_receipt_sha256": "9304ce37db7bae14aa2298214e069956f9d97ebee3f25ae649a3af5513022118",
+        "result_sha256": "19f16ff084889cd964febb6a56167656b3ccc81c2620668c1b638c7f4b105f0c",
+        "control_sha256": "0a500f1f43e4f46c776d9f9202e62977299d9300e406ca82d473b48518c73a54",
+        "full_gc_count": 29,
+        "post_full_gc_occupancy_range_mib": [
+          1432,
+          1663
+        ],
+        "max_pre_gc_logged_mib": 1663,
+        "longest_gc_pause_ms": 1432.3,
+        "total_gc_pause_ms": 35334.1,
+        "sampled_post_reload_range_mib": null,
+        "gc_log_sha256": "f9398f088e97fbe8208389b9c66363c42eb980ef41f37701b198c61e5b0c7bec"
+      },
+      "memory_saver": {
+        "run": "forge-1204-candidate-1664-r02",
+        "outcome": "pass",
+        "world_joined": true,
+        "jvm_heap_argument": "-Xmx1664m",
+        "exit_code": 0,
+        "reloads_completed": 10,
+        "native_full_pack_epochs_started": 11,
+        "native_full_pack_epochs_registered": 11,
+        "programmatic_debug_handler_messages": 1,
+        "inputs_sha256": "c922a75c3d6f947e34afb2b28ac2f77b2326b176edcd3c11713438dc3fb3d782",
+        "native_log_sha256": "c1b225f2c75647acedbea5d269f77bb817c0ac769ad0935532002d12f4b96b4b",
+        "live_vm_sha256": "b5e709ceb088995b1dc25d8f946ce08d9b2fc4efa8433237d0b74534c8be10a0",
+        "native_world_open_method": "title",
+        "native_world_open_receipt_sha256": "a90315a99b6f792b46051eddee2d7096dab3b0da83556458723b0d7cc9d094f6",
+        "result_sha256": "f132b55641205b1ab3bcd8b9a4e62617e2828436de26ac313eb06fd80fe1b52f",
+        "control_sha256": "6fb5f5841ea32d3e768b159535eb37d0ea80df0173959f0eac1954ea2bbc7723",
+        "full_gc_count": 10,
+        "post_full_gc_occupancy_range_mib": [
+          720,
+          742
+        ],
+        "max_pre_gc_logged_mib": 1663,
+        "longest_gc_pause_ms": 583.5,
+        "total_gc_pause_ms": 24327.5,
+        "sampled_post_reload_range_mib": [
+          1373.0,
+          1470.3
+        ],
+        "gc_log_sha256": "a2ce75079e9e3264168c37506537f406133ef43a38cbbed8ed2130738c1370fc"
+      },
+      "loader": "forge",
+      "loader_version": "49.2.13",
+      "artifact": "mtr-memory-saver-0.4.10-mtr4.0.5-mc1.20.4-forge49.2.13.jar",
+      "artifact_sha256": "8ab975c22008b0a83af3129acce1c2078f5829061b4f1eeca013fedab5da2031"
+    }
+  ]
+}

@@ -1040,3 +1040,20 @@ CI 按目标安装 Java 工具链，产物校验读取各目标的 Java 版本�
 还遇到 Maven Central 限流，导致 Forge、Mixin 和 Commons IO 依赖未解析。
 按依赖归属从 Forge 与 Minecraft 仓库解析对应坐标，Commons IO 继续从
 Maven Central 解析。重新运行完整构建矩阵。
+
+## 2026-12-09T17:16:27+08:00 (UTC+08:00)
+
+0.4.10 的 1.20.1 和 1.20.4 Fabric、Forge 正式 JAR 均完成 1664 MiB 验证。
+四组原版 MTR 4.0.5 均进入存档并在第 1 次重载耗尽 Java 堆。加装 Memory Saver
+后，四组均加载同序 16 包并完成 10 次全量重载，第 10 轮由控制器调用
+Minecraft 原生 F3+T 处理分支，全部正常退出。各组逐轮验证车辆、标识、轨道、
+物件和升降梯注册。
+
+Forge 1.20.4 的初次 Quick Play 试验触发 Forge 的 LootModifierManager
+初始化错误。正式对照的两组用同一原生标题界面入口打开原存档，存档字节和
+难度保持一致。Fabric 1.20.1 的控制器在启动阶段遇到 Windows 状态文件读取
+冲突，重连原进程后完成全部 10 轮。四个 JAR 的 SHA-256 与通过 Linux 和
+Windows 构建矩阵的 CI 产物一致。
+
+[1664 MiB 正式包验证记录](evidence/mtr-4.0.5-0410/heap-1664-assessment.json)
+[构建检查](https://github.com/teamCreating/MTR-Memory-Saver/actions/runs/48267299516)

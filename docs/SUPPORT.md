@@ -45,9 +45,12 @@ matching Minecraft version and loader. Fabric also requires Fabric API.
 | 1.20.1 | Forge `47.4.28` | `official-mtr405-forge-1201` |
 | 1.20.4 | Forge `49.2.13` | `official-mtr405-forge-1204` |
 
-The Fabric adaptation completed 10 reloads of the same 16-pack fixture at
-`-Xmx1664m`. Both stock Fabric clients ran out of Java heap during the first
-reload. [Fabric development build evidence](../evidence/mtr-4.0.5-exp3/heap-1664-assessment.json)
+All four 0.4.10 JARs completed 10 reloads of the same 16-pack fixture at
+`-Xmx1664m` and exited normally. All four stock clients ran out of Java heap
+during the first reload. The controller called Minecraft's native F3+T handler
+for the last reload. Both Forge 1.20.4 comparison clients opened the original
+save from the title screen. An earlier Quick Play launch hit a Forge loot
+modifier initialization error. [Exact-artifact runtime results](../evidence/mtr-4.0.5-0410/heap-1664-assessment.json)
 
 ## Historical targets and releases
 
