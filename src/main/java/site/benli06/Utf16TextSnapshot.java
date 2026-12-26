@@ -22,11 +22,37 @@ final class Utf16TextSnapshot implements AutoCloseable {
     private byte[] bytes;
     private ByteBuffer buffer;
     private boolean activeReader;
+    private final boolean buffered;
+    private int pending;
+    private long stored;
 
-    Utf16TextSnapshot(Path directory) { this.directory = directory; }
+    // Native model snapshots are consumed sequentially. Keep one small page in
+    // memory and spill only on overflow. Other callers retain eager file semantics.
+    Utf16TextSnapshot(int pageBytes) {
+        directory = null;
+        buffered = true;
+        bytes = new byte[pageBytes];
+        buffer = ByteBuffer.wrap(bytes);
+    }
+
+    Utf16TextSnapshot(Path directory) { this.directory = directory; buffered = false; }
     boolean exists() { return channel != null; }
 
     void begin(List<String> segments, ReadAdmission admission) throws IOException {
+        openChannel(admission);
+        bytes = new byte[8192];
+        buffer = ByteBuffer.wrap(bytes);
+        char[] chars = new char[4096];
+        for (String segment : segments) {
+            for (int offset = 0; offset < segment.length();) {
+                int count = Math.min(chars.length, segment.length() - offset);
+                segment.getChars(offset, offset + count, chars, 0);
+                write(chars, count, admission); offset += count;
+            }
+        }
+    }
+
+    private void openChannel(ReadAdmission admission) throws IOException {
         Path parent = directory == null ? Path.of(System.getProperty("java.io.tmpdir")) : directory;
         FileAttribute<?>[] attributes = parent.getFileSystem().supportedFileAttributeViews().contains("posix")
                 ? new FileAttribute<?>[]{PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rw-------"))}
@@ -41,16 +67,19 @@ final class Utf16TextSnapshot implements AutoCloseable {
                 // A collision belongs to another owner; never delete or reuse it.
             }
         }
-        bytes = new byte[8192];
-        buffer = ByteBuffer.wrap(bytes);
-        char[] chars = new char[4096];
-        for (String segment : segments) {
-            for (int offset = 0; offset < segment.length();) {
-                int count = Math.min(chars.length, segment.length() - offset);
-                segment.getChars(offset, offset + count, chars, 0);
-                write(chars, count, admission); offset += count;
-            }
+    }
+
+    private void flush(ReadAdmission admission) throws IOException {
+        buffer.clear().limit(pending);
+        while (buffer.hasRemaining()) {
+            admission.checkLength(0);
+            if (channel.write(buffer) == 0) Thread.yield();
         }
+        pending = 0;
+    }
+
+    void finish(ReadAdmission admission) throws IOException {
+        if (channel != null && pending > 0) flush(admission);
     }
 
     void write(char[] chars, int count, ReadAdmission admission) throws IOException {
@@ -61,15 +90,16 @@ final class Utf16TextSnapshot implements AutoCloseable {
         Objects.checkFromIndexSize(start, count, chars.length);
         for (int offset = 0; offset < count;) {
             admission.checkLength(0);
-            int units = Math.min(bytes.length / 2, count - offset);
-            for (int i = 0; i < units; i++) {
-                char c = chars[start + offset + i]; bytes[2 * i] = (byte) (c >>> 8); bytes[2 * i + 1] = (byte) c;
+            if (pending == bytes.length) {
+                if (channel == null) openChannel(admission);
+                flush(admission);
             }
-            buffer.clear().limit(2 * units);
-            while (buffer.hasRemaining()) {
-                admission.checkLength(0);
-                if (channel.write(buffer) == 0) Thread.yield();
-            }
+            int units = Math.min((bytes.length - pending) / 2, count - offset);
+            buffer.clear().position(pending);
+            buffer.asCharBuffer().put(chars, start + offset, units);
+            pending += 2 * units;
+            stored += units;
+            if (!buffered) flush(admission);
             offset += units;
         }
     }
@@ -105,31 +135,38 @@ final class Utf16TextSnapshot implements AutoCloseable {
 
     /** A bounded view; closing it leaves the channel with its explicit snapshot owner. */
     Reader reader(long expected, ReadAdmission admission) throws IOException {
-        if (channel == null) throw new IOException("Text snapshot is closed");
+        if (buffer == null) throw new IOException("Text snapshot is closed");
         if (activeReader) throw new IOException("Text snapshot already has a reader");
-        if (channel.size() != Math.multiplyExact(2L, expected))
+        if (stored != expected || (channel != null && channel.size() != Math.multiplyExact(2L, expected)))
             throw new IOException("Text snapshot decoded length mismatch");
-        rewind();
+        if (channel != null) {
+            rewind();
+            buffer.clear().limit(0);
+        } else buffer.clear().limit(pending);
         activeReader = true;
         return new Reader() {
             private long units;
             private boolean closed;
             @Override public int read(char[] chars, int offset, int length) throws IOException {
                 Objects.checkFromIndexSize(offset, length, chars.length);
-                if (closed || channel == null) throw new IOException("Text snapshot reader is closed");
+                if (closed || buffer == null) throw new IOException("Text snapshot reader is closed");
                 admission.checkLength(units);
                 if (length == 0) return 0;
                 if (units == expected) return -1;
-                int count = (int) Math.min(Math.min(length, bytes.length / 2), expected - units);
-                buffer.clear().limit(2 * count);
-                while (buffer.hasRemaining()) {
-                    admission.checkLength(units);
-                    int read = channel.read(buffer);
-                    if (read < 0) throw new IOException("Text snapshot decoded length mismatch");
-                    if (read == 0) Thread.yield();
+                if (!buffer.hasRemaining()) {
+                    int page = (int) Math.min(bytes.length, 2L * (expected - units));
+                    buffer.clear().limit(page);
+                    while (buffer.hasRemaining()) {
+                        admission.checkLength(units);
+                        int read = channel.read(buffer);
+                        if (read < 0) throw new IOException("Text snapshot decoded length mismatch");
+                        if (read == 0) Thread.yield();
+                    }
+                    buffer.flip();
                 }
-                buffer.flip();
-                for (int i = 0; i < count; i++) chars[offset + i] = buffer.getChar();
+                int count = Math.min(length, buffer.remaining() / 2);
+                buffer.asCharBuffer().get(chars, offset, count);
+                buffer.position(buffer.position() + count * 2);
                 units += count;
                 return count;
             }
@@ -140,6 +177,8 @@ final class Utf16TextSnapshot implements AutoCloseable {
     @Override public void close() throws IOException {
         SeekableByteChannel owned = channel;
         channel = null;
+        buffer = null;
+        bytes = null;
         activeReader = false;
         if (owned != null) owned.close();
     }
