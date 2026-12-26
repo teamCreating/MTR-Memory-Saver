@@ -12,6 +12,53 @@ import org.junit.jupiter.api.Timeout;
 
 @Timeout(20)
 class TextLifecycleTest {
+    @Test void rawModeReusesStringWithoutPackingAndStillEvicts() {
+        var admission = new ReadAdmission(1, 10_000);
+        var cache = new BoundedTextCache(10_000, admission, false);
+        String value = "a".repeat(4096) + "\udfff";
+        assertSame(value, cache.get("a", ignored -> value));
+        assertSame(value, cache.get("a", ignored -> fail()));
+        assertArrayEquals(new long[]{1, 1, 0, 0, 0, 0, 0}, cache.activity());
+        assertEquals(0, admission.workspaceStatistics()[2]);
+        cache.get("b", ignored -> value);
+        assertEquals(1, cache.budgetStatistics()[3]);
+        assertEquals("fresh", cache.get("a", ignored -> "fresh"));
+        cache.get("large", ignored -> "b".repeat(5000));
+        assertEquals(1, cache.activity()[4]);
+        assertTrue(cache.budgetStatistics()[2] <= 10_000);
+        cache.clear();
+        assertEquals(0, cache.budgetStatistics()[1]);
+    }
+
+    @Test void reloadPollingIsThrottledAndCannotReenterOrRunOnWorkers() throws Exception {
+        var clock = new java.util.concurrent.atomic.AtomicLong();
+        var calls = new AtomicInteger();
+        var events = new ReloadEvents[1];
+        events[0] = new ReloadEvents(clock::get, () -> {
+            calls.incrementAndGet();
+            clock.addAndGet(200_000_000L);
+            events[0].betweenReads();
+        });
+        var reload = events[0];
+        reload.begin();
+        clock.set(99_999_999L);
+        reload.betweenReads();
+        assertEquals(0, calls.get());
+        clock.incrementAndGet();
+        Thread worker = new Thread(reload::betweenReads);
+        worker.start();
+        worker.join();
+        assertEquals(0, calls.get());
+        reload.betweenReads();
+        reload.betweenReads();
+        assertEquals(1, reload.finish());
+        clock.addAndGet(200_000_000L);
+        reload.betweenReads();
+        assertEquals(1, calls.get());
+        reload.begin();
+        assertEquals(0, reload.finish());
+    }
+
     @Test void exactCodeUnitsAndFirstReaderIdentity() {
         var admission = new ReadAdmission(2, 100_000);
         var cache = new BoundedTextCache(1_000_000, admission);

@@ -103,8 +103,13 @@ public final class BoundedTextCache {
     }
     private final long budget;
     private final ReadAdmission admission;
+    private final boolean compress;
     private volatile Epoch current = new Epoch();
     public BoundedTextCache(long budget, ReadAdmission admission) {
+        this(budget, admission, true);
+    }
+    BoundedTextCache(long budget, ReadAdmission admission, boolean compress) {
+        this.compress = compress;
         if (budget < 1) throw new IllegalArgumentException("Text cache budget must be positive");
         this.budget = budget; this.admission = admission;
     }
@@ -134,8 +139,12 @@ public final class BoundedTextCache {
                 if (raw != null) admission.checkLength(raw.length());
                 Text text = Text.raw(raw);
                 boolean cacheable = text != null && text.weight(key) <= budget;
-                synchronized (epoch) { if (cacheable) epoch.compressionAttempts++; else epoch.bypasses++; }
-                if (cacheable) text = Text.pack(raw, admission);
+                // Keep the reader's immutable String on the fast path. The same
+                // conservative UTF-16 weight applies with compact strings disabled.
+                if (cacheable && compress) {
+                    synchronized (epoch) { epoch.compressionAttempts++; }
+                    text = Text.pack(raw, admission);
+                }
                 synchronized (epoch) {
                     if (epoch.retired) throw new CancellationException("Resource generation retired");
                     if (cacheable) {
@@ -148,7 +157,7 @@ public final class BoundedTextCache {
                         }
                         epoch.values.put(key, text); epoch.weight += weight;
                         epoch.peak = Math.max(epoch.peak, epoch.weight);
-                    }
+                    } else epoch.bypasses++;
                     pending.ready.complete(text);
                 }
                 return raw; // Preserve the initial reader's String identity.
