@@ -3,7 +3,6 @@ package site.benli06;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
@@ -24,8 +23,8 @@ public final class NativeResourceSnapshots {
         try (var scope = ReadAdmission.GLOBAL.open()) {
             var resource = Minecraft.getInstance().getResourceManager().getResource(resourceId);
             // The native provider returns empty text for a missing resource; parsing it still fails normally.
-            return Optional.of(ResourceTextSnapshot.open(resource.isPresent() ? resource.get()::open
-                    : () -> new ByteArrayInputStream(new byte[0]), StandardCharsets.UTF_8, ReadAdmission.GLOBAL));
+            return Optional.of(ResourceTextSnapshot.openModel(resource.isPresent() ? resource.get()::open
+                    : () -> new ByteArrayInputStream(new byte[0]), ReadAdmission.GLOBAL));
         } catch (IOException error) { throw new UncheckedIOException(resourceId.toString(), error); }
     }
 }

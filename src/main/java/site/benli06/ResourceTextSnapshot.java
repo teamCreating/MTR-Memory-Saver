@@ -33,9 +33,18 @@ public final class ResourceTextSnapshot implements AutoCloseable {
     }
 
     static ResourceTextSnapshot open(StrictResourceText.StreamOpener source, Charset charset, ReadAdmission admission, Path directory) throws IOException {
+        return open(source, charset, admission, directory, false);
+    }
+
+    static ResourceTextSnapshot openModel(StrictResourceText.StreamOpener source, ReadAdmission admission) throws IOException {
+        return open(source, StandardCharsets.UTF_8, admission, null, true);
+    }
+
+    private static ResourceTextSnapshot open(StrictResourceText.StreamOpener source, Charset charset, ReadAdmission admission,
+                                             Path directory, boolean buffered) throws IOException {
         ResourceTextSnapshot result = null;
         try (var scope = admission.open()) {
-            try (InputStream input = source.open()) { result = capture(input, charset, admission, directory); }
+            try (InputStream input = source.open()) { result = capture(input, charset, admission, directory, buffered); }
             return result;
         } catch (Throwable error) {
             if (result != null) {
@@ -47,9 +56,14 @@ public final class ResourceTextSnapshot implements AutoCloseable {
     }
 
     static ResourceTextSnapshot capture(InputStream input, Charset charset, ReadAdmission admission, Path directory) throws IOException {
-        Utf16TextSnapshot snapshot = new Utf16TextSnapshot(directory);
+        return capture(input, charset, admission, directory, false);
+    }
+
+    private static ResourceTextSnapshot capture(InputStream input, Charset charset, ReadAdmission admission,
+                                                Path directory, boolean buffered) throws IOException {
+        Utf16TextSnapshot snapshot = buffered ? new Utf16TextSnapshot(65536) : new Utf16TextSnapshot(directory);
         try (var scope = admission.open()) {
-            snapshot.begin(List.of(), admission);
+            if (!buffered) snapshot.begin(List.of(), admission);
             var decoded = new InputStreamReader(input, charset == null ? Charset.defaultCharset() : charset);
             // The digest consumes the decoded stream while the same characters are
             // captured. The caller continues to own the source stream.
@@ -67,6 +81,7 @@ public final class ResourceTextSnapshot implements AutoCloseable {
             };
             String digest = ResourceTextDigest.sha256(captured);
             admission.checkLength(captured.length);
+            snapshot.finish(admission);
             return new ResourceTextSnapshot(snapshot, admission, captured.length, digest);
         } catch (Throwable error) {
             try { snapshot.close(); }

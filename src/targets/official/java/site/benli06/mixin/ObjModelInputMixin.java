@@ -8,7 +8,11 @@ import org.mtr.model.ObjModelLoader;
 import org.mtr.model.NewOptimizedModelGroup;
 import org.mtr.libraries.de.javagl.obj.Obj;
 import org.mtr.libraries.de.javagl.obj.Mtl;
-import org.mtr.libraries.de.javagl.obj.ObjSplitting;
+import org.mtr.libraries.de.javagl.obj.ObjUtils;
+import org.mtr.libraries.de.javagl.obj.ReadableObj;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import site.benli06.ObjFaceInput;
 import org.mtr.libraries.it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
@@ -22,11 +26,23 @@ abstract class ObjModelInputMixin extends ModelLoaderBase implements ObjModelAss
     protected abstract NewOptimizedModelGroup buildNative(Obj obj, Object2ObjectOpenHashMap<String, Mtl> materials,
                                                           Function<String, ResourceLocation> textures, boolean flipV);
 
+    @Redirect(method = "lambda$loadModel$5", at = @At(value = "INVOKE",
+            target = "Lorg/mtr/libraries/de/javagl/obj/ObjUtils;convertToRenderable(Lorg/mtr/libraries/de/javagl/obj/ReadableObj;)Lorg/mtr/libraries/de/javagl/obj/Obj;"))
+    private Obj mtrMemory$faceInput(ReadableObj input) {
+        return ObjFaceInput.triangles(input);
+    }
+
     @Override public void assemble(Obj obj, Object2ObjectOpenHashMap<String, Mtl> materials,
                                    Function<String, ResourceLocation> textures, boolean flipV) {
         if (!canLoadModel()) throw new IllegalStateException("OBJ source was already loaded");
         // VehicleModel's audited OBJ factory always requests splitModel=true.
-        ObjSplitting.splitByGroups(obj).forEach((name, group) -> addModel(name, buildNative(group, materials, textures, flipV)));
+        // Same order and nonempty filter as splitByGroups, without retaining all submeshes.
+        for (int i = 0; i < obj.getNumGroups(); i++) {
+            var group = obj.getGroup(i);
+            if (group.getNumFaces() == 0) continue;
+            var part = ObjUtils.groupToObj(obj, group, null);
+            addModel(group.getName(), buildNative(part, materials, textures, flipV));
+        }
         setModelLoaded();
     }
 }

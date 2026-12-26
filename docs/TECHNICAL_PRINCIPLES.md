@@ -149,9 +149,10 @@ flowchart TD
 
 1. **L1 路径键前置命中**：
    - 使用 [ResourceSourceKey.java](../src/main/java/site/benli06/ResourceSourceKey.java) 组合 `(providerIdentity, modelId, textureId, flipV)`。`providerIdentity` 使用 `System.identityHashCode` 与引用相等 `==` 判定，区分不同资源包或不同 `ResourceProvider` 实例在同路径下的资源。
+   - 0.5.0 在官方车辆 Blockbench 请求的两级键中都增加已选择的 DISPLAY 名称集合。空集合表示无显示部件，未指定表示公共工厂调用，需保留所有部件。
    - L1 命中直接返回既有 `CompletableFuture`，不执行文件读取、UTF-16 解码与 SHA-256 计算。
 2. **L2 内容去重与许可释放顺序**：
-   - `SharedBlockbenchCache` 在工作线程捕获快照、算得 SHA-256 后计算 `Content(sha256Utf8Digest, textureId, flipV)`。若本世代已有相同内容键，线程在 `try (var owner = prepared.owner())` 内**先关闭快照通道并退出 `ReadAdmission` 作用域，再订阅主任务的 Future**，避免持有读许可等待其他任务造成死锁。
+   - `SharedBlockbenchCache` 在工作线程捕获快照、算得 SHA-256 后计算 `Content(sha256Utf8Digest, textureId, flipV, displays)`。若本世代已有相同内容键，线程在 `try (var owner = prepared.owner())` 内**先关闭快照通道并退出 `ReadAdmission` 作用域，再订阅主任务的 Future**，避免持有读许可等待其他任务造成死锁。
    - `StreamedObjCache` 有意将 L2 键也绑定为 `ResourceSourceKey`。原因是 `.obj` 文本按相对引用指向关联 `.mtl` 和贴图，文本完全一致但路径不同的 `.obj` 可能绑定不同的材质文件。
 3. **有界队列、原生票据计数与异常保留**：
    - 使用公平信号量 `Semaphore(workerCount + queueCapacity, true)`（默认 `2 + 64 = 66` 槽位）、有界 `ArrayBlockingQueue`、`MTR-memory-parse` 守护线程池和 `MTR-memory-timeout`（默认 `300 s`）。入队任务仅携带轻量 `Supplier<Prepared<C, V>>` 描述符，不捕获完整源文本。
@@ -204,12 +205,23 @@ flowchart TD
 
 > 注：[config/targets.json](../config/targets.json) 另保留面向定制版 `Performance v6` 的历史预设 `v6-nf248` 与 `v6-nf265`，当前新验证暂停。
 
+#### 0.5.0 连续重载
+
+[ModelReloadCache](../src/main/java/site/benli06/ModelReloadCache.java) 仅在相邻两次注册之间复用 CPU 模型源。新旧两张表合计按估算权重限额，3 GiB 堆时 OBJ 至多 256 MiB，车辆 Blockbench 至多 768 MiB。网格与车辆共享，限额不预分配，也不代表实测堆占用。上一轮未命中的条目在注册返回时释放引用。每次重新读取当前提供方的模型内容，核对路径、纹理、翻转与摘要。OBJ 依次核对 MTL 名称与内容，材质读取失败或退回字符串路径时放弃跨轮复用。车辆 Blockbench 源只保留匹配的显示变换。日志中的 parses 表示本轮调度的唯一任务数，实际重新组装数还要扣除 pipeline 报告的复用数。
+
+[ObjReadAhead](../src/targets/official/java/site/benli06/ObjReadAhead.java) 在 OBJ 达到 262,144 个 UTF-16 码元时，由一个后台线程读取已完成的快照并转码，解析器同时消费上一页。每个已获许可的解析器只预取一页 64 KiB。同文件首次 ZIP 解压和内容校验仍先完成。3 GiB 堆时达到 8,388,608 个码元的 OBJ 串行组装。较小模型仍可并行。
+
 ### 3.2 JVM 系统属性与内存统计口径
 
-所有运行参数在初始化时从 `-D` 系统属性读取一次。非法、非正整数或不一致的配置会立即抛出 `IllegalArgumentException`（见 [ReadAdmission.java](../src/main/java/site/benli06/ReadAdmission.java) 与 [RUNTIME_DESIGN.md](RUNTIME_DESIGN.md)）：
+读取与调度的数值参数在初始化时从 `-D` 系统属性读取一次。非法、非正整数或不一致的配置会立即抛出 `IllegalArgumentException`（见 [ReadAdmission.java](../src/main/java/site/benli06/ReadAdmission.java) 与 [RUNTIME_DESIGN.md](RUNTIME_DESIGN.md)）：
 
 | JVM 系统属性 | `3 GiB` (`-Xmx3072M`) 默认参考值 | 约束条件与说明 |
 | :--- | :--- | :--- |
+| `mtr.memory.disableObjReadAhead` | false | 关闭 OBJ 快照预读 |
+| `mtr.memory.disableObjReuse` | false | 关闭 OBJ 跨轮复用 |
+| `mtr.memory.disableBlockbenchReuse` | false | 恢复原有车辆模型工厂与显示部件选择时序 |
+| `mtr.memory.disableTextureReuse` | false | 关闭大型 MTR PNG 的跨轮校验和复用 |
+| `mtr.memory.disableTextureStripes` | false | 关闭分条带上传 |
 | `mtr.memory.readers` | `2` | 并发读取 / 解压 / 模块解析作用域上限（`>= 1`，允许同线程嵌套） |
 | `mtr.memory.parsers` | `2` | `GenerationWorkCache` 工作线程数（`>= 1`） |
 | `mtr.memory.parseQueue` | `64` | 额外轻量描述符队列容量（`>= 1`；总槽位 = `parsers + parseQueue`） |
@@ -230,7 +242,7 @@ flowchart TD
 ### 3.3 Mixin 与 Accessor 列表（当前 Official 目标 18 项）
 
 <details>
-<summary>展开查看：0.4.8 Official 目标全部 18 个 Mixin / Accessor 注入点列表（13 公共 + 5 Official）</summary>
+<summary>展开查看：0.5.0 Official 目标全部 19 个 Mixin / Accessor 注入点列表（13 公共 + 6 Official）</summary>
 
 | 作用域 | Mixin / Accessor 类 | 目标 MTR 类与方法/字段 | 注入职责 |
 | :--- | :--- | :--- | :--- |
@@ -248,8 +260,9 @@ flowchart TD
 | 公共 | [ResourceReloadMixin](../src/main/java/site/benli06/mixin/ResourceReloadMixin.java) | `CustomResourceLoader.reload` (`HEAD` / `RETURN`) | 协调世代切换、记录工作区与 LRU 状态，并清理原生残留集合 |
 | 公共 | [SourceLifetimeMixin](../src/main/java/site/benli06/mixin/SourceLifetimeMixin.java) | `CustomResourceLoader.reload` (`HEAD` / `RETURN`) | 触发 `SharedBlockbenchCache.beginReload()` 与 `finishRegistration()` |
 | Official | [ResourceTextReadMixin](../src/targets/official/java/site/benli06/mixin/ResourceTextReadMixin.java) | `CustomResourceLoader.reload`（5 处 `ResourceProvider`）及 ``lambda$readResource$22`` | 在 5 处已审计传参点包装 `NativeResourceSnapshots.wrap`；用 `StrictResourceText` 传播存在资源的 I/O 错误 |
-| Official | [ObjVehicleFactoryMixin](../src/targets/official/java/site/benli06/mixin/ObjVehicleFactoryMixin.java) | `VehicleModel.getModelLoaderBase` (`HEAD`) | 对非 `DEBUG` 且来自快照提供方的 `.obj` 请求转交 `StreamedObjCache` |
-| Official | [ObjModelInputMixin](../src/targets/official/java/site/benli06/mixin/ObjModelInputMixin.java) | `ObjModelLoader` | 流式接入 `.obj` / `.mtl` 输入并经 `@Invoker("loadModel")` 复用原生 `ObjSplitting.splitByGroups` |
+| Official | [ObjVehicleFactoryMixin](../src/targets/official/java/site/benli06/mixin/ObjVehicleFactoryMixin.java) | `VehicleModel` 的三个构造器和 `getModelLoaderBase` | 仅官方快照提供方且未启用 DEBUG 时，OBJ 走流式读取，车辆 BB 在属性确定所需显示部件后提交任务 |
+| Official | [ObjModelInputMixin](../src/targets/official/java/site/benli06/mixin/ObjModelInputMixin.java) | `ObjModelLoader` | 按原顺序以 `ObjUtils.groupToObj` 逐组调用原生 `loadModel`，完整面直接使用独立角点索引，多边形先三角化 |
+| Official | [MtrTextureUploadMixin](../src/targets/official/java/site/benli06/mixin/MtrTextureUploadMixin.java) | `SimpleTexture.load`、`doLoad` | 对 mtr 命名空间的超大 PNG 校验内容、设置与 GL 对象，首次上传分条带提交，最后恢复跳过行数并释放原图 |
 | Official | [ObjSourceLifetimeMixin](../src/targets/official/java/site/benli06/mixin/ObjSourceLifetimeMixin.java) | `CustomResourceLoader.reload` (`HEAD` / `RETURN`) | 管理 `StreamedObjCache` 世代生命周期 |
 | Official | [VertexColorMixin](../src/targets/official/java/site/benli06/mixin/VertexColorMixin.java) | `StoredVertexData.write` (`NEW java/awt/Color`) | 将 `(255, 255, 255, 255)` 纯白复用为 `Color.WHITE` |
 

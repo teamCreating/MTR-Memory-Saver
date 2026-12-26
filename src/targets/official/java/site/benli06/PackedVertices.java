@@ -4,6 +4,7 @@ import java.io.*;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ArrayBlockingQueue;
 import java.util.zip.Deflater;
 import java.util.zip.DeflaterOutputStream;
 import java.util.zip.InflaterInputStream;
@@ -20,6 +21,9 @@ public final class PackedVertices {
     private record Block(int count, byte[] bytes) {}
     private static final int RECORD_BYTES = 9 * Integer.BYTES;
     private static final int BUFFER_VERTICES = 1024;
+    // Keep even incompressible block output below the usual G1 humongous threshold.
+    private static final int BLOCK_VERTICES = 6144;
+    private static final ArrayBlockingQueue<Deflater> IDLE = new ArrayBlockingQueue<>(2);
     private Block first;
     private ArrayList<Block> additional;
     private int size;
@@ -33,17 +37,28 @@ public final class PackedVertices {
     }
 
     public void append(List<StoredVertexData> vertices) {
-        if (vertices.isEmpty()) return;
-        add(encode(vertices.size(), sink -> vertices.forEach(v -> sink.vertex(
-                v.x(), v.y(), v.z(), v.color().getRGB(), v.u(), v.v(),
-                v.normalX(), v.normalY(), v.normalZ()))));
+        for (int offset = 0; offset < vertices.size();) {
+            int end = offset + Math.min(vertices.size() - offset, BLOCK_VERTICES);
+            var part = vertices.subList(offset, end);
+            add(encode(part.size(), sink -> part.forEach(v -> sink.vertex(
+                    v.x(), v.y(), v.z(), v.color().getRGB(), v.u(), v.v(),
+                    v.normalX(), v.normalY(), v.normalZ()))));
+            offset = end;
+        }
     }
 
     public void appendTransformed(PackedVertices source, double x, double y, double z, boolean flip) {
         if (source.size() == 0) return;
         int factor = flip ? -1 : 1;
         // The release casts offsets to float before addition, including signed-zero behavior.
-        add(encode(source.size(), sink -> source.emit((vx, vy, vz, color, u, v, nx, ny, nz) ->
+        // Preserve block boundaries even for nested transforms and self-appends.
+        int more = source.additional == null ? 0 : source.additional.size();
+        transform(source.first, x, y, z, factor);
+        for (int i = 0; i < more; i++) transform(source.additional.get(i), x, y, z, factor);
+    }
+
+    private void transform(Block block, double x, double y, double z, int factor) {
+        add(encode(block.count(), sink -> decode(block, (vx, vy, vz, color, u, v, nx, ny, nz) ->
                 sink.vertex(vx * factor + (float) x, vy + (float) y, vz * factor + (float) z,
                         color, u, v, nx * factor, ny, nz * factor))));
     }
@@ -66,7 +81,8 @@ public final class PackedVertices {
     private static Block encode(int count, Source source) {
         int bufferSize = Math.min(count, BUFFER_VERTICES) * RECORD_BYTES;
         ByteArrayOutputStream bytes = new ByteArrayOutputStream(Math.min(bufferSize, 4096));
-        Deflater deflater = new Deflater(Deflater.BEST_SPEED);
+        Deflater deflater = IDLE.poll();
+        if (deflater == null) deflater = new Deflater(Deflater.BEST_SPEED);
         try (DeflaterOutputStream stream = new DeflaterOutputStream(bytes, deflater,
                 Math.max(512, Math.min(bufferSize, 16384)))) {
             class Writer implements Sink {
@@ -93,7 +109,10 @@ public final class PackedVertices {
             if (writer.written != count) throw new IllegalStateException("Vertex count changed while packing");
             writer.flush();
         } catch (IOException error) { throw new UncheckedIOException(error); }
-        finally { deflater.end(); }
+        finally {
+            deflater.reset();
+            if (!IDLE.offer(deflater)) deflater.end();
+        }
         return new Block(count, bytes.toByteArray());
     }
 
