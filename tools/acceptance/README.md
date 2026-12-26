@@ -188,3 +188,20 @@ a probe pass. See [the full protocol](../../docs/ACCEPTANCE.md).
 The migrated Java/JFR tools originate in this project's parent history. Their
 namespace and entry points were adapted here; original historical evidence remains
 unchanged. New reports identify current sources and binaries separately.
+
+## Resource text replay (Java 21)
+
+Run the same local ZIP directory in two fresh JVMs, using the built mod JAR as
+`$jar` and the directory as `$packs`:
+
+```powershell
+foreach ($mode in 'false', 'true') {
+    java -Xms512M -Xmx3072M "-Dmtr.memory.compressText=$mode" -cp $jar tools/acceptance/ResourceTextReplay.java $packs
+}
+```
+
+Each OBJ, MTL, JSON and BBModel entry is requested twice in succession.
+Compare units, checksum, reads, hits, unpacks, compression attempts, bypasses,
+failures and pending reads. Budget fields are limit, retained weight, peak and
+evictions. This measures adjacent reuse only. Use the [client procedure](../../docs/ACCEPTANCE.md)
+for startup and reload results.

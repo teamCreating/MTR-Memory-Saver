@@ -6,7 +6,7 @@
 
 Minecraft `1.21.1` client · NeoForge or Fabric · Java `21` · Official MTR `4.1.0-beta.2` · Mod ID `mtr_memory_sharing` · [MIT](LICENSE)
 
-Version `0.4.10` adds Fabric for Minecraft 1.21.1 and accepts newer NeoForge patches in the `21.1` series. [Release notes](docs/releases/v0.4.10.md) · [Support matrix](docs/SUPPORT.md)
+The [0.5.0 candidate](docs/releases/v0.5.0.md) reuses decoded resource text and services window events during registration. Minecraft 1.21.1 keeps its 3 GiB heap target. The measurements below apply to the listed earlier builds. See the [support matrix](docs/SUPPORT.md).
 
 **MTR Memory Saver** prevents `OutOfMemoryError` crashes and cuts required Java heap by over **75%** when running large **Official MTR `4.1.0-beta.2`** vehicle resource pack collections. Drop the JAR into `mods/`—models, textures, interaction boxes, displays, and doors stay lossless and your resource pack ZIPs stay untouched.
 
