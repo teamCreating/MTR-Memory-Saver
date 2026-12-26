@@ -12,6 +12,7 @@ import site.benli06.mixin.ModelLoaderAccess;
 import net.minecraft.resources.ResourceLocation;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
+import java.util.concurrent.Semaphore;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.CompletionException;
 import org.mtr.MTR;
@@ -36,9 +37,10 @@ public final class SharedBlockbenchCache {
         Throwable failure;
         ParseCapture(ModelLoaderBase source) { this.source = source; }
     }
+    private static final Semaphore LARGE_MODELS = new Semaphore(1, true);
     private static final ThreadLocal<ParseCapture> OWNED_PARSE = new ThreadLocal<>();
     private static final GenerationWorkCache<Request, Content, ModelLoaderBase> CACHE = new GenerationWorkCache<>(
-            ReadAdmission.positiveProperty("mtr.memory.parsers", 2),
+            ReadAdmission.positiveProperty("mtr.memory.parsers", ReadAdmission.modelParallelism()),
             ReadAdmission.positiveProperty("mtr.memory.parseQueue", 64),
             Duration.ofSeconds(ReadAdmission.positiveProperty("mtr.memory.parseTimeoutSeconds", 300)),
             ReadAdmission.GLOBAL, ModelLoaderBase::parseStarted, ModelLoaderBase::parseFinished);
@@ -74,7 +76,10 @@ public final class SharedBlockbenchCache {
                     var content = new Content(snapshot.digest(), textureId.toString(), flipV, displays);
                     return new GenerationWorkCache.Prepared<>(content, () -> {
                         Supplier<BlockbenchModel> input = () -> {
-                            try (Reader reader = snapshot.reader()) { return parseInput(reader); }
+                            try (Reader reader = snapshot.reader()) {
+                                if (displays == null) return parseInput(reader);
+                                return new BlockbenchModel(new JsonReader(BlockbenchInput.read(reader)));
+                            }
                             catch (IOException error) { throw new UncheckedIOException(modelId.toString(), error); }
                         };
                         if (displays == null) return load(modelId, textureId, input);
@@ -84,7 +89,12 @@ public final class SharedBlockbenchCache {
                             RELOAD.remember(epoch, key, prior, true);
                             return prior.source();
                         }
-                        var source = load(modelId, textureId, input);
+                        // Only one large tree and its baked parts should be under construction.
+                        boolean large = snapshot.length() >= Math.min(8L << 20, Runtime.getRuntime().maxMemory() / 384);
+                        if (large) LARGE_MODELS.acquire();
+                        ModelLoaderBase source;
+                        try { source = load(modelId, textureId, input); }
+                        finally { if (large) LARGE_MODELS.release(); }
                         DisplayRetention.retain(((ModelLoaderAccess) source).displays(), displays);
                         long weight = ModelReloadCache.weight(source, key, List.of());
                         RELOAD.remember(epoch, key, new ModelReloadCache.Entry<>(content.digest(), List.of(), source, weight), false);
@@ -129,6 +139,10 @@ public final class SharedBlockbenchCache {
         catch (java.util.concurrent.ExecutionException error) { throw new CompletionException(error.getCause()); }
         return task;
     }
+    static long retainedMeshWeight() { return RELOAD.weight(); }
+
+    public static boolean ownsParse() { return OWNED_PARSE.get() != null; }
+
     public static void completed(ModelLoaderBase source) {
         ParseCapture capture = OWNED_PARSE.get();
         if (capture != null && capture.source == source) capture.loaded = true;

@@ -1,13 +1,14 @@
 package site.benli06;
 
-import java.io.*;
+import java.util.Arrays;
+import java.util.function.Consumer;
+import java.util.zip.DataFormatException;
+import java.util.zip.Inflater;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.zip.Deflater;
-import java.util.zip.DeflaterOutputStream;
-import java.util.zip.InflaterInputStream;
 import org.mtr.model.StoredVertexData;
 
 /** Lossless parsed vertex storage; decompression uses a bounded temporary buffer. */
@@ -17,13 +18,13 @@ public final class PackedVertices {
         void vertex(float x, float y, float z, int argb, float u, float v,
                     float normalX, float normalY, float normalZ);
     }
-    @FunctionalInterface private interface Source { void emit(Sink sink); }
     private record Block(int count, byte[] bytes) {}
     private static final int RECORD_BYTES = 9 * Integer.BYTES;
-    private static final int BUFFER_VERTICES = 1024;
     // Keep even incompressible block output below the usual G1 humongous threshold.
     private static final int BLOCK_VERTICES = 6144;
-    private static final ArrayBlockingQueue<Deflater> IDLE = new ArrayBlockingQueue<>(2);
+    private static final int STRIDE = BLOCK_VERTICES * Integer.BYTES;
+    private static final ArrayBlockingQueue<Writer> WRITERS = new ArrayBlockingQueue<>(2);
+    private static final ArrayBlockingQueue<Decoder> READERS = new ArrayBlockingQueue<>(2);
     private Block first;
     private ArrayList<Block> additional;
     private int size;
@@ -37,13 +38,23 @@ public final class PackedVertices {
     }
 
     public void append(List<StoredVertexData> vertices) {
-        for (int offset = 0; offset < vertices.size();) {
-            int end = offset + Math.min(vertices.size() - offset, BLOCK_VERTICES);
-            var part = vertices.subList(offset, end);
-            add(encode(part.size(), sink -> part.forEach(v -> sink.vertex(
-                    v.x(), v.y(), v.z(), v.color().getRGB(), v.u(), v.v(),
-                    v.normalX(), v.normalY(), v.normalZ()))));
-            offset = end;
+        if (!vertices.isEmpty()) write(sink -> vertices.forEach(v -> sink.vertex(
+                v.x(), v.y(), v.z(), v.color().getRGB(), v.u(), v.v(),
+                v.normalX(), v.normalY(), v.normalZ())));
+    }
+
+    void write(Consumer<Sink> source) {
+        Writer writer = WRITERS.poll();
+        if (writer == null) writer = new Writer();
+        try {
+            writer.destination = this;
+            source.accept(writer);
+            writer.flush();
+        } finally {
+            writer.destination = null;
+            writer.used = 0;
+            writer.zip.reset();
+            if (!WRITERS.offer(writer)) writer.zip.end();
         }
     }
 
@@ -58,9 +69,9 @@ public final class PackedVertices {
     }
 
     private void transform(Block block, double x, double y, double z, int factor) {
-        add(encode(block.count(), sink -> decode(block, (vx, vy, vz, color, u, v, nx, ny, nz) ->
+        write(sink -> decode(block, (vx, vy, vz, color, u, v, nx, ny, nz) ->
                 sink.vertex(vx * factor + (float) x, vy + (float) y, vz * factor + (float) z,
-                        color, u, v, nx * factor, ny, nz * factor))));
+                        color, u, v, nx * factor, ny, nz * factor)));
     }
 
     public void emit(Sink sink) {
@@ -78,63 +89,72 @@ public final class PackedVertices {
         size = nextSize;
     }
 
-    private static Block encode(int count, Source source) {
-        int bufferSize = Math.min(count, BUFFER_VERTICES) * RECORD_BYTES;
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream(Math.min(bufferSize, 4096));
-        Deflater deflater = IDLE.poll();
-        if (deflater == null) deflater = new Deflater(Deflater.BEST_SPEED);
-        try (DeflaterOutputStream stream = new DeflaterOutputStream(bytes, deflater,
-                Math.max(512, Math.min(bufferSize, 16384)))) {
-            class Writer implements Sink {
-                final ByteBuffer buffer = ByteBuffer.allocate(bufferSize);
-                int written;
-                public void vertex(float x, float y, float z, int argb, float u, float v,
-                                   float nx, float ny, float nz) {
-                    if (buffer.remaining() < RECORD_BYTES) flush();
-                    buffer.putInt(Float.floatToRawIntBits(x)).putInt(Float.floatToRawIntBits(y))
-                            .putInt(Float.floatToRawIntBits(z)).putInt(argb)
-                            .putInt(Float.floatToRawIntBits(u)).putInt(Float.floatToRawIntBits(v))
-                            .putInt(Float.floatToRawIntBits(nx)).putInt(Float.floatToRawIntBits(ny))
-                            .putInt(Float.floatToRawIntBits(nz));
-                    written++;
-                }
-                void flush() {
-                    try { stream.write(buffer.array(), 0, buffer.position()); }
-                    catch (IOException error) { throw new UncheckedIOException(error); }
-                    buffer.clear();
-                }
-            }
-            Writer writer = new Writer();
-            source.emit(writer);
-            if (writer.written != count) throw new IllegalStateException("Vertex count changed while packing");
-            writer.flush();
-        } catch (IOException error) { throw new UncheckedIOException(error); }
-        finally {
-            deflater.reset();
-            if (!IDLE.offer(deflater)) deflater.end();
+    // Store each attribute contiguously. Repeated coordinates, normals and colors
+    // can then share DEFLATE matches without quantization or a per-vertex object.
+    private static final class Writer implements Sink {
+        final Deflater zip = new Deflater(Deflater.BEST_SPEED);
+        final ByteBuffer columns = ByteBuffer.allocate(BLOCK_VERTICES * RECORD_BYTES);
+        final byte[] compact = new byte[BLOCK_VERTICES * RECORD_BYTES];
+        final byte[] output = new byte[compact.length + 1024];
+        PackedVertices destination;
+        int used;
+
+        public void vertex(float x, float y, float z, int argb, float u, float v,
+                           float nx, float ny, float nz) {
+            int p = used * Integer.BYTES;
+            columns.putFloat(p, x).putFloat(p + STRIDE, y).putFloat(p + 2 * STRIDE, z)
+                    .putInt(p + 3 * STRIDE, argb).putFloat(p + 4 * STRIDE, u).putFloat(p + 5 * STRIDE, v)
+                    .putFloat(p + 6 * STRIDE, nx).putFloat(p + 7 * STRIDE, ny).putFloat(p + 8 * STRIDE, nz);
+            if (++used == BLOCK_VERTICES) flush();
         }
-        return new Block(count, bytes.toByteArray());
+
+        void flush() {
+            if (used == 0) return;
+            byte[] data = columns.array();
+            if (used < BLOCK_VERTICES) {
+                int bytes = used * Integer.BYTES;
+                for (int i = 0; i < 9; i++) System.arraycopy(data, i * STRIDE, compact, i * bytes, bytes);
+                data = compact;
+            }
+            zip.reset();
+            zip.setInput(data, 0, used * RECORD_BYTES);
+            zip.finish();
+            int length = 0;
+            while (!zip.finished()) {
+                int written = zip.deflate(output, length, output.length - length);
+                if (written == 0) throw new IllegalStateException("Vertex compression stalled");
+                length += written;
+            }
+            destination.add(new Block(used, Arrays.copyOf(output, length)));
+            used = 0;
+        }
+    }
+
+    private static final class Decoder {
+        final Inflater zip = new Inflater();
+        final ByteBuffer data = ByteBuffer.allocate(BLOCK_VERTICES * RECORD_BYTES);
     }
 
     private static void decode(Block block, Sink sink) {
-        byte[] raw = new byte[Math.min(block.count(), BUFFER_VERTICES) * RECORD_BYTES];
-        ByteBuffer buffer = ByteBuffer.wrap(raw);
-        try (InflaterInputStream stream = new InflaterInputStream(new ByteArrayInputStream(block.bytes()))) {
-            int remaining = block.count();
-            while (remaining > 0) {
-                int count = Math.min(remaining, BUFFER_VERTICES);
-                int bytes = count * RECORD_BYTES;
-                if (stream.readNBytes(raw, 0, bytes) != bytes) throw new EOFException("Truncated vertex block");
-                buffer.clear();
-                for (int i = 0; i < count; i++) sink.vertex(
-                        Float.intBitsToFloat(buffer.getInt()), Float.intBitsToFloat(buffer.getInt()),
-                        Float.intBitsToFloat(buffer.getInt()), buffer.getInt(),
-                        Float.intBitsToFloat(buffer.getInt()), Float.intBitsToFloat(buffer.getInt()),
-                        Float.intBitsToFloat(buffer.getInt()), Float.intBitsToFloat(buffer.getInt()),
-                        Float.intBitsToFloat(buffer.getInt()));
-                remaining -= count;
-            }
-            if (stream.read() != -1) throw new IOException("Unexpected trailing vertex data");
-        } catch (IOException error) { throw new UncheckedIOException(error); }
+        Decoder decoder = READERS.poll();
+        if (decoder == null) decoder = new Decoder();
+        Inflater zip = decoder.zip;
+        ByteBuffer data = decoder.data;
+        try {
+            zip.setInput(block.bytes());
+            int length = zip.inflate(data.array());
+            if (length != block.count() * RECORD_BYTES || !zip.finished() || zip.getRemaining() != 0)
+                throw new IllegalStateException("Invalid vertex block length");
+            int stride = block.count() * Integer.BYTES;
+            for (int p = 0; p < stride; p += Integer.BYTES) sink.vertex(
+                    data.getFloat(p), data.getFloat(p + stride), data.getFloat(p + 2 * stride),
+                    data.getInt(p + 3 * stride), data.getFloat(p + 4 * stride), data.getFloat(p + 5 * stride),
+                    data.getFloat(p + 6 * stride), data.getFloat(p + 7 * stride), data.getFloat(p + 8 * stride));
+        } catch (DataFormatException error) {
+            throw new IllegalStateException("Invalid vertex block", error);
+        } finally {
+            zip.reset();
+            if (!READERS.offer(decoder)) zip.end();
+        }
     }
 }

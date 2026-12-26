@@ -175,6 +175,10 @@ public final class StreamedObjCache {
         if (name == null || name.isEmpty()) return ResourceLocation.fromNamespaceAndPath("mtr", "textures/block/white.png");
         return name.equals("default.png") ? fallback : CustomResourceTools.getResourceFromSamePath(model, name, "png");
     }
+    public static boolean hasLargeWorkingSet() {
+        return RELOAD.weight() + SharedBlockbenchCache.retainedMeshWeight() >= Runtime.getRuntime().maxMemory() / 8;
+    }
+
     public static void beginReload() { CACHE.beginReload(); RELOAD.begin(); pipelined.set(0); }
     public static void finishRegistration() {
         CACHE.finishRegistration();
