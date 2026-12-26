@@ -155,7 +155,7 @@ flowchart TD
    - `SharedBlockbenchCache` 在工作线程捕获快照、算得 SHA-256 后计算 `Content(sha256Utf8Digest, textureId, flipV, displays)`。若本世代已有相同内容键，线程在 `try (var owner = prepared.owner())` 内**先关闭快照通道并退出 `ReadAdmission` 作用域，再订阅主任务的 Future**，避免持有读许可等待其他任务造成死锁。
    - `StreamedObjCache` 有意将 L2 键也绑定为 `ResourceSourceKey`。原因是 `.obj` 文本按相对引用指向关联 `.mtl` 和贴图，文本完全一致但路径不同的 `.obj` 可能绑定不同的材质文件。
 3. **有界队列、原生票据计数与异常保留**：
-   - 使用公平信号量 `Semaphore(workerCount + queueCapacity, true)`（默认 `2 + 64 = 66` 槽位）、有界 `ArrayBlockingQueue`、`MTR-memory-parse` 守护线程池和 `MTR-memory-timeout`（默认 `300 s`）。入队任务仅携带轻量 `Supplier<Prepared<C, V>>` 描述符，不捕获完整源文本。
+   - 使用公平信号量 `Semaphore(workerCount + queueCapacity, true)`（默认 66 或 67 个槽位）、有界 `ArrayBlockingQueue`、`MTR-memory-parse` 守护线程池和 `MTR-memory-timeout`（默认 `300 s`）。入队任务仅携带轻量 `Supplier<Prepared<C, V>>` 描述符，不捕获完整源文本。
    - 每个任务创建时在锁内调用 `ModelLoaderBase::parseStarted`，直到原生代码返回后在 `Work.release()` 才归还许可并调用 `ModelLoaderBase::parseFinished`。因此 Future 超时取消后，若不可中断原生解析仍在执行，诊断中可观察到 `pending == 0` 而 `outstanding > 0`。
    - Blockbench 解析直接调用 `JsonParser.parseReader(...).getAsJsonObject()`，拒绝空对象或非对象 JSON 回退，并经 [ModelLoaderCompletionMixin.java](../src/main/java/site/benli06/mixin/ModelLoaderCompletionMixin.java) 校验原生确实对同源执行过 `setModelLoaded()` 才标记完成；失败则转为共享异常，并通过带访问集合的 BFS `preserveLateFailure` 防止异常环路。
 4. **原子世代退役与释放**：
@@ -171,7 +171,7 @@ flowchart TD
    - **编码一致性**：对超过 `4,096` 码元的文本使用固定 `4,096`-char / `8,192`-byte 数组和 `CodingErrorAction.REPLACE`，并用 `CharBuffer.compact()` 跨块携带未配对高代理项，输出 SHA-256 与 `String.getBytes(UTF_8)` 逐字节一致。
    - **流式消费**：BBModel 直接通过 `JsonParser.parseReader(snapshot.reader())` 读取；OBJ 和每个 `.mtl` 经 `snapshot.utf8Stream()`（`8 KiB` `ReaderInputStream`）输入原生 `ObjReader.read` 与 `MtlReader.read`，且在调用 `@Invoker("loadModel")` 前关闭 `.obj` 快照。整个流程不在堆上拼接完整输入 `String`。
 3. **非流式路径的加权溢写工作区（[TextWorkspace.java](../src/main/java/site/benli06/TextWorkspace.java) & [SegmentedResourceText.java](../src/main/java/site/benli06/SegmentedResourceText.java)）**：
-   - 对于仍返回 `String` 的原生 `CustomResourceLoader.readResource`，线程进入 [ReadAdmission.java](../src/main/java/site/benli06/ReadAdmission.java)（默认 2 并发）并向 `TextWorkspace` 申请公平份额 `share = budget / readers`。
+   - 对于仍返回 `String` 的原生 `CustomResourceLoader.readResource`，线程进入 [ReadAdmission.java](../src/main/java/site/benli06/ReadAdmission.java)（默认 2 或 3 并发）并向 `TextWorkspace` 申请公平份额 `share = budget / readers`。
    - 累计码元达到 `4 * length > share` 时，将已收集的 `8,192`-char 内存分段写入 `Utf16TextSnapshot`、释放内存列表并**归还 `share`**；读完得知确切总长后再按 FIFO 顺序申请 `4 * length` 字节完整配额一次恢复。这样可以避免多个并发读取大文件的线程各自占用部分工作区并相互等待对方释放。同时通过 [StrictResourceText.java](../src/main/java/site/benli06/StrictResourceText.java) 向外抛出已存在资源的读取/超限异常。
 4. **有界压缩文本 LRU（[BoundedTextCache.java](../src/main/java/site/benli06/BoundedTextCache.java)）**：
    - 默认预算 `96 MiB`（`100,663,296` B，由 [CompressedResourceTextCache.java](../src/main/java/site/benli06/CompressedResourceTextCache.java) 配置；历史 `0.3.0` 为 `maxMemory / 32`）。
@@ -180,7 +180,7 @@ flowchart TD
 ### 2.4 无损顶点压缩、展示部位剪枝与 JSON 共享
 
 1. **无损分块顶点压缩（[PackedVertices.java](../src/targets/official/java/site/benli06/PackedVertices.java) & [PackedModelGroupStore.java](../src/main/java/site/benli06/PackedModelGroupStore.java)）**：
-   - 每个顶点编码为 `36` 字节（9 个 32 位整型：`Float.floatToRawIntBits` 保存 `x, y, z`、`argb`、`u, v, nx, ny, nz`），按追加批经 `Deflater.BEST_SPEED` 压缩存储；暂存上限固定为 `1,024` 顶点（`36,864` B）。
+   - 官方版每个顶点有九个 32 位属性。每 6,144 个顶点按属性分列存储原始位，再以 `Deflater.BEST_SPEED` 压缩。编码与解码各最多保留两个空闲工作缓冲区。车辆 Blockbench 原生烘焙直接向编码器传递角点，保留原坐标变换和颜色。
    - `appendTransformed` 按原生 `(float)` 截断与顺序重放变换（`vx * factor + (float) x`、`vy + (float) y`、`vz * factor + (float) z` 含 `-0.0f` 语义），与 [PackedModelGroupOperations.java](../src/main/java/site/benli06/PackedModelGroupOperations.java) 一起保持 `boxes` 包围盒计算结果一致；GPU 上传阶段经 [PackedVertexEmitter.java](../src/main/java/site/benli06/PackedVertexEmitter.java) 附带 `OverlayTexture.NO_OVERLAY` 与 `IGui.DEFAULT_LIGHT` 发射到 `NewOptimizedModel`。
 2. **展示变换按需留存（[DisplayRetention.java](../src/main/java/site/benli06/DisplayRetention.java) & [SharedBlockbenchLoader.java](../src/targets/official/java/site/benli06/SharedBlockbenchLoader.java)）**：
    - `DisplaySelectionMixin` 在车辆构造 `ModelProperties` 时收集 `PartType.DISPLAY` 部件名。门面在对象锁上同步 `whenComplete` 发布与 `selectDisplays` 剪枝，无论两者执行顺序如何，仅保留需要的展示部位条目，几何网格保持完整。
@@ -211,19 +211,28 @@ flowchart TD
 
 [ObjReadAhead](../src/targets/official/java/site/benli06/ObjReadAhead.java) 在 OBJ 达到 262,144 个 UTF-16 码元时，由一个后台线程读取已完成的快照并转码，解析器同时消费上一页。每个已获许可的解析器只预取一页 64 KiB。同文件首次 ZIP 解压和内容校验仍先完成。3 GiB 堆时达到 8,388,608 个码元的 OBJ 串行组装。较小模型仍可并行。
 
+#### 首次解析与重载后的堆空间
+
+[BlockbenchInput](../src/main/java/site/benli06/BlockbenchInput.java) 在完整文本校验后，只为官方车辆模型保留受版本校验保护的 BlockbenchModelSchema 和 BlockbenchElementSchema 所读取的字段。groups、outliner 和 resolution 保留完整子树，未选择显示部件的公共工厂仍使用原解析入口。[BakedChildren](../src/targets/official/java/site/benli06/BakedChildren.java) 保留子项顺序、合并逻辑与原生返回类型，消除数组映射逐条插入时重复的名称扫描。
+
+当 JVM 可用逻辑处理器至少 8 个且最大堆至少 3 GiB 时，共享读取许可和 Blockbench 工作线程默认各 3 个，OBJ 工作线程仍为 2 个。可用下表中的属性显式覆盖。对使用快照与显示选择的车辆模型，同一时间只允许一个达到最大堆字节数除以 384 与 8,388,608 两者较小值（UTF-16 码元）的 Blockbench 文件创建模型树。
+
+[ReloadHeapPolicy](../src/targets/official/java/site/benli06/ReloadHeapPolicy.java) 仅在上一代 OBJ 和 Blockbench 缓存合计估算权重达到最大堆的 1/8 后启用。HotSpot G1 使用默认空闲比例且选项可写时，在注册作用域内将进程级 MaxHeapFreeRatio 从默认 70 临时调整为 40。无论正常返回还是异常退出，都在 finally 中尝试恢复，期间其他工具另设的值不覆盖。未改变最小堆、最大堆或 MinHeapFreeRatio，未调用 System.gc()。不支持该管理接口时跳过。回收后是否缩堆取决于 JVM 和活跃数据量，后续加载也可能重新扩堆。
+
 ### 3.2 JVM 系统属性与内存统计口径
 
 读取与调度的数值参数在初始化时从 `-D` 系统属性读取一次。非法、非正整数或不一致的配置会立即抛出 `IllegalArgumentException`（见 [ReadAdmission.java](../src/main/java/site/benli06/ReadAdmission.java) 与 [RUNTIME_DESIGN.md](RUNTIME_DESIGN.md)）：
 
 | JVM 系统属性 | `3 GiB` (`-Xmx3072M`) 默认参考值 | 约束条件与说明 |
 | :--- | :--- | :--- |
+| `mtr.memory.disableHeapTrim` | false | 关闭注册期 G1 空闲堆比例调整 |
 | `mtr.memory.disableObjReadAhead` | false | 关闭 OBJ 快照预读 |
 | `mtr.memory.disableObjReuse` | false | 关闭 OBJ 跨轮复用 |
 | `mtr.memory.disableBlockbenchReuse` | false | 恢复原有车辆模型工厂与显示部件选择时序 |
 | `mtr.memory.disableTextureReuse` | false | 关闭大型 MTR PNG 的跨轮校验和复用 |
 | `mtr.memory.disableTextureStripes` | false | 关闭分条带上传 |
-| `mtr.memory.readers` | `2` | 并发读取 / 解压 / 模块解析作用域上限（`>= 1`，允许同线程嵌套） |
-| `mtr.memory.parsers` | `2` | `GenerationWorkCache` 工作线程数（`>= 1`） |
+| `mtr.memory.readers` | 2 或 3 | 并发读取 / 解压 / 模块解析作用域上限（`>= 1`，允许同线程嵌套） |
+| `mtr.memory.parsers` | BB 2 或 3，OBJ 2 | `GenerationWorkCache` 工作线程数（`>= 1`） |
 | `mtr.memory.parseQueue` | `64` | 额外轻量描述符队列容量（`>= 1`；总槽位 = `parsers + parseQueue`） |
 | `mtr.memory.parseTimeoutSeconds` | `300` | 入队等待与执行超时秒数（`>= 1`） |
 | `mtr.memory.maxTextCodeUnits` | `201,326,592` (`min(Integer.MAX_VALUE - 8, maxHeap / 16)`) | 单资源 UTF-16 最大码元限制（`0.4.5` 曾为 `100,663,296`） |
@@ -242,7 +251,7 @@ flowchart TD
 ### 3.3 Mixin 与 Accessor 列表（当前 Official 目标 18 项）
 
 <details>
-<summary>展开查看：0.5.0 Official 目标全部 19 个 Mixin / Accessor 注入点列表（13 公共 + 6 Official）</summary>
+<summary>展开查看：0.5.0 Official 目标全部 20 个 Mixin / Accessor 注入点列表（13 公共 + 7 Official）</summary>
 
 | 作用域 | Mixin / Accessor 类 | 目标 MTR 类与方法/字段 | 注入职责 |
 | :--- | :--- | :--- | :--- |
@@ -264,7 +273,8 @@ flowchart TD
 | Official | [ObjModelInputMixin](../src/targets/official/java/site/benli06/mixin/ObjModelInputMixin.java) | `ObjModelLoader` | 按原顺序以 `ObjUtils.groupToObj` 逐组调用原生 `loadModel`，完整面直接使用独立角点索引，多边形先三角化 |
 | Official | [MtrTextureUploadMixin](../src/targets/official/java/site/benli06/mixin/MtrTextureUploadMixin.java) | `SimpleTexture.load`、`doLoad` | 对 mtr 命名空间的超大 PNG 校验内容、设置与 GL 对象，首次上传分条带提交，最后恢复跳过行数并释放原图 |
 | Official | [ObjSourceLifetimeMixin](../src/targets/official/java/site/benli06/mixin/ObjSourceLifetimeMixin.java) | `CustomResourceLoader.reload` (`HEAD` / `RETURN`) | 管理 `StreamedObjCache` 世代生命周期 |
-| Official | [VertexColorMixin](../src/targets/official/java/site/benli06/mixin/VertexColorMixin.java) | `StoredVertexData.write` (`NEW java/awt/Color`) | 将 `(255, 255, 255, 255)` 纯白复用为 `Color.WHITE` |
+| Official | [PartBakeMixin](../src/targets/official/java/site/benli06/mixin/PartBakeMixin.java) | `PartDefinition.bake` | 仅在模组负责的 Blockbench 解析中，子项数达到 32 时用有序哈希表收集并批量构造原生数组映射 |
+| Official | [VertexColorMixin](../src/targets/official/java/site/benli06/mixin/VertexColorMixin.java) | `StoredVertexData.write` (`NEW java/awt/Color`) | 对内部流式目标直接输出角点，普通列表仍复用 `Color.WHITE` |
 
 </details>
 

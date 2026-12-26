@@ -30,10 +30,21 @@ public final class ReadAdmission {
         if (heapBytes < 16) throw new IllegalArgumentException("Heap is too small for text workspace");
         return Math.min(Integer.MAX_VALUE - 8L, heapBytes / 16);
     }
+    static int modelParallelism(long heapBytes, int processors) {
+        // Reserve capacity for the client and GC. Small heaps retain the two-reader policy.
+        return heapBytes >= (3L << 30) && processors >= 8 ? 3 : 2;
+    }
+
+    static int modelParallelism() {
+        var runtime = Runtime.getRuntime();
+        return modelParallelism(runtime.maxMemory(), runtime.availableProcessors());
+    }
+
     static ReadAdmission configured(long heapBytes) {
         long limit = positiveLongProperty("mtr.memory.maxTextCodeUnits", defaultMaxCodeUnits(heapBytes));
         long budget = positiveLongProperty("mtr.memory.textWorkspaceBytes", Math.max(heapBytes / 4, requiredWorkspace(limit)));
-        return new ReadAdmission(positiveProperty("mtr.memory.readers", 2), limit, budget);
+        return new ReadAdmission(positiveProperty("mtr.memory.readers",
+                modelParallelism(heapBytes, Runtime.getRuntime().availableProcessors())), limit, budget);
     }
     private static long requiredWorkspace(long limit) {
         if (limit < 1 || limit > Integer.MAX_VALUE - 8L) throw new IllegalArgumentException("Invalid decoded text limit");

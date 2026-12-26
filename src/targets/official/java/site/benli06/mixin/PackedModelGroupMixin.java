@@ -23,7 +23,16 @@ abstract class PackedModelGroupMixin implements PackedModelGroupAccess<ResourceL
     @Inject(method = "add", at = @At("HEAD"), cancellable = true)
     private void pack(RenderStage stage, ResourceLocation texture, Consumer<ObjectArrayList<StoredVertexData>> consumer,
                       ObjectArrayList<AABB> suppliedBoxes, CallbackInfo callback) {
-        PackedModelGroupOperations.add(mtrMemory$meshes, boxes, stage, texture, consumer, suppliedBoxes);
+        if (suppliedBoxes != null && SharedBlockbenchCache.ownsParse()) {
+            var target = mtrMemory$meshes.groups().computeIfAbsent(stage, key -> new Object2ObjectOpenHashMap<>())
+                    .computeIfAbsent(texture, key -> new PackedVertices());
+            var direct = new BlockbenchVertices(target);
+            consumer.accept(direct);
+            if (!direct.isEmpty()) target.append(direct);
+            boxes.addAll(suppliedBoxes);
+        } else {
+            PackedModelGroupOperations.add(mtrMemory$meshes, boxes, stage, texture, consumer, suppliedBoxes);
+        }
         callback.cancel();
     }
 

@@ -53,6 +53,8 @@ final class ModelReloadCache<V> {
         hits = 0;
     }
 
+    synchronized long weight() { return used; }
+
     synchronized long generation() { return generation; }
 
     synchronized Entry<V> take(long epoch, Key key, String digest) {
