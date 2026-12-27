@@ -20,12 +20,13 @@ if (!targets.length || new Set(targets).size !== targets.length) throw Error('Mi
 
 const configured = {
   curseforge: env.HAS_CURSEFORGE === 'true',
-  modrinth: env.HAS_MODRINTH === 'true' && Boolean(env.MODRINTH_ID)
+  modrinth: env.HAS_MODRINTH === 'true' && env.HAS_MODRINTH_ID === 'true'
 }
 const platforms = Object.keys(configured).filter(p => env.PLATFORM === 'both' || env.PLATFORM === p)
 if (!platforms.length) throw Error('Unknown destination')
 report('## ' + tag + (preview ? ' preview' : ' distribution'))
 for (const platform of platforms) {
+  if (preview) console.log(platform + (configured[platform] ? ' configured' : ' missing configuration'))
   if (!configured[platform]) {
     report('- ' + platform + ' is not configured. Uploads skipped.')
     if (!preview && env.PLATFORM === platform)
