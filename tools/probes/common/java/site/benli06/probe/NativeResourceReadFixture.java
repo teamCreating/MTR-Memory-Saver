@@ -15,7 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.metadata.MetadataSectionSerializer;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.server.packs.resources.Resource;
@@ -31,7 +30,7 @@ public final class NativeResourceReadFixture {
     private static final ConcurrentHashMap<ResourceLocation, Fixture> ACTIVE = new ConcurrentHashMap<>();
     private static final AtomicLong NEXT = new AtomicLong();
     private static final byte[] MALFORMED = {(byte) 0xC3, 0x28, (byte) 0xF0, 0x28, (byte) 0x8C, 0x28, (byte) 0xFF};
-    private static final PackResources PACK = new PackResources() {
+    private static final PackResources PACK = new EmptyMetadataPack() {
         private final PackLocationInfo location = new PackLocationInfo("mtr_memory_acceptance-fixture",
                 Component.literal("Strict resource acceptance fixture"), PackSource.DEFAULT, Optional.empty());
         @Override public IoSupplier<InputStream> getRootResource(String... path) { return null; }
@@ -41,7 +40,6 @@ public final class NativeResourceReadFixture {
         }
         @Override public void listResources(PackType type, String namespace, String path, ResourceOutput output) {}
         @Override public Set<String> getNamespaces(PackType type) { return Set.of(NAMESPACE); }
-        @Override public <T> T getMetadataSection(MetadataSectionSerializer<T> serializer) { return null; }
         @Override public PackLocationInfo location() { return location; }
         @Override public void close() {}
     };

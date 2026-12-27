@@ -4,9 +4,9 @@
 
 [English](README.md) | **简体中文**
 
-Minecraft `1.21.1` 客户端 · NeoForge 或 Fabric · Java `21` · 官方 MTR `4.1.0-beta.2` · Mod ID `mtr_memory_sharing` · [MIT 协议](LICENSE)
+Minecraft 客户端 `1.20.1` / `1.20.4`（Fabric 或 Forge，Java 17，MTR 4.0.5）及 `1.21.1` / `1.21.4`（Fabric 或 NeoForge，Java 21，MTR 4.1.0-beta.2） · Mod ID `mtr_memory_sharing` · [MIT 协议](LICENSE)
 
-[0.5.0 候选版](docs/releases/v0.5.0.md)直接复用已解码文本，并在资源注册期间处理窗口事件。Minecraft 1.21.1 仍以 3 GiB 为最大堆目标。下方实测数据属于标注的历史版本，详见[支持矩阵](docs/SUPPORT.md)。
+[0.5.0 候选版](docs/releases/v0.5.0.md)复用已解码文本，并在解析 OBJ 时预读后续数据。1.21.x 还会在资源注册期间处理窗口事件。Minecraft 1.21.1 仍以 3 GiB 为最大堆目标。下方实测数据属于标注的历史版本，详见[支持矩阵](docs/SUPPORT.md)。
 
 **MTR Memory Saver** 用于解决 **Minecraft Transit Railway（官方 MTR `4.1.0-beta.2`）** 在加载大型车辆资源包合集时的 `OutOfMemoryError` 崩溃与高堆内存占用问题，可将启动所需的 Java 堆上限降低 **75% 以上**。只需将模组放入 `mods/` 目录，即可在无损保留模型几何、贴图、碰撞箱、展示部位与车门逻辑的同时，保持原有资源包 ZIP 原封不动。
 
