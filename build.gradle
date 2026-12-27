@@ -4,9 +4,29 @@ import java.security.MessageDigest
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
+buildscript {
+    def loaderPlugin = gradle.ext.memorySaverTarget.plugin
+    if (loaderPlugin != null) {
+        repositories {
+            gradlePluginPortal()
+            maven { url = 'https://maven.neoforged.net/releases' }
+            maven {
+                url = 'https://maven.fabricmc.net/'
+                content {
+                    includeGroup('net.fabricmc')
+                    includeGroup('net.fabricmc.fabric-loom-remap')
+                    includeGroup('net.fabricmc.unpick')
+                }
+            }
+        }
+        dependencies {
+            classpath "${loaderPlugin.id}:${loaderPlugin.id}.gradle.plugin:${loaderPlugin.version}"
+        }
+    }
+}
+
 plugins {
     id 'java'
-    alias(loaderPlugins.plugins.selected) apply false
 }
 
 def buildTarget = gradle.ext.memorySaverTarget
@@ -15,31 +35,61 @@ def targetName = buildTarget.name
 def target = matrix.targets[targetName]
 def mtr = matrix.mtr[target.mtr ?: target.variant]
 def minecraftVersion = target.minecraft ?: matrix.minecraft
+def javaVersion = target.java ?: matrix.java
+def mixinCompatibility = "JAVA_${javaVersion}"
 def packFormat = target.packFormat ?: matrix.packFormat
+def experimental = target.experimental == true
+def sourceProfile = matrix.sourceProfiles?.get(target.variant)
+def probeProfile = sourceProfile?.probe
+def productMixins = sourceProfile?.mixins ?: matrix.mixins + matrix.variantMixins[target.variant]
 def loaderName = buildTarget.loader
 def loaderVersion = target.loaderVersion ?: target.neoForge
 def fabricTarget = loaderName == 'fabric'
-def loaderRange = fabricTarget ? ">=${loaderVersion}" : target.neoForgeRange ?: "[${loaderVersion}]"
-def loaderRequirement = fabricTarget ? "Fabric Loader ${loaderRange} with Fabric API" : "NeoForge ${loaderRange}"
+def forgeTarget = loaderName == 'forge'
+def neoForgeTarget = loaderName == 'neoforge'
+def loaderRange = fabricTarget ? ">=${loaderVersion}" : (target.forgeRange ?: target.neoForgeRange ?: "[${loaderVersion}]")
+def loaderRequirement = [fabric: "Fabric Loader ${loaderRange} with Fabric API",
+        forge: "Forge ${loaderRange}", neoforge: "NeoForge ${loaderRange}"][loaderName]
+def loaderMetadata = [fabric: 'fabric.mod.json', forge: 'META-INF/mods.toml',
+        neoforge: 'META-INF/neoforge.mods.toml']
+def mixinConfig = 'mtr-memory-sharing.mixins.json'
 def loaderIdentity = [loader: loaderName, loaderVersion: loaderVersion, loaderRange: loaderRange]
-if (!fabricTarget) loaderIdentity.neoForge = target.neoForge
-def mtrVersionTag = mtr.version.toString().replace("-mc${minecraftVersion}", '')
-def releaseArtifactStem = "${rootProject.name}-${providers.gradleProperty('modVersion').get()}-mtr${mtrVersionTag}-mc${minecraftVersion}-${loaderName}${loaderVersion}"
-def acceptanceProbe = providers.gradleProperty('acceptanceProbe').map { it.toBoolean() }.getOrElse(false)
-def probeIds = ['vehicle_performance_probe', 'mtr_memory_loader_probe', 'mtr_packaged_client_observer'] + (target.variant == 'v6' ? ['v6_memory_compatibility_probe'] : [])
-version = providers.gradleProperty('modVersion').get()
+if (neoForgeTarget) loaderIdentity.neoForge = target.neoForge
+version = providers.gradleProperty('modVersion').get() + (target.versionSuffix ?: '')
 if (!(version ==~ /0\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?/)) {
     throw new GradleException('Development releases must use a 0.x.x version.')
 }
+def mtrVersionTag = mtr.version.toString().replace("-mc${minecraftVersion}", '')
+def releaseArtifactStem = "${rootProject.name}-${version}-mtr${mtrVersionTag}-mc${minecraftVersion}-${loaderName}${loaderVersion}"
+def acceptanceProbe = providers.gradleProperty('acceptanceProbe').map { it.toBoolean() }.getOrElse(false)
+def probeIds = probeProfile != null ? [probeProfile.id] :
+        ['vehicle_performance_probe', 'mtr_memory_loader_probe', 'mtr_packaged_client_observer'] +
+        (target.variant == 'v6' ? ['v6_memory_compatibility_probe'] : [])
 group = matrix.javaPackage
 base.archivesName = "${rootProject.name}-${targetName}"
 
-apply plugin: buildTarget.pluginId
+if (buildTarget.plugin != null) apply plugin: buildTarget.plugin.id
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(matrix.java as int)
-repositories { mavenCentral() }
+java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion as int)
+repositories {
+    mavenCentral()
+    if (forgeTarget) {
+        exclusiveContent {
+            forRepository { maven { url = 'https://maven.minecraftforge.net' } }
+            filter {
+                includeGroup('net.minecraftforge')
+                includeGroup('cpw.mods')
+                includeModule('org.spongepowered', 'mixin')
+            }
+        }
+        exclusiveContent {
+            forRepository { maven { url = 'https://libraries.minecraft.net' } }
+            filter { includeGroup('com.mojang') }
+        }
+    }
+}
 
-if (!fabricTarget) {
+if (neoForgeTarget) {
     neoForge {
         enable {
             version = target.neoForge
@@ -64,21 +114,45 @@ if (!fabricTarget) {
     }
 }
 
+def compatibleJava = { String name, String directory, List<String> included ->
+    def sources = objects.sourceDirectorySet(name, name)
+    sources.srcDir(directory)
+    String packagePath = matrix.javaPackage.replace('.', '/')
+    sources.setIncludes(included.collect { packagePath + '/' + it })
+    sources
+}
 sourceSets {
     main {
-        java.setSrcDirs(['src/main/java', "src/targets/${target.variant}/java", "src/loader/${loaderName}/java"])
+        if (sourceProfile == null) {
+            java.setSrcDirs(['src/main/java', "src/targets/${target.variant}/java", "src/loader/${loaderName}/java"])
+        } else {
+            java.setSrcDirs(["src/targets/${target.variant}/java", "src/targets/${target.variant}/${loaderName}/java"])
+            java.source(compatibleJava('compatibleRuntime', 'src/main/java', sourceProfile.mainIncludes))
+        }
+        if (target.variant == 'official') java.srcDir("src/targets/official/${minecraftVersion}/java")
         if (target.variant == 'v6') java.exclude('**/VertexColorMixin.java')
         resources.srcDir(layout.buildDirectory.dir("generated/resources/${targetName}"))
+        if (experimental || sourceProfile != null) resources.exclude("assets/${matrix.modId}/lang/*.json")
     }
     test {
-        java.srcDirs = ['src/test/java', "src/test/${target.variant}/java", 'tools/acceptance/java']
+        if (sourceProfile == null) {
+            java.srcDirs = ['src/test/java', "src/test/${target.variant}/java", 'tools/acceptance/java']
+        } else {
+            java.srcDirs = ["src/test/${target.variant}/java"]
+            java.source(compatibleJava('compatibleTests', 'src/test/java', sourceProfile.testIncludes))
+        }
         compileClasspath += sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.compileClasspath
     }
     probe {
-        java.srcDirs = ['tools/probes/common/java', 'tools/probes/io/java', "tools/probes/${target.variant}/java",
-                        "tools/probes/${loaderName}/java"]
-        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        if (probeProfile == null) {
+            java.srcDirs = ['tools/probes/common/java', 'tools/probes/io/java', "tools/probes/${target.variant}/java",
+                            "tools/probes/${loaderName}/java", "tools/probes/${minecraftVersion}/java"]
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        } else {
+            java.srcDirs = ['tools/probes/io/java', "tools/probes/${target.variant}/java"]
+            compileClasspath += sourceSets.main.compileClasspath
+        }
         resources.srcDir(layout.buildDirectory.dir("generated/probe/${targetName}"))
     }
 }
@@ -121,7 +195,7 @@ def prepareMtrFile = {
     }
     if (sha256(mtrFile) != mtr.sha256) throw new GradleException('MTR fingerprint differs from the selected target; version labels are insufficient.')
     new java.util.zip.ZipFile(mtrFile).withCloseable { zip ->
-        def entry = zip.getEntry(fabricTarget ? 'fabric.mod.json' : 'META-INF/neoforge.mods.toml')
+        def entry = zip.getEntry(loaderMetadata[loaderName])
         if (entry == null) throw new GradleException('Audited MTR loader metadata is missing.')
         String metadata = zip.getInputStream(entry).withCloseable { it.getText('UTF-8') }
         String declaredVersion
@@ -133,6 +207,15 @@ def prepareMtrFile = {
         } else {
             def declared = metadata =~ /(?m)^version\s*=\s*"([^"]+)"/
             declaredVersion = declared.find() ? declared.group(1) : null
+            if (forgeTarget) {
+                def dependencies = metadata.split(/(?m)^\[\[dependencies\.mtr\]\]/).drop(1)
+                def game = dependencies.find { it =~ /(?m)^modId\s*=\s*"minecraft"\s*$/ }
+                def gameRange = game == null ? null : game =~ /(?m)^versionRange\s*=\s*"\[([^"]+)\]"\s*$/
+                if (!(metadata =~ /(?m)^modId\s*=\s*"mtr"\s*$/) ||
+                        !dependencies.any { it =~ /(?m)^modId\s*=\s*"forge"\s*$/ } ||
+                        gameRange == null || !gameRange.find() || gameRange.group(1) != minecraftVersion)
+                    throw new GradleException('Audited Forge MTR game version or mod ID does not match the target.')
+            }
         }
         if (declaredVersion != mtr.version)
             throw new GradleException('The target matrix MTR version differs from its audited binary metadata.')
@@ -179,18 +262,24 @@ dependencies {
         runtimeOnly files(mtrFile)
         testImplementation files(mtrFile)
     }
+    if (forgeTarget) {
+        // The legacy profile uses the MTR and FML APIs. Its bytecode needs no game remapping.
+        compileOnly "net.minecraftforge:fmlloader:${minecraftVersion}-${loaderVersion}"
+        compileOnly 'org.spongepowered:mixin:0.8.5'
+        compileOnly 'commons-io:commons-io:2.11.0'
+    }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    // Match the strict Minecraft 1.21.1 runtime constraint.
-    testRuntimeOnly 'org.apache.logging.log4j:log4j-core:2.22.1'
+    // Match the selected Minecraft runtime's logging API and implementation.
+    testRuntimeOnly "org.apache.logging.log4j:log4j-core:${target.log4j ?: '2.22.1'}"
 }
 
 tasks.withType(JavaCompile).configureEach {
     if (!fabricTarget) dependsOn tasks.named('prepareMtr')
     options.encoding = 'UTF-8'
     options.compilerArgs += ['-proc:none', '-Xlint:unchecked']
-    options.release = matrix.java as int
+    options.release = javaVersion as int
     options.debugOptions.debugLevel = 'source,lines'
 }
 
@@ -207,15 +296,18 @@ tasks.register('generateMetadata') {
             destinationFile.parentFile.mkdirs()
             destinationFile.setText(JsonOutput.prettyPrint(JsonOutput.toJson(object)) + '\n', 'UTF-8')
         }
-        writeJson('mtr-memory-target.json', [target: targetName, version: project.version.toString(),
-                minecraft: minecraftVersion, mtrVersion: mtr.version, mtrSha256: mtr.sha256, variant: target.variant] + loaderIdentity)
-        writeJson('mtr-memory-sharing.mixins.json', [required: true, minVersion: '0.8',
+        def identity = [target: targetName, version: project.version.toString(),
+                minecraft: minecraftVersion, mtrVersion: mtr.version, mtrSha256: mtr.sha256, variant: target.variant] + loaderIdentity
+        if (target.java != null) identity.java = javaVersion
+        writeJson('mtr-memory-target.json', identity)
+        writeJson(mixinConfig, [required: true, minVersion: '0.8',
                 package: matrix.javaPackage + '.mixin', plugin: matrix.javaPackage + '.CompatibilityPlugin',
-                compatibilityLevel: 'JAVA_21', client: matrix.mixins + matrix.variantMixins[target.variant],
+                compatibilityLevel: mixinCompatibility, client: productMixins,
                 injectors: [defaultRequire: 1]])
         if (fabricTarget) {
             writeJson('fabric.mod.json', [schemaVersion: 1, id: matrix.modId, version: project.version.toString(),
-                    name: matrix.modName, description: "Client-side memory optimization companion for MTR ${mtr.version}.",
+                    name: matrix.modName,
+                    description: "${experimental ? 'Experimental client-side' : 'Client-side'} memory optimization companion for MTR ${mtr.version}.",
                     authors: ['A-BenLi06'], license: 'MIT', icon: 'pack.png', environment: 'client',
                     contact: [
                         sources: 'https://github.com/teamCreating/MTR-Memory-Saver',
@@ -223,11 +315,47 @@ tasks.register('generateMetadata') {
                     ],
                     mixins: ['mtr-memory-sharing.mixins.json'],
                     depends: [fabricloader: loaderRange, 'fabric-api': '*', minecraft: minecraftVersion,
-                              java: ">=${matrix.java}", mtr: mtr.version]])
+                              java: ">=${javaVersion}", mtr: mtr.version]])
             return
         }
         new File(output, 'META-INF').mkdirs()
-        new File(output, 'META-INF/neoforge.mods.toml').setText("""modLoader="lowcodefml"
+        if (forgeTarget) {
+            new File(output, loaderMetadata.forge).setText("""modLoader="lowcodefml"
+loaderVersion="[${loaderVersion.tokenize('.').first()},)"
+license="MIT"
+clientSideOnly=true
+issueTrackerURL="https://github.com/teamCreating/MTR-Memory-Saver/issues"
+[[mods]]
+modId="${matrix.modId}"
+version="${project.version}"
+displayName="${matrix.modName}"
+displayURL="https://github.com/teamCreating/MTR-Memory-Saver"
+authors="A-BenLi06"
+description="Client-side memory optimization companion for MTR ${mtr.version}."
+logoFile="pack.png"
+displayTest="IGNORE_ALL_VERSION"
+[[dependencies.${matrix.modId}]]
+modId="forge"
+mandatory=true
+versionRange="${loaderRange}"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.${matrix.modId}]]
+modId="minecraft"
+mandatory=true
+versionRange="[${minecraftVersion}]"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.${matrix.modId}]]
+modId="mtr"
+mandatory=true
+versionRange="[${mtr.version}]"
+ordering="AFTER"
+side="CLIENT"
+""", 'UTF-8')
+            return
+        }
+        new File(output, loaderMetadata.neoforge).setText("""modLoader="lowcodefml"
 loaderVersion="[4,)"
 license="MIT"
 issueTrackerURL="https://github.com/teamCreating/MTR-Memory-Saver/issues"
@@ -268,11 +396,14 @@ config="mtr-memory-sharing.mixins.json"
 tasks.named('processResources') {
     dependsOn tasks.named('generateMetadata')
     inputs.property('packFormat', packFormat)
-    if (packFormat != matrix.packFormat) {
+    inputs.property('experimental', experimental)
+    inputs.property('legacySourceProfile', sourceProfile != null)
+    if (experimental || sourceProfile != null || packFormat != matrix.packFormat) {
         doLast {
             File metadata = new File(destinationDir, 'pack.mcmeta')
             def pack = new JsonSlurper().parse(metadata)
             pack.pack.pack_format = packFormat
+            if (experimental || sourceProfile != null) pack.pack.description = matrix.modName
             metadata.setText(JsonOutput.prettyPrint(JsonOutput.toJson(pack)) + '\n', 'UTF-8')
         }
     }
@@ -286,7 +417,7 @@ tasks.register('streamingBlockbenchInputAudit', JavaExec) {
     dependsOn tasks.named('testClasses')
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'site.benli06.StreamingBlockbenchInputAudit'
-    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(matrix.java as int) }
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(javaVersion as int) }
     maxHeapSize = '64m'
     args providers.gradleProperty('streamingAuditDirectory').getOrElse('build/acceptance/streaming-blockbench'),
             providers.gradleProperty('streamingAuditMode').getOrElse('snapshot'),
@@ -297,7 +428,7 @@ if (target.variant == 'official') {
         dependsOn tasks.named('testClasses')
         classpath = sourceSets.test.runtimeClasspath
         mainClass = 'site.benli06.StreamingObjInputAudit'
-        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(matrix.java as int) }
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(javaVersion as int) }
         maxHeapSize = '64m'
         args providers.gradleProperty('objAuditDirectory').getOrElse('build/acceptance/streaming-obj'),
                 providers.gradleProperty('objAuditMode').getOrElse('snapshot'),
@@ -309,8 +440,10 @@ if (acceptanceProbe) {
     if (fabricTarget) {
         loom.mods.register(probeIds.first()) { sourceSet sourceSets.probe }
         sourceSets.main.runtimeClasspath += sourceSets.probe.output
-    } else {
+    } else if (neoForgeTarget) {
         probeIds.each { id -> neoForge.mods.register(id) { sourceSet sourceSets.probe } }
+    } else {
+        throw new GradleException('The Gradle acceptance probe is unavailable for Forge targets.')
     }
 }
 tasks.withType(AbstractArchiveTask).configureEach {
@@ -321,6 +454,7 @@ tasks.named('jar') {
     if (!fabricTarget) archiveFileName = "${releaseArtifactStem}.jar"
     from('LICENSE')
     manifest.attributes('Implementation-Version': project.version, 'MTR-Memory-Target': targetName)
+    if (forgeTarget) manifest.attributes('MixinConfigs': mixinConfig)
 }
 def productJar = tasks.named(fabricTarget ? 'remapJar' : 'jar', AbstractArchiveTask)
 if (fabricTarget) {
@@ -343,7 +477,7 @@ tasks.register('buildManifest') {
         (sourceSets.main.allSource.files + buildConfiguration.files).findAll { it.isFile() }
                 .sort { it.path }.each { hashes[relativePath(it).replace('\\', '/')] = sha256(it) }
         destination.get().asFile.setText(JsonOutput.prettyPrint(JsonOutput.toJson([
-                version: project.version.toString(), target: targetName, java: matrix.java, minecraft: minecraftVersion,
+                version: project.version.toString(), target: targetName, java: javaVersion, minecraft: minecraftVersion,
                 mtrVersion: mtr.version, mtrSha256: mtr.sha256,
                 artifact: jarFile.name, sha256: sha256(jarFile), inputs: hashes] + loaderIdentity)) + '\n', 'UTF-8')
     }
@@ -362,6 +496,8 @@ tasks.register('verifyRelease') {
                 zip.getInputStream(entry).withCloseable { new JsonSlurper().parse(it) }
             }
             def mixins = json('mtr-memory-sharing.mixins.json')
+            if (mixins.compatibilityLevel != mixinCompatibility || mixins.client != productMixins)
+                throw new GradleException('Mixin configuration does not match the selected source profile.')
             (mixins.client + [mixins.plugin.substring(matrix.javaPackage.length() + 1)]).each { name ->
                 String packagePath = name == 'CompatibilityPlugin' ? matrix.javaPackage : mixins.package
                 if (zip.getEntry(packagePath.replace('.', '/') + '/' + name + '.class') == null)
@@ -372,26 +508,38 @@ tasks.register('verifyRelease') {
             def identity = json('mtr-memory-target.json')
             if (identity.target != targetName || identity.mtrSha256 != mtr.sha256 ||
                     identity.mtrVersion != mtr.version || identity.minecraft != minecraftVersion ||
+                    (target.java != null && identity.java != javaVersion) ||
                     loaderIdentity.any { key, value -> identity[key] != value })
                 throw new GradleException('Runtime fingerprint metadata does not match build target.')
+            if (loaderMetadata.any { loader, path -> (zip.getEntry(path) != null) != (loader == loaderName) })
+                throw new GradleException('Archive loader metadata files do not match the selected target.')
             if (fabricTarget) {
-                def metadata = json('fabric.mod.json')
+                def metadata = json(loaderMetadata.fabric)
                 def manifest = zip.getInputStream(zip.getEntry('META-INF/MANIFEST.MF')).withCloseable {
                     new java.util.jar.Manifest(it)
                 }
                 if (metadata.id != matrix.modId || metadata.environment != 'client' ||
                         metadata.version != project.version.toString() || metadata.depends.minecraft != minecraftVersion ||
                         metadata.depends.fabricloader != loaderRange || metadata.depends.mtr != mtr.version ||
-                        metadata.mixins != ['mtr-memory-sharing.mixins.json'] ||
-                        manifest.mainAttributes.getValue('Fabric-Mapping-Namespace') != 'intermediary' ||
-                        zip.getEntry('META-INF/neoforge.mods.toml') != null)
+                        metadata.depends.java != ">=${javaVersion}" ||
+                        metadata.mixins != [mixinConfig] ||
+                        manifest.mainAttributes.getValue('Fabric-Mapping-Namespace') != 'intermediary')
                     throw new GradleException('Fabric loader metadata does not match the selected target.')
             } else {
-                def entry = zip.getEntry('META-INF/neoforge.mods.toml')
-                String metadata = entry == null ? '' : zip.getInputStream(entry).withCloseable { it.getText('UTF-8') }
-                if (!metadata.contains("modId=\"neoforge\"\ntype=\"required\"\nversionRange=\"${loaderRange}\"") ||
-                        zip.getEntry('fabric.mod.json') != null)
-                    throw new GradleException('NeoForge loader metadata does not match the selected target.')
+                String metadata = zip.getInputStream(zip.getEntry(loaderMetadata[loaderName]))
+                        .withCloseable { it.getText('UTF-8') }
+                String requiredFlag = forgeTarget ? 'mandatory=true' : 'type="required"'
+                def expectedDependencies = [(loaderName): loaderRange, minecraft: "[${minecraftVersion}]", mtr: "[${mtr.version}]"]
+                if (expectedDependencies.any { dep, range ->
+                    !metadata.contains("modId=\"${dep}\"\n${requiredFlag}\nversionRange=\"${range}\"")
+                }) throw new GradleException("${loaderName} metadata does not match the selected target.")
+                if (forgeTarget) {
+                    def manifest = zip.getInputStream(zip.getEntry('META-INF/MANIFEST.MF')).withCloseable {
+                        new java.util.jar.Manifest(it)
+                    }
+                    if (manifest.mainAttributes.getValue('MixinConfigs') != mixinConfig)
+                        throw new GradleException('Forge Mixin manifest entry does not match the selected target.')
+                }
             }
             if (zip.getEntry('pack.png') == null || zip.getEntry('LICENSE') == null)
                 throw new GradleException('Release icon/license missing.')
@@ -474,7 +622,7 @@ tasks.register('bundleSupport') {
                     assessment.scope
         }
         def values = [modName: matrix.modName, version: project.version.toString(), target: targetName,
-                      minecraft: minecraftVersion, java: matrix.java, loaderRequirement: loaderRequirement,
+                      minecraft: minecraftVersion, java: javaVersion, loaderRequirement: loaderRequirement,
                       mtrVersion: mtr.version, mtrSha256: mtr.sha256,
                       artifactSha256: artifactHash, runtimeSummary: runtimeSummary]
         String support = file('docs/templates/delivery-support.md').getText('UTF-8')
@@ -515,14 +663,20 @@ tasks.register('generateProbeMetadata') {
     doLast {
         File output = layout.buildDirectory.dir("generated/probe/${targetName}").get().asFile
         output.mkdirs()
-        def probeMixins = ['NativeParserPauseMixin', 'ResourceEpochObservationMixin', 'NativeResourceReadFixtureMixin']
+        def probeMixins = probeProfile?.mixins ?:
+                ['NativeParserPauseMixin', 'ResourceEpochObservationMixin', 'NativeResourceReadFixtureMixin']
         if (fabricTarget) {
-            probeMixins += 'FabricFrameObservationMixin'
+            if (probeProfile == null) probeMixins += 'FabricFrameObservationMixin'
+            String entrypoint = probeProfile?.entrypoint ?: 'FabricProbeEntrypoint'
             def metadata = [schemaVersion: 1, id: probeIds.first(), provides: probeIds.drop(1), environment: 'client',
                             name: 'MTR Memory Acceptance Probe', version: project.version.toString(), license: 'MIT',
-                            entrypoints: [client: [matrix.javaPackage + '.probe.FabricProbeEntrypoint']],
+                            entrypoints: [client: ["${matrix.javaPackage}.probe.${entrypoint}"]],
                             mixins: ['mtr-memory-acceptance.mixins.json'],
                             depends: [minecraft: minecraftVersion, fabricloader: loaderRange, 'fabric-api': '*']]
+            if (probeProfile != null) {
+                metadata.depends.java = ">=${javaVersion}"
+                metadata.depends.mtr = mtr.version
+            }
             new File(output, 'fabric.mod.json').setText(JsonOutput.prettyPrint(JsonOutput.toJson(metadata)) + '\n', 'UTF-8')
         } else {
             File metadata = new File(output, 'META-INF/neoforge.mods.toml')
@@ -533,7 +687,7 @@ tasks.register('generateProbeMetadata') {
         }
         new File(output, 'mtr-memory-acceptance.mixins.json').setText(
                 JsonOutput.prettyPrint(JsonOutput.toJson([required: true, minVersion: '0.8',
-                package: matrix.javaPackage + '.probe.mixin', compatibilityLevel: 'JAVA_21',
+                package: matrix.javaPackage + '.probe.mixin', compatibilityLevel: mixinCompatibility,
                 client: probeMixins, injectors: [defaultRequire: 1]])) + '\n', 'UTF-8')
     }
 }
@@ -548,13 +702,13 @@ def probeClassesJar = tasks.register(fabricTarget ? 'probeDevJar' : 'probeJar', 
 def probeJar = probeClassesJar
 if (fabricTarget) {
     // Only the Fabric build has Loom on its plugin classpath.
-    def remapTaskType = plugins.getPlugin(buildTarget.pluginId).class.classLoader
+    def remapTaskType = plugins.getPlugin(buildTarget.plugin.id).class.classLoader
             .loadClass('net.fabricmc.loom.task.RemapJarTask').asSubclass(AbstractArchiveTask)
     probeJar = tasks.register('probeJar', remapTaskType) {
         inputFile = probeClassesJar.flatMap { it.archiveFile }
         archiveFileName = "${releaseArtifactStem}-acceptance-probe.jar"
         destinationDirectory = layout.buildDirectory.dir('libs')
-        classpath.from(sourceSets.main.output)
+        if (probeProfile == null) classpath.from(sourceSets.main.output)
         addNestedDependencies = false
     }
 }
@@ -584,7 +738,7 @@ tasks.register('probeManifest') {
 tasks.register('auditModels', JavaExec) {
     dependsOn tasks.named('testClasses')
     classpath = sourceSets.test.runtimeClasspath
-    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(matrix.java as int) }
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(javaVersion as int) }
     mainClass = 'site.benli06.audit.PackedReleaseModelAudit'
     maxHeapSize = providers.gradleProperty('auditHeap').getOrElse('3g')
     doFirst {
@@ -617,6 +771,10 @@ configurations {
     neutralProbeTestRuntimeOnly.extendsFrom testRuntimeOnly
 }
 gradle.taskGraph.whenReady { graph ->
+    if (forgeTarget && ['probeJar', 'probeManifest'].any { graph.hasTask(tasks.named(it).get()) })
+        throw new GradleException('The Gradle acceptance probe is unavailable for Forge targets.')
+    if (sourceProfile != null && graph.allTasks.any { it.name in ['streamingBlockbenchInputAudit', 'auditModels'] })
+        throw new GradleException('The native model audits use the MTR 4.1 model interfaces.')
     if ((fabricTarget || target.variant != 'official') &&
             graph.allTasks.any { it.name.toLowerCase(Locale.ROOT).contains('neutralprobe') })
         throw new GradleException('The separate native observer supports the audited official NeoForge targets.')
@@ -637,7 +795,7 @@ tasks.register('generateNeutralProbeMetadata') {
         writeJson('mtr-native-observer-target.json', [schema_version: neutralSpec.schema_version,
                 probe_kind: neutralSpec.probe_kind, observer_version: neutralSpec.observer_version,
                 mod_id: neutralSpec.mod_id, target: targetName, variant: target.variant,
-                minecraft: minecraftVersion, java: matrix.java, neoForge: target.neoForge,
+                minecraft: minecraftVersion, java: javaVersion, neoForge: target.neoForge,
                 mtrVersion: mtr.version, mtrSha256: mtr.sha256,
                 frame_event: neutralSpec.frame_event, server_tick_event: neutralSpec.server_tick_event,
                 snapshot_path: neutralSpec.snapshot_path, epochs_path: neutralSpec.epochs_path,
@@ -646,7 +804,7 @@ tasks.register('generateNeutralProbeMetadata') {
                 probe_kind: neutralSpec.probe_kind, capabilities: neutralSpec.capabilities])
         writeJson('mtr-native-observer.mixins.json', [required: true, minVersion: '0.8',
                 package: 'dev.abenli.neutralprobe.mixin', plugin: 'dev.abenli.neutralprobe.NativeCompatibilityPlugin',
-                compatibilityLevel: 'JAVA_21', client: ['NativePendingAccess', 'NativeClientDataAccess',
+                compatibilityLevel: mixinCompatibility, client: ['NativePendingAccess', 'NativeClientDataAccess',
                 'VehicleCacheAccess', 'VehicleProgressAccess', 'NativeResourceEpochMixin', 'NativeInvalidModelMixin'],
                 injectors: [defaultRequire: 1]])
         File metadata = new File(output, 'META-INF/neoforge.mods.toml')
@@ -714,7 +872,7 @@ tasks.register('neutralProbeManifest') {
         destination.get().asFile.setText(JsonOutput.prettyPrint(JsonOutput.toJson([
                 schema_version: neutralSpec.schema_version, observer_version: neutralSpec.observer_version,
                 target: targetName, artifact: jarFile.name, sha256: sha256(jarFile),
-                mtrSha256: mtr.sha256, neoForge: target.neoForge, minecraft: minecraftVersion, java: matrix.java,
+                mtrSha256: mtr.sha256, neoForge: target.neoForge, minecraft: minecraftVersion, java: javaVersion,
                 capabilities: neutralSpec.capabilities, inputs: hashes,
                 scope: 'Tool engineering only; actual loader application, client qualification and observer-off calibration remain unverified'])) + '\n', 'UTF-8')
     }

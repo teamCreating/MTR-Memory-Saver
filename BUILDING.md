@@ -1,10 +1,17 @@
 # Development build
 
-Install a Java 21 JDK and select it with `JAVA_HOME`. The checked-in Gradle
+Install a Java 17 JDK for the Minecraft 1.20.x toolchains. Install a Java 21 JDK and select it with `JAVA_HOME`. The checked-in Gradle
 wrapper verifies the distribution checksum. On Windows use PowerShell 7 and
 `./gradlew.bat`; on Linux/macOS use `./gradlew`.
 
 ```powershell
+# Build all eight official targets with per-target tests and SHA-256 checks.
+./tools/build-all.ps1
+# Or select one target.
+./gradlew.bat build -Ptarget=official-mtr405-forge-1201
+./gradlew.bat build -Ptarget=official-mtr405-fabric-1204
+./gradlew.bat build -Ptarget=official-nf214161
+./gradlew.bat build -Ptarget=official-fabric-1214
 ./gradlew.bat build
 ./gradlew.bat build -Ptarget=official-nf265
 ./gradlew.bat build -Ptarget=official-fabric
@@ -27,6 +34,12 @@ For official MTR, the build downloads and verifies the pinned public release on
 first use. For offline use, supply that exact JAR with `-PmtrJar=<path>`. v6 has no
 configured public source and always needs an explicit audited JAR. Gradle itself
 also needs cached dependencies when run offline (`--offline`).
+
+Forge 1.20.x compiles against FML and MTR without Minecraft name remapping.
+The matrix script runs clean builds sequentially, stages each bundle and manifest
+in a fresh `.cache/matrix-<id>/` directory and prints its path. The combined ZIP
+contains the product JARs and checksums. Install only one matching JAR.
+Pass `-Offline` once dependencies are cached.
 
 ## Outputs and verification
 

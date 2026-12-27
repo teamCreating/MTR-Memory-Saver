@@ -26,7 +26,8 @@ abstract class ObjModelInputMixin extends ModelLoaderBase implements ObjModelAss
     protected abstract NewOptimizedModelGroup buildNative(Obj obj, Object2ObjectOpenHashMap<String, Mtl> materials,
                                                           Function<String, ResourceLocation> textures, boolean flipV);
 
-    @Redirect(method = "lambda$loadModel$5", at = @At(value = "INVOKE",
+    // Fabric and NeoForge give this synthetic method different ordinals.
+    @Redirect(method = "/^lambda\\$loadModel\\$[0-9]+$/", require = 1, allow = 1, at = @At(value = "INVOKE",
             target = "Lorg/mtr/libraries/de/javagl/obj/ObjUtils;convertToRenderable(Lorg/mtr/libraries/de/javagl/obj/ReadableObj;)Lorg/mtr/libraries/de/javagl/obj/Obj;"))
     private Obj mtrMemory$faceInput(ReadableObj input) {
         return ObjFaceInput.triangles(input);

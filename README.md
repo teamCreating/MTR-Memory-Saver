@@ -4,9 +4,9 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Minecraft `1.21.1` client · NeoForge or Fabric · Java `21` · Official MTR `4.1.0-beta.2` · Mod ID `mtr_memory_sharing` · [MIT](LICENSE)
+Minecraft client `1.20.1` / `1.20.4` (Fabric or Forge, Java 17, MTR 4.0.5) and `1.21.1` / `1.21.4` (Fabric or NeoForge, Java 21, MTR 4.1.0-beta.2) · Mod ID `mtr_memory_sharing` · [MIT](LICENSE)
 
-The [0.5.0 candidate](docs/releases/v0.5.0.md) reuses decoded resource text and services window events during registration. Minecraft 1.21.1 keeps its 3 GiB heap target. The measurements below apply to the listed earlier builds. See the [support matrix](docs/SUPPORT.md).
+The [0.5.0 candidate](docs/releases/v0.5.0.md) reuses decoded resource text and overlaps OBJ reads with parsing. The 1.21.x builds also service window events during registration. Minecraft 1.21.1 keeps its 3 GiB heap target. The measurements below apply to the listed earlier builds. See the [support matrix](docs/SUPPORT.md).
 
 **MTR Memory Saver** prevents `OutOfMemoryError` crashes and cuts required Java heap by over **75%** when running large **Official MTR `4.1.0-beta.2`** vehicle resource pack collections. Drop the JAR into `mods/`—models, textures, interaction boxes, displays, and doors stay lossless and your resource pack ZIPs stay untouched.
 

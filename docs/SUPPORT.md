@@ -1,8 +1,18 @@
 # Support and artifact identity
 
-Updated 2026-12-04 (UTC+08:00).
+## 0.5.0 client build targets
 
-Minecraft **1.21.1**, Java **21**, client only. The authoritative build targets and
+| Minecraft | Java | Official MTR | Fabric Loader 0.20.1 with API | Forge | NeoForge |
+| --- | --- | --- | --- | --- | --- |
+| 1.20.1 | 17 | 4.0.5 | 0.92.12+1.20.1 | 47.4.28 | — |
+| 1.20.4 | 17 | 4.0.5 | 0.97.3+1.20.4 | 49.2.13 | — |
+| 1.21.1 | 21 | 4.1.0-beta.2 | 0.116.17+1.21.1 | — | 21.1.265 |
+| 1.21.4 | 21 | 4.1.0-beta.2 | 0.119.4+1.21.4 | — | 21.4.161 |
+
+These are build pins. The [0.5.0 performance measurements](releases/v0.5.0.md)
+cover Minecraft 1.21.1 with NeoForge 21.1.265 only.
+
+The authoritative build targets and
 fingerprints are in [config/targets.json](../config/targets.json). Routine
 runtime comparisons follow the [ten-reload A/B procedure](ACCEPTANCE.md).
 

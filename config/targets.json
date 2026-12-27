@@ -1,7 +1,7 @@
 {
   "default": "official-nf265",
-  "buildTargets": ["official-nf265", "official-fabric"],
-  "releaseTargets": ["official-nf265", "official-fabric"],
+  "buildTargets": ["official-nf265", "official-fabric", "official-nf214161", "official-fabric-1214", "official-mtr405-fabric-1201", "official-mtr405-fabric-1204", "official-mtr405-forge-1201", "official-mtr405-forge-1204"],
+  "releaseTargets": ["official-nf265", "official-fabric", "official-nf214161", "official-fabric-1214", "official-mtr405-fabric-1201", "official-mtr405-fabric-1204", "official-mtr405-forge-1201", "official-mtr405-forge-1204"],
   "minecraft": "1.21.1",
   "java": 21,
   "packFormat": 34,
@@ -9,6 +9,16 @@
   "modName": "MTR Memory Saver",
   "javaPackage": "site.benli06",
   "mtr": {
+    "official-neoforge-1.21.4": {
+      "version": "4.1.0-beta.2",
+      "sha256": "8f36b90ea8ed31056caea9f23bd146b4fe83f080ad3021bc223c4da07ad1af7e",
+      "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/uuC79bS1/MTR-neoforge-4.1.0-beta.2%2B1.21.4.jar"
+    },
+    "official-fabric-1.21.4": {
+      "version": "4.1.0-beta.2",
+      "sha256": "1a14f4a00b5e7e2c82616b253e99a6fd8abd2f26df6461b7f1ed60028d3e8f05",
+      "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/XCtvQnaw/MTR-fabric-4.1.0-beta.2%2B1.21.4.jar"
+    },
     "official": {
       "version": "4.1.0-beta.2",
       "sha256": "ff2b753d03f2bcc000d053a9014e4250c8ba720daa9b69b6899fe7dc26be1efa",
@@ -19,6 +29,26 @@
       "sha256": "5da075f7d63daea89da17348ace0959a0c216cbaf14a322d063a64bec44aae94",
       "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/JSuVAgAb/MTR-fabric-4.1.0-beta.2%2B1.21.1.jar"
     },
+    "official-4.0.5-fabric-1.20.4": {
+      "version": "4.0.5",
+      "sha256": "4a20940440f56aa15369645475bf2a644ce4559603c2c23709d7cedbf44e7962",
+      "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/Xurz5xWy/MTR-fabric-4.0.5%2B1.20.4.jar"
+    },
+    "official-4.0.5-fabric-1.20.1": {
+      "version": "4.0.5",
+      "sha256": "68309633128fc5a70aff5cd467496ad64ec7d60dadfcdb1221f059cffed630c3",
+      "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/5cxaj3g8/MTR-fabric-4.0.5%2B1.20.1.jar"
+    },
+    "official-4.0.5-forge-1.20.4": {
+      "version": "4.0.5",
+      "sha256": "a70d1a5ca71ec20bb6594d1930ab061d80d7e36797a0d54b05d921111626cd30",
+      "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/UZffT2wi/MTR-forge-4.0.5%2B1.20.4.jar"
+    },
+    "official-4.0.5-forge-1.20.1": {
+      "version": "4.0.5",
+      "sha256": "97466eb715ab02f50a7f7e23f920bf9fdd9d5e4bbb12620c06c6751324c66e9a",
+      "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/R05lh1Ys/MTR-forge-4.0.5%2B1.20.1.jar"
+    },
     "v6": {
       "version": "4.1.0-beta.2-mc1.21.1-performance-v6",
       "sha256": "8bd419bd798c2ab2fa03e08850409387804fdeb2e4f2987c66b9984236263585",
@@ -26,11 +56,39 @@
     }
   },
   "targets": {
+    "official-nf214161": {
+      "variant": "official", "mtr": "official-neoforge-1.21.4",
+      "minecraft": "1.21.4", "packFormat": 46, "neoForge": "21.4.161", "neoForgeRange": "[21.4.161,21.5)"
+    },
+    "official-fabric-1214": {
+      "variant": "official", "mtr": "official-fabric-1.21.4",
+      "minecraft": "1.21.4", "packFormat": 46, "loader": "fabric", "loaderVersion": "0.20.1", "fabricApi": "0.119.4+1.21.4"
+    },
     "official-nf248": {"variant": "official", "neoForge": "21.1.248"},
     "official-nf265": {"variant": "official", "neoForge": "21.1.265", "neoForgeRange": "[21.1.265,21.2)"},
     "official-fabric": {
       "variant": "official", "mtr": "official-fabric",
       "loader": "fabric", "loaderVersion": "0.20.1", "fabricApi": "0.116.17+1.21.1"
+    },
+    "official-mtr405-fabric-1204": {
+      "variant": "official-4.0", "mtr": "official-4.0.5-fabric-1.20.4",
+      "minecraft": "1.20.4", "java": 17, "packFormat": 22, "log4j": "2.19.0",
+      "loader": "fabric", "loaderVersion": "0.20.1", "fabricApi": "0.97.3+1.20.4"
+    },
+    "official-mtr405-fabric-1201": {
+      "variant": "official-4.0", "mtr": "official-4.0.5-fabric-1.20.1",
+      "minecraft": "1.20.1", "java": 17, "packFormat": 15, "log4j": "2.19.0",
+      "loader": "fabric", "loaderVersion": "0.20.1", "fabricApi": "0.92.12+1.20.1"
+    },
+    "official-mtr405-forge-1204": {
+      "variant": "official-4.0", "mtr": "official-4.0.5-forge-1.20.4",
+      "minecraft": "1.20.4", "java": 17, "packFormat": 22, "log4j": "2.19.0",
+      "loader": "forge", "loaderVersion": "49.2.13"
+    },
+    "official-mtr405-forge-1201": {
+      "variant": "official-4.0", "mtr": "official-4.0.5-forge-1.20.1",
+      "minecraft": "1.20.1", "java": 17, "packFormat": 15, "log4j": "2.19.0",
+      "loader": "forge", "loaderVersion": "47.4.28"
     },
     "v6-nf248": {"variant": "v6", "neoForge": "21.1.248"},
     "v6-nf265": {"variant": "v6", "neoForge": "21.1.265"}
@@ -44,5 +102,24 @@
   "variantMixins": {
     "official": ["VertexColorMixin", "ResourceTextReadMixin", "ObjModelInputMixin", "ObjVehicleFactoryMixin", "ObjSourceLifetimeMixin", "MtrTextureUploadMixin", "PartBakeMixin"],
     "v6": ["V6LoaderLifecycleMixin"]
+  },
+  "sourceProfiles": {
+    "official-4.0": {
+      "mainIncludes": [
+        "BinaryFingerprint.java", "CompatibilityPlugin.java", "BoundedTextCache.java",
+        "CompressedResourceTextCache.java", "ReadAdmission.java", "TextWorkspace.java",
+        "Utf16TextSnapshot.java", "SegmentedResourceText.java", "ObjReadAhead.java"
+      ],
+      "testIncludes": [
+        "CompatibilityPluginTest.java", "SnapshotFilesystemFailureTest.java", "SnapshotFaultFileSystem.java"
+      ],
+      "mixins": ["LegacyResourceTextCacheMixin", "LegacyResourceTextDecodeMixin", "LegacyObjUtf8Mixin", "LegacyCachedResourceMixin", "LegacyColorParserMixin", "LegacyEnumHelperMixin"],
+      "probe": {
+        "id": "mtr_memory_legacy_probe",
+        "entrypoint": "LegacyAcceptanceProbe",
+        "controlOnTitleScreen": true,
+        "mixins": ["LegacyResourceEpochMixin"]
+      }
+    }
   }
 }

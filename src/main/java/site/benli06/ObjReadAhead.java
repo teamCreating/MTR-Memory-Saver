@@ -10,7 +10,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /** One outstanding page per admitted parser. Only the feeder touches the snapshot stream. */
-final class ObjReadAhead extends InputStream {
+public final class ObjReadAhead extends InputStream {
     private static final ExecutorService FEEDER = Executors.newSingleThreadExecutor(action -> {
         Thread thread = new Thread(action, "MTR-memory-OBJ-input");
         thread.setDaemon(true);
@@ -23,7 +23,7 @@ final class ObjReadAhead extends InputStream {
     private CompletableFuture<Integer> pending;
     private boolean closed;
 
-    ObjReadAhead(InputStream source) {
+    public ObjReadAhead(InputStream source) {
         this.source = source;
         schedule(next);
     }
