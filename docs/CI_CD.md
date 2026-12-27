@@ -72,6 +72,8 @@ git push origin v0.4.9
 | [CurseForge](https://www.curseforge.com/minecraft/mc-mods/mtr-memory-saver) | `CURSEFORGE_TOKEN` | 无，项目 ID 固定为 `1843922` |
 | Modrinth | `MODRINTH_TOKEN` | `MODRINTH_ID`，填写本模组的项目 ID |
 
+`MODRINTH_ID` 也可存入同名 Repository secret。两处都存在时优先使用变量。预览只报告配置是否齐全，不显示值或测试令牌有效性。
+
 每个平台单独启用。自动分发跳过未配置的平台，运行摘要列出跳过原因。每个目标只下载发布标签对应的独立 JAR，上传前比对 GitHub 的 SHA-256。Minecraft、加载器、Java 和 MTR 版本取自该标签下的 `config/targets.json`。所有包声明 MTR 必需，Fabric 包另声明 Fabric API 必需。ZIP、校验文件和测试探针不会分发。
 
 ### 手动预览或补发

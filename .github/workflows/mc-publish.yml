@@ -11,6 +11,8 @@ on:
         required: false
       MODRINTH_TOKEN:
         required: false
+      MODRINTH_ID:
+        required: false
   workflow_dispatch:
     inputs:
       tag:
@@ -58,7 +60,7 @@ jobs:
           PREVIEW: ${{ inputs.preview }}
           HAS_CURSEFORGE: ${{ secrets.CURSEFORGE_TOKEN != '' }}
           HAS_MODRINTH: ${{ secrets.MODRINTH_TOKEN != '' }}
-          MODRINTH_ID: ${{ vars.MODRINTH_ID }}
+          HAS_MODRINTH_ID: ${{ vars.MODRINTH_ID != '' || secrets.MODRINTH_ID != '' }}
         run: node .github/mc-publish.mjs
 
   upload:
@@ -85,7 +87,7 @@ jobs:
         with:
           curseforge-id: ${{ matrix.platform == 'curseforge' && '1843922' || '' }}
           curseforge-token: ${{ matrix.platform == 'curseforge' && secrets.CURSEFORGE_TOKEN || '' }}
-          modrinth-id: ${{ matrix.platform == 'modrinth' && vars.MODRINTH_ID || '' }}
+          modrinth-id: ${{ matrix.platform == 'modrinth' && (vars.MODRINTH_ID || secrets.MODRINTH_ID) || '' }}
           modrinth-token: ${{ matrix.platform == 'modrinth' && secrets.MODRINTH_TOKEN || '' }}
           files: ${{ matrix.file }}
           name: MTR Memory Saver ${{ matrix.version }} for Minecraft ${{ matrix.minecraft }} (${{ matrix.loader }})
