@@ -84,3 +84,15 @@ jobs:
             flags+=(--generate-notes)
           fi
           gh release create "$RELEASE_TAG" release-assets/* "${flags[@]}"
+
+  distribute:
+    needs: [validate, publish]
+    if: github.event_name == 'push' && !contains(github.ref_name, '-')
+    uses: ./.github/workflows/mc-publish.yml
+    permissions:
+      contents: read
+    with:
+      tag: ${{ needs.validate.outputs.tag }}
+    secrets:
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
