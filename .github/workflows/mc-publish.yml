@@ -1,0 +1,103 @@
+name: Publish Minecraft mods
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+    secrets:
+      CURSEFORGE_TOKEN:
+        required: false
+      MODRINTH_TOKEN:
+        required: false
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published stable release tag (e.g. v0.5.0)
+        required: true
+        type: string
+      platform:
+        description: Destination
+        type: choice
+        options: [both, curseforge, modrinth]
+        default: both
+      target:
+        description: Optional single releaseTargets key, blank for all
+        type: string
+      preview:
+        description: Show planned uploads without publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mc-publish-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      upload: ${{ steps.plan.outputs.upload }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: plan
+        name: Resolve published artifacts and destinations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          TARGET: ${{ inputs.target }}
+          PLATFORM: ${{ inputs.platform || 'both' }}
+          PREVIEW: ${{ inputs.preview }}
+          HAS_CURSEFORGE: ${{ secrets.CURSEFORGE_TOKEN != '' }}
+          HAS_MODRINTH: ${{ secrets.MODRINTH_TOKEN != '' }}
+          MODRINTH_ID: ${{ vars.MODRINTH_ID }}
+        run: node .github/mc-publish.mjs
+
+  upload:
+    needs: plan
+    if: needs.plan.outputs.upload == 'true'
+    runs-on: ubuntu-24.04
+    name: ${{ matrix.platform }} / ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Download the exact GitHub Release JAR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag }}
+          FILE: ${{ matrix.file }}
+          SHA256: ${{ matrix.sha256 }}
+        run: |
+          gh release download "$RELEASE_TAG" --pattern "$FILE"
+          printf '%s  %s\n' "$SHA256" "$FILE" | sha256sum --check --strict
+      - uses: Kira-NT/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: ${{ matrix.platform == 'curseforge' && '1843922' || '' }}
+          curseforge-token: ${{ matrix.platform == 'curseforge' && secrets.CURSEFORGE_TOKEN || '' }}
+          modrinth-id: ${{ matrix.platform == 'modrinth' && vars.MODRINTH_ID || '' }}
+          modrinth-token: ${{ matrix.platform == 'modrinth' && secrets.MODRINTH_TOKEN || '' }}
+          files: ${{ matrix.file }}
+          name: MTR Memory Saver ${{ matrix.version }} for Minecraft ${{ matrix.minecraft }} (${{ matrix.loader }})
+          version: ${{ matrix.version }}+mc${{ matrix.minecraft }}-${{ matrix.loader }}
+          version-type: release
+          loaders: ${{ matrix.loader }}
+          game-versions: ${{ matrix.minecraft }}
+          java: ${{ matrix.java }}
+          environment: client
+          dependencies: ${{ matrix.dependencies }}
+          changelog: |
+            Requires MTR ${{ matrix.mtr }} on Minecraft ${{ matrix.minecraft }} (${{ matrix.loader }}).
+            [Release notes](${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ inputs.tag }})
+          retry-attempts: 1
+          fail-mode: fail

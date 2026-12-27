@@ -60,3 +60,25 @@ git push origin v0.4.9
 初始化保留本地完整历史和远端初始提交。远端原始 MIT 声明另存为 `LICENSE.repository`；产品 LICENSE 原字节保持不变。
 
 参考：[GitHub rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)、[GITHUB_TOKEN 权限](https://docs.github.com/en/actions/tutorials/authenticate-with-github_token)。
+
+## CurseForge 与 Modrinth 分发
+
+正式标签的 GitHub Release 发布成功后，`release.yml` 直接调用 [Publish Minecraft mods](../.github/workflows/mc-publish.yml)。预发布、PR 和手动运行的 Release 演练均不会上传到外部平台。GitHub Release 仍只使用 GitHub 自带令牌。外部分发使用固定版本的 [mc-publish](https://github.com/Kira-NT/mc-publish/tree/v3.3.2)，不会重建或更新 GitHub Release。
+
+在仓库 **Settings → Secrets and variables → Actions** 中按需启用平台。令牌仅填入 Secrets，不写进仓库、变量或工作流输入。
+
+| 平台 | Repository secrets | Repository variables |
+| --- | --- | --- |
+| [CurseForge](https://www.curseforge.com/minecraft/mc-mods/mtr-memory-saver) | `CURSEFORGE_TOKEN` | 无，项目 ID 固定为 `1843922` |
+| Modrinth | `MODRINTH_TOKEN` | `MODRINTH_ID`，填写本模组的项目 ID |
+
+每个平台单独启用。自动分发跳过未配置的平台，运行摘要列出跳过原因。每个目标只下载发布标签对应的独立 JAR，上传前比对 GitHub 的 SHA-256。Minecraft、加载器、Java 和 MTR 版本取自该标签下的 `config/targets.json`。所有包声明 MTR 必需，Fabric 包另声明 Fabric API 必需。ZIP、校验文件和测试探针不会分发。
+
+### 手动预览或补发
+
+1. 进入 **Actions → Publish Minecraft mods → Run workflow**，选择 `main`，输入已发布的正式标签，例如 `v0.5.0`。
+2. 选择 `curseforge`、`modrinth` 或 `both`。留空 target 会选中该版本全部发行目标。单包补发可填目标键，例如 `official-mtr405-forge-1201`。
+3. 默认勾选 preview，查看任务摘要中的计划和缺失配置。预览只读取元数据，不测试令牌有效性。确认平台上尚无相同文件后，取消 preview 再运行即可上传。
+4. 若只有部分上传失败，优先重跑失败的任务。若平台已接收文件，请勿重复提交。已创建的 GitHub Release 不受外部分发失败影响。
+
+配置令牌不会自动补发旧标签。一次分发只处理一个稳定版本，各目标独立运行。
