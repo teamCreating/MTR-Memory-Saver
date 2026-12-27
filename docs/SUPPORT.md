@@ -9,7 +9,11 @@
 | 1.21.1 | 21 | 4.1.0-beta.2 | 0.116.17+1.21.1 | — | 21.1.265 |
 | 1.21.4 | 21 | 4.1.0-beta.2 | 0.119.4+1.21.4 | — | 21.4.161 |
 
-These are build pins. The [three-reload client runs](../evidence/v0.5.0-matrix-20261227/README.md)
+These are build pins. Forge accepts `[47.4.28,48)` on Minecraft 1.20.1
+and `[49.2.13,50)` on Minecraft 1.20.4. Each JAR still requires its exact
+Minecraft version.
+
+The [three-reload client runs](../evidence/v0.5.0-matrix-20261227/README.md)
 cover all eight targets, including the Forge 1.20.4 crash and retry.
 The [earlier ten-reload measurements](releases/v0.5.0.md) cover Minecraft 1.21.1 with NeoForge 21.1.265 only.
 
